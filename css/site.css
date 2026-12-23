@@ -54,6 +54,8 @@ button.lbl{pointer-events:auto;cursor:pointer;min-height:32px}button.lbl:hover{b
 .touch{outline:4px solid var(--tag)!important;outline-offset:3px}
 @media(max-width:900px){#tour,.page #tour,[data-view=hangar] #tour{left:8px;right:8px;bottom:8px;width:auto;translate:none;padding:11px 13px}#tour p{font-size:16px}}
 .why p{font-size:18px;max-width:66ch}
+/* short windows: keep the whole welcome card above the station bar */
+@media(max-height:680px) and (min-width:601px){#hero .rail a span{display:none}#hero .rail a{min-height:0}#hero h1{font-size:30px}#hero .say{padding-top:14px;padding-bottom:12px}#hero .say p{margin:6px 0;font-size:15.5px}#hero .say .row{margin:8px 0 0}}
 /* employer record */
 .rec{border:2px solid var(--ink);padding:clamp(18px,4vw,44px)}.rec h1{font-size:clamp(34px,5vw,52px)}
 @media print{body,html{height:auto;overflow:visible;display:block}header,#toast,.noprint,.skip{display:none!important}main,#side{display:block}#panel{overflow:visible;padding:0!important}.rec{border:0;padding:0}*{color:#000!important}}
