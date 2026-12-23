@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hangar Five</title>
+<meta name="claude:search" content="A 3D training hangar for aerospace, defense and drone jobs in Northern Nevada. Students map a class to a job, study for the Part 107 drone pilot test, build and repair a drone, solder and wire, and measure parts like a quality inspector. Bright daylight hangar, five hands-on stations, a skills passport and lesson plans. Also called a career simulator or virtual trade lab.">
+<meta name="description" content="Hands-on 3D training for aerospace, defense and drone jobs in Northern Nevada. An independent project by Jarret Orcutt.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 32%27%3E%3Cpath d=%27M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z%27 fill=%27%2312202b%27/%3E%3Cpath d=%27M14 30v-9h20v9z%27 fill=%27%23cf2027%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-view="hangar">
+<a class="skip" href="#panel">Skip to the lesson</a>
+<header>
+  <a class="brand" href="#hangar"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z" fill="currentColor"/><path d="M14 30v-9h20v9z" fill="var(--tag)"/></svg>Hangar Five</a>
+  <nav id="nav" aria-label="Stations"></nav>
+  <div class="tools"><button type="button" id="sound" aria-pressed="true">Sound on</button><a href="#passport" id="pass">Passport</a><a href="#teach">Teach</a></div>
+</header>
+<main>
+  <section id="stage" aria-label="3D view">
+    <canvas id="gl" tabindex="-1"></canvas>
+    <div class="labels" aria-hidden="true"></div>
+    <div class="tip" hidden></div>
+    <div id="hud"></div>
+    <div id="hero"></div>
+    <p class="nogl-msg">This computer can’t show the 3D view. Every lesson, chart, question and plan still works in the panel.</p>
+  </section>
+  <div id="side"><div id="guide"></div><section id="panel" tabindex="-1" aria-label="Lesson"></section></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This training site needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
