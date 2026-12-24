@@ -8,3 +8,9 @@ html,body.doc{height:auto;overflow:auto;display:block}
 .doc dt{font:700 22px/1.2 var(--disp);margin-top:18px}.doc dd{margin:2px 0 0}
 .doc video{display:block;width:100%;height:auto;background:#12202b;margin:14px 0 0}
 .doc .tools{margin-left:auto}
+/* Guides: tables, practice questions and callouts. */
+.doc h3{font:700 23px/1.15 var(--disp);margin:28px 0 6px}
+.doc table{font-size:16px;line-height:1.5}.doc td{padding-right:16px}
+.doc .note{margin:22px 0;padding:14px 18px;background:var(--wash);border-left:5px solid var(--tag)}
+.doc .quiz>li{margin:0 0 22px}.doc .quiz details{margin-top:6px}
+.doc h2,.doc h3{scroll-margin-top:16px}
