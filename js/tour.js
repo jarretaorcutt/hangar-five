@@ -11,6 +11,8 @@ const all = () => [...document.querySelectorAll('#panel button, #hud button, #pa
 export const B = t => all().find(b => !b.disabled && b.getAttribute('role') !== 'tab' && b.textContent.trim().startsWith(t));
 export const Tab = t => [...document.querySelectorAll('#panel [role=tab]')].find(b => b.textContent.includes(t));
 export const S = s => document.querySelector(s);
+// On a phone the scene and the lesson share the height, so give the room to whichever one the hand is about to use.
+const look = async where => { if (document.body.dataset.look === where) return; document.body.dataset.look = where; if (innerWidth < 901) { await raf(); await raf(); } };
 const res = t => typeof t === 'function' ? t() : typeof t === 'string' ? (B(t) || Tab(t)) : t;
 
 // ---------- what a script can do ----------
@@ -21,17 +23,17 @@ export const g = {
   async find(t, max = 4000) { let e = null; await g.until(() => (e = res(t)), max); return e; },
   async slide(box, y, ms = 450) { const a = box.scrollTop; y = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, y)); if (reduced || Math.abs(y - a) < 4) { box.scrollTop = y; return; } let t = 0, last = performance.now(); while (t < ms) { await raf(); if (!run || run.dead) throw new Stop(); const n = performance.now(); t += Math.min(60, n - last); last = n; const k = Math.min(1, t / ms); box.scrollTop = a + (y - a) * (k * k * (3 - 2 * k)); } },
   // Bring something in the panel into view, near the top third.
-  async show(t, at = .3) { const e = await g.find(t), box = $('#panel'); if (!e || !box.contains(e)) return e; const r = e.getBoundingClientRect(), b = box.getBoundingClientRect(); if (at === .3 && r.top > b.top + 30 && r.bottom < b.bottom - (innerWidth < 901 ? 220 : 90)) return e; await g.slide(box, box.scrollTop + r.top - b.top - b.height * at); return e; },
+  async show(t, at = .3) { const e = await g.find(t), box = $('#panel'); if (!e) return e; if (!box.contains(e)) { if ($('#hud').contains(e)) await look('scene'); return e; } await look('panel'); const r = e.getBoundingClientRect(), b = box.getBoundingClientRect(); if (at === .3 && r.top > b.top + 30 && r.bottom < b.bottom - (innerWidth < 901 ? 24 : 90)) return e; await g.slide(box, box.scrollTop + r.top - b.top - b.height * at); return e; },
   async to(x, y, ms = 620) { const r = run, a = [r.x, r.y]; if (reduced) ms = 1; let t = 0, last = performance.now(); while (t < ms) { await raf(); if (r !== run || r.dead) throw new Stop(); const n = performance.now(); t += Math.min(60, n - last); last = n; let k = Math.min(1, t / ms); k = k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; r.x = a[0] + (x - a[0]) * k; r.y = a[1] + (y - a[1]) * k; r.hand.style.transform = `translate(${r.x}px,${r.y}px)`; } },
   async point(t, at) { const e = await g.show(t, at); if (!e) return null; const r = e.getBoundingClientRect(); await g.to(r.left + Math.min(r.width * .5, 150), r.top + Math.min(r.height * .55, 60)); return e; },
-  async point3(at, ms) { const [x, y] = project(typeof at === 'function' ? at() : at); await g.to(x, y, ms); },
+  async point3(at, ms) { await look('scene'); const [x, y] = project(typeof at === 'function' ? at() : at); await g.to(x, y, ms); },
   tap() { const r = run; if (!r) return; const el = r.ripple; el.getAnimations().forEach(a => a.cancel()); el.animate([{ transform: `translate(${r.x}px,${r.y}px) scale(.3)`, opacity: 1 }, { transform: `translate(${r.x}px,${r.y}px) scale(1.25)`, opacity: 0 }], { duration: 420, easing: 'ease-out' }); },
   async press(t, after = 350) { const e = await g.point(t); if (!e) return null; await g.wait(130, false); g.tap(); e.click(); await g.wait(after, false); return e; },
   async pick(sel, value) { const e = await g.point(() => S(sel)); if (!e) return; await g.wait(200, false); g.tap(); e.value = value; e.dispatchEvent(new Event('change')); await g.wait(400, false); },
   async drag(sel, v, ms = 900) { const e = await g.point(() => S(sel)); if (!e) return; const a = +e.value; for (let i = 1; i <= 24; i++) { e.value = a + (v - a) * i / 24; e.dispatchEvent(new Event('input')); const r = e.getBoundingClientRect(), k = (e.value - e.min) / (e.max - e.min); run.x = r.left + 8 + (r.width - 16) * k; run.y = r.top + r.height / 2; run.hand.style.transform = `translate(${run.x}px,${run.y}px)`; await g.wait(ms / 24, false); } },
   async type(sel, text) { const e = await g.point(() => S(sel)); if (!e) return; g.tap(); for (const c of String(text)) { e.value += c; await g.wait(110, false); } e.dispatchEvent(new Event('input')); },
   // Hold a button on the scene down until something is true.
-  async hold(e, f, max = 9000) { const r = e.getBoundingClientRect(); await g.to(r.left + r.width / 2, r.top + r.height / 2, 350); e.dispatchEvent(new PointerEvent('pointerdown', { cancelable: true })); await g.until(f, max); e.dispatchEvent(new PointerEvent('pointerup')); },
+  async hold(e, f, max = 9000) { if (!$('#panel').contains(e)) await look('scene'); const r = e.getBoundingClientRect(); await g.to(r.left + r.width / 2, r.top + r.height / 2, 350); e.dispatchEvent(new PointerEvent('pointerdown', { cancelable: true })); await g.until(f, max); e.dispatchEvent(new PointerEvent('pointerup')); },
   async quiz(right, after = 500) { return g.press(() => [...document.querySelectorAll('#panel .ans button')].find(b => b.textContent.trim() === right.trim() || b.textContent.trim().startsWith(right.trim())), after); },
   get run() { return run; }
 };
@@ -39,7 +41,7 @@ export const g = {
 // ---------- the scripts: [what it says, what it does, in the short tour?] ----------
 const fly = async (f, stop, max = 30000) => { // a simple autopilot for the drone
   const pilot = () => { if (!f.on) return; const t = f.w.tg.find(t => !t.got), p = f.p; if (!t) return; const q = t.g.position, dx = q.x - p.x, dz = q.z - p.z, s = Math.sin(f.yaw), c = Math.cos(f.yaw), fw = -s * dx - c * dz, st = c * dx - s * dz, k = 1 / Math.max(4, Math.hypot(fw, st)), up = Math.abs(q.y - p.y) > 9 && Math.hypot(dx, dz) < 9 ? .25 : 1; f.st.r = [st * k * up, fw * k * up]; f.st.l = [0, Math.max(-1, Math.min(1, (q.y - p.y) * .5))]; };
-  const off = f.w.onTick(pilot); try { await g.until(stop, max); } finally { off(); f.st.r = [0, 0]; f.st.l = [0, 0]; }
+  await look('scene'); const off = f.w.onTick(pilot); try { await g.until(stop, max); } finally { off(); f.st.r = [0, 0]; f.st.l = [0, 0]; }
 };
 export const TOURS = {
   pathways: async () => [
@@ -81,12 +83,12 @@ export const TOURS = {
     ['Now you are the inspector. Look at the joint from every side and make the call.', async () => { await g.press('Inspect joints', 900); if (has3d()) current().look({ theta: 1.5, phi: 1.2 }); await g.wait(900); await g.press(() => S(`#panel .ans [data-t=${m.W.kind}]`), 900); }],
     ['Next, a wire harness. Strip the wire to a quarter inch.', async () => { await g.press('Build a harness', 800); await g.drag('#strip', 25, 900); await g.press('Strip it', 700); }],
     ['Pick the right slot on the crimp tool, then follow the wire list, pin by pin.', async () => { await g.press('22 to 20', 900); await g.press('Put it in', 600); await g.press('Hole 1', 700); await g.press('Hole 4', 900); }],
-    ['Then find the fault. A beep means the path is good.', async () => { m.go('test'); await g.wait(700); const L = [[1, 4], [2, 1], [3, 6], [4, 2], [5, 5], [6, 3]]; for (let i = 0; i < 6; i++) for (const s of [0, 1]) { const f = () => document.querySelectorAll('#panel [role=group]')[s]?.querySelectorAll('button')[L[i][s] - 1]; if (i < 2) await g.press(f, 260); else { f()?.click(); await g.wait(130, false); } } }, 1],
+    ['Then find the fault. A beep means the path is good.', async () => { m.go('test'); await g.wait(700); const L = [[1, 4], [2, 1], [3, 6], [4, 2], [5, 5], [6, 3]]; await g.show(() => S('#panel [role=group]'), .06); for (let i = 0; i < 6; i++) for (const s of [0, 1]) { const f = () => document.querySelectorAll('#panel [role=group]')[s]?.querySelectorAll('button')[L[i][s] - 1]; if (i < 2) await g.press(f, 260); else { f()?.scrollIntoView({ block: 'nearest' }); f()?.click(); await g.wait(130, false); } } }, 1],
     ['Six checks, and the readings give you the answer.', async () => { await g.quiz(m.W.dbg().right(), 800); }, 1]
   ]; },
   quality: async () => { const { _t: m } = await import('./quality.js'); return [
     ['Quality techs prove a part is right before it flies. First, read the print.', async () => { m.go('print'); await g.wait(800); }, 1],
-    ['Click the drawing to answer. The real part shows you what you found.', async () => { for (let i = 0; i < 3; i++) { const e = S(`.print [data-k=${m.W?.hunt() || ['rev', 'mat', 'len'][i]}]`); if (!e) break; if (innerWidth < 901) e.scrollIntoView({ block: 'center', inline: 'center' }); const r = (e.querySelector('rect.hit') || e).getBoundingClientRect(); await g.to(r.left + r.width / 2, r.top + r.height / 2, 550); g.tap(); e.dispatchEvent(new Event('click')); await g.wait(1000); } }, 1],
+    ['Click the drawing to answer. The real part shows you what you found.', async () => { for (let i = 0; i < 3; i++) { const e = S(`.print [data-k=${m.W?.hunt() || ['rev', 'mat', 'len'][i]}]`); if (!e) break; await look('panel'); if (innerWidth < 901) e.scrollIntoView({ block: 'center', inline: 'center' }); const r = (e.querySelector('rect.hit') || e).getBoundingClientRect(); await g.to(r.left + r.width / 2, r.top + r.height / 2, 550); g.tap(); e.dispatchEvent(new Event('click')); await g.wait(1000); } }, 1],
     ['Now measure the part. Pick the right tool for the job.', async () => { await g.press('Measure', 700); await g.press(['thk', 'wall'].includes(m.W?.act?.()[0]) || !m.W ? 'Micrometer' : 'Dial caliper', 1300); }, 1],
     ['Read it to a thousandth of an inch and write it down.', async () => { if (!m.W) return; const [k, a] = m.W.act(); await g.point(() => S('#panel .print')); await g.wait(700); await g.type('#rd', a[k].toFixed(3)); await g.press('Write it down', 700); }, 1],
     ['Pass or fail? You make the call, and it goes on the inspection report.', async () => { if (!m.W) return; const [k, a] = m.W.act(), [n, t] = { thk: [.5, .005], wall: [.375, .005], hgt: [2.25, .01], wid: [2.5, .01], len: [4, .01] }[k]; await g.press(Math.abs(a[k] - n) <= t + 1e-9 ? 'It passes' : 'It fails', 800); }],
@@ -104,7 +106,7 @@ export const TOURS = {
   teach: async () => [
     ['This page is for teachers. Every station has a plan with a goal and something to turn in.', async () => { await g.point(() => S('.cols section'), .2); }],
     ['Here is what to buy, how many you need, and how to stay safe.', async () => { await g.point(() => [...document.querySelectorAll('#panel h3')].find(x => x.textContent.startsWith('What to have')), .1); }],
-    ['The big-screen quiz lets the whole class play in teams.', async () => { await g.press('Start a big-screen quiz', 1800); [...document.querySelectorAll('.big button')].find(b => b.textContent === 'Show the answer')?.click(); await g.wait(1600); [...document.querySelectorAll('.big button')].find(b => b.textContent === 'Close')?.click(); }]
+    ['The big-screen quiz lets the whole class play in teams.', async () => { await g.press('Start a big-screen quiz', 1800); await g.press(() => { const b = [...document.querySelectorAll('.big button')].find(b => b.textContent === 'Show the answer'); b?.scrollIntoView({ block: 'nearest' }); return b; }, 1600); [...document.querySelectorAll('.big button')].find(b => b.textContent === 'Close')?.click(); }]
   ]
 };
 
@@ -115,11 +117,11 @@ export function open() { // hand, ripple and shield; the player and the film bot
   const hand = h('div', { id: 'hand', 'aria-hidden': 'true' }), ripple = h('div', { id: 'ripple', 'aria-hidden': 'true' }); hand.innerHTML = HAND;
   run = { x: innerWidth * .55, y: innerHeight * .5, hand, ripple, paused: false, skip: false, dead: false, at: '' }; hand.style.transform = `translate(${run.x}px,${run.y}px)`; document.body.append(ripple, hand); document.body.classList.add('touring'); setDemo(true); return run;
 }
-export function close() { const r = run; if (!r) return; r.dead = true; run = null; removeEventListener('hashchange', r.nav); removeEventListener('keydown', r.key, true); for (const e of [r.hand, r.ripple, r.shield, r.bar]) e?.remove(); document.querySelector('.big')?.remove(); document.body.classList.remove('touring'); setDemo(false); }
+export function close() { const r = run; if (!r) return; r.dead = true; run = null; r.size?.disconnect(); removeEventListener('hashchange', r.nav); removeEventListener('keydown', r.key, true); for (const e of [r.hand, r.ripple, r.shield, r.bar]) e?.remove(); document.querySelector('.big')?.remove(); document.body.classList.remove('touring'); delete document.body.dataset.look; setDemo(false); }
 export async function start(ids, quick = false) {
   if (run) return; const back = document.activeElement, r = open(), text = h('p', { 'aria-live': 'polite' }, 'Starting…'), where = h('span', { class: 'small' }), fill = h('i'); let jump = false;
   const play = btn('Pause', () => { r.paused = !r.paused; play.textContent = r.paused ? 'Play' : 'Pause'; }), next = btn('Next', () => { r.skip = true; if (r.paused) play.click(); }), sect = ids.length > 1 ? btn('Next section', () => { jump = r.skip = true; if (r.paused) play.click(); }) : null, mine = btn('Try it yourself', () => finish(), 'go');
-  r.shield = h('div', { id: 'shield', onclick: () => { if (!r.paused) play.click(); } }); r.bar = h('div', { id: 'tour', role: 'dialog', 'aria-label': 'Walkthrough' }, h('div', { class: 'bar' }, fill), text, h('div', { class: 'row' }, play, next, sect, mine, where)); document.body.append(r.shield, r.bar); next.focus({ preventScroll: true });
+  r.shield = h('div', { id: 'shield', onclick: () => { if (!r.paused) play.click(); } }); r.bar = h('div', { id: 'tour', role: 'dialog', 'aria-label': 'Walkthrough' }, h('div', { class: 'bar' }, fill), text, h('div', { class: 'row' }, play, next, sect, mine, where)); document.body.append(r.shield, r.bar); r.size = new ResizeObserver(() => document.body.style.setProperty('--cap', r.bar.offsetHeight + 'px')); r.size.observe(r.bar); next.focus({ preventScroll: true });
   r.nav = () => { if (location.hash.slice(1) !== r.at) finish(false); }; addEventListener('hashchange', r.nav); r.key = e => { if (e.key === 'Escape') { e.preventDefault(); finish(); } }; addEventListener('keydown', r.key, true);
   let over = false; const finish = (reload = true) => { if (over) return; over = true; close(); if (reload) dispatchEvent(new Event('hf-reload')); back?.isConnected && back.focus?.({ preventScroll: true }); };
   try {

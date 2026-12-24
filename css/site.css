@@ -52,7 +52,10 @@ button.lbl{pointer-events:auto;cursor:pointer;min-height:32px}button.lbl:hover{b
 #hand{position:fixed;left:0;top:0;z-index:33;width:34px;height:42px;pointer-events:none;filter:drop-shadow(0 2px 3px #0007)}
 #ripple{position:fixed;left:0;top:0;z-index:31;width:60px;height:60px;margin:-30px;border:4px solid var(--tag);border-radius:50%;pointer-events:none;opacity:0}
 .touch{outline:4px solid var(--tag)!important;outline-offset:3px}
-@media(max-width:900px){#tour,.page #tour,[data-view=hangar] #tour{left:8px;right:8px;bottom:8px;width:auto;translate:none;padding:11px 13px}#tour p{font-size:16px}}
+/* On a phone the caption sits under the lesson, never on top of it, and the menus step aside until the walkthrough ends. */
+@media(max-width:900px){#tour,.page #tour,[data-view=hangar] #tour{position:relative;left:auto;bottom:auto;flex:none;width:auto;translate:none;padding:9px 13px 10px;box-shadow:none}#tour p{font-size:16px;line-height:1.4;min-height:2.8em}#tour .bar{margin-bottom:8px}#tour .row{margin-top:7px;gap:7px}#tour .btn{padding-inline:11px;min-height:44px}#tour span.small{flex-basis:100%;order:-1}
+ body.touring{height:100dvh}.touring header,.touring #guide{display:none}.touring .big{bottom:var(--cap,190px)}.touring #toast.on{bottom:calc(var(--cap,190px) + 12px)}}
+@media(min-width:601px) and (max-width:900px){#tour p{min-height:1.4em}#tour span.small{flex-basis:auto;order:0}}
 .why p{font-size:18px;max-width:66ch}
 /* short windows: keep the whole welcome card above the station bar */
 @media(max-height:680px) and (min-width:601px){#hero .rail a span{display:none}#hero .rail a{min-height:0}#hero h1{font-size:30px}#hero .say{padding-top:14px;padding-bottom:12px}#hero .say p{margin:6px 0;font-size:15.5px}#hero .say .row{margin:8px 0 0}}
@@ -129,7 +132,7 @@ ul,ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
  body{overflow:hidden}header{gap:8px;padding:0 10px;height:54px}.brand{font-size:0;gap:0}nav a{font-size:17px;padding:0 8px}.tools #sound{display:none}.tools a{padding:0 7px;font-size:17px}
  nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000);padding-right:30px}
  main{flex-direction:column}#stage{flex:none;height:46%}[data-view=hangar] #stage{height:auto;flex:1}
- #side{width:100%;flex:1;min-height:0;border-left:0;border-top:1px solid var(--line)}#guide{padding:5px 16px}#panel{padding:16px 16px 60px}.touring #panel{padding-bottom:230px}
+ #side{width:100%;flex:1;min-height:0;border-left:0;border-top:1px solid var(--line)}#guide{padding:5px 16px}#panel{padding:16px 16px 60px}.touring #panel{padding-bottom:130px}.touring #stage{height:38%}.touring[data-look=scene] #stage{height:60%}
  #hero h1{font-size:33px}#hero .say{max-width:none;right:0;padding:14px 16px}#hero .say p{font-size:15px;margin-top:7px}#hero .say p.small{font-size:13px}
  #hero .rail{grid-template-columns:1fr 1fr}#hero .rail a{min-height:0;padding:11px 14px;border-bottom:1px solid #ffffff2b}#hero .rail span{display:none}#hero .rail b{font-size:21px}#hero .rail a:last-child{grid-column:1/-1}
  .lbl.sta{font-size:17px;padding:6px 10px}.hudbar div{padding:5px 7px;font-size:12px;line-height:1.2}.hudbar b{font-size:17px}.stick{width:98px;height:98px;bottom:10px}.hint{display:none}
