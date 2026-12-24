@@ -2,6 +2,8 @@
 
 A free 3D training site for aerospace, defense and drone jobs. Students match a class to a job, practice the real tasks, log their hours, and show an employer what they worked on.
 
+**[Open the training](https://hangar-five.netlify.app)** · [About the project](https://hangar-five.netlify.app/about.html)
+
 ![The hangar, with five training stations around a drone](docs/hangar.jpg)
 
 ## Why I built it
@@ -47,7 +49,7 @@ There is nothing to install or build. You need Python 3.
 python tools/serve.py
 ```
 
-Then open http://127.0.0.1:8706. The site is plain files, so any web host will also work.
+Then open http://127.0.0.1:8706. The site is plain files, so any web host will also work. Settings for Netlify are in `netlify.toml`.
 
 ## Change it for your school
 

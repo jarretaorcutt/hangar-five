@@ -1,0 +1,10 @@
+/* Plain reading pages: About and Not found. */
+html,body.doc{height:auto;overflow:auto;display:block}
+.doc main{display:block;max-width:760px;margin:0 auto;padding:44px 22px 80px}
+.doc h1{font:700 clamp(36px,6vw,58px)/1.02 var(--disp);margin:0 0 18px;text-wrap:balance}
+.doc h2{font:700 30px/1.1 var(--disp);margin:44px 0 10px}
+.doc p,.doc li,.doc dd{font-size:18px;line-height:1.6}.doc .lead{font-size:21px}.doc p.small{font-size:14.5px;margin-top:44px}
+.doc a.btn{display:inline-block;text-decoration:none}
+.doc dt{font:700 22px/1.2 var(--disp);margin-top:18px}.doc dd{margin:2px 0 0}
+.doc video{display:block;width:100%;height:auto;background:#12202b;margin:26px 0 0}
+.doc .tools{margin-left:auto}
