@@ -69,6 +69,10 @@ This is practice. It does not replace hands-on training, and it is not a license
 
 Hangar Five is an independent project. It is not connected to or endorsed by the FAA or any employer, school or agency named in it.
 
+## Design a practice activity
+
+To design a practice exercise for a different field, see Jarret’s [guide to building a learning prototype with AI](https://jarretaorcutt.github.io/ai-tutoring/building-with-ai/).
+
 ## License
 
 [MIT](LICENSE). Use it, change it and share it. Fonts, three.js and map data keep their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
