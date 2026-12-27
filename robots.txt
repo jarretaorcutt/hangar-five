@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hangar-five.netlify.app/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/hangar-five/sitemap.xml
