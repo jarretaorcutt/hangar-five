@@ -1,0 +1,103 @@
+/* Test and troubleshoot a box, from the written procedure to the signed record. The models are in rig/gear/box-test.js. The deeper pages, the follow-up questions and the sources are in extra/box-test.js.
+   Designed by Jarret A. Orcutt, instructional designer. */
+(()=>{
+let H=null;const at=(name,o)=>()=>H.scene(name,o),F=Rig.BoxTest,look=(x,y,z,yaw,pitch,dist)=>({at:[x,y,z],yaw,pitch,dist});
+const V1={1:28,8:0},V2={1:28,4:27.4,8:0},V3={1:28,4:27.4,6:5,8:0},V4={1:28,4:27.4,6:5,7:0,8:0},TPS=['btTp2','btTp3','btTp4','btTp5','btTp6','btTp7'];
+/** Carry a probe through the air from one named place to another. */
+const hop=async(c,o,to,ms=800)=>{const a=o.position.clone(),b=H.at(to);await c.go(ms,t=>{o.position.lerpVectors(a,b,t);o.position.y+=Math.sin(t*Math.PI)*.4;H.leads()})};
+const live={on:true,amps:F.idle,black:'rtn',gnd:true};
+
+Rig.lesson({
+ slug:'box-test',title:'Test and troubleshoot a box',watch:'Watch the bench.',
+ view:look(.3,2.3,-.2,-4,34,13),
+ reads:{limit:['Current limit',()=>H.a,2,'A',()=>H.a>=.9&&H.a<=1.2?'good':'warn']},
+ build(c){H=c.data.H=Rig.Gear['box-test']();c.rig.add(H.group);H.attach(c.rig);H.scene('main')},
+ done:'You found the fault and proved it.',
+ end:'<p>You checked before you connected. You limited the current before you switched on. You cut the problem in half instead of guessing. Then you proved the cause, and only then came the iron.</p><p>A box that works again is not finished. It is finished when the <b>whole test</b> has passed and the record says so.</p>',
+ stops:[
+ {title:'Meet the box',say:'<p>This box takes 28 volts from the aircraft and makes 5 volts for a computer. On the bench, the gray <b>power supply</b> plays the aircraft. The gold resistor on the right is the <b>load</b>: it takes current like the real computer.</p>',
+  start:at('main',{probes:false}),view:look(.4,2.1,.2,-4,34,12.4),
+  pick:{ask:'Tap the connector where power goes into the box.',want:['btJ1','btP1'],hint:'Start at the power supply. Where does its cable end?',hints:{btJ2:'That cable leads to the load. Which one comes from the supply?',btP2:'That cable leads to the load. Which one comes from the supply?',btLoad:'The load uses the power at the end. Where does it enter the box?',btSupply:'Power starts there. Follow the cable to the box.'},list:['btJ1','btJ2','btLoad','btSupply','btMeter']},
+  async play(c){await c.fly(look(.9,2.3,.1,0,48,6.6));c.tell('In at J1, along seven parts from left to right, out at J2.');await c.wait(2800)},
+  why:'<p>Power comes in at <b>J1</b> and leaves at <b>J2</b>. Between the parts stand eight <b>test points</b>, small posts made for a meter probe. TP1 is at the input and TP8 is at the output. You will need them soon.</p>'},
+
+ {title:'Read before you touch',say:'<p>The paper in the back is the <b>test procedure</b>. It says what to do, in which order, and what each result must be. Line 1 is about your tools. A tool is in <b>calibration</b> when somebody has compared it with a known standard and its date has not passed.</p>',
+  start:at('gear',{paper:{k:'proc',at:1}}),view:look(-.1,2.4,.2,-2,30,12.2),
+  pick:{ask:'Today is 14 APR 2027. Tap the tool you may not use.',want:['btTagM','btMeter'],hint:'Compare each date with the test date on the procedure.',hints:{btTagS:'September comes after April. Is that tag still good?',btTagB:'June 30 is still ahead of you. Look at the other tags.',btSupply:'Its tag says September. Has that day passed?',btBob:'Its tag says June. Has that day passed?'},list:['btTagS','btTagB','btTagM']},
+  async play(c){await c.fly(look(3.6,2.4,1.2,-6,34,4.6));c.tell('The date passed 12 days ago. This meter goes back.');await c.wait(2300);H.tagSet.btTagM({d:'18 NOV 2027'});c.tell('A meter with a good date takes its place.');await c.wait(2300)},
+  why:'<p>The meter was due on 2 April. It may still read right, but <b>nobody can prove it</b>. Every number you write down today depends on it. So you get another meter first, and you write its number and date in the record.</p>'},
+
+ {title:'Test the cable first',say:'<p>The power cable has never been on this box. If one wire is in the wrong hole, it can burn the box in an instant. So the cable goes to a <b>breakout box</b> first. It brings each pin out to its own socket. This is a <b>safe-to-mate</b> test.</p>',
+  start:at('pins',{on:true,amps:0,black:'pin2',red:'pin1',lcd:['28.0','V','DC'],paper:{k:'pins'}}),view:look(1.1,2.5,.2,-3,40,8.8),
+  pick:{ask:'Compare the last two columns. Tap the socket that is wrong.',want:'btPin4',hint:'Go down the list. Where does FOUND differ from MUST BE?',hints:{btPin1:'Pin 1 must have 28 volts, and it does.',btPin2:'Pin 2 is the return. All the others are measured from there.',btPin3:'The list wants zero there. What did the meter find?'},list:['btPin1','btPin2','btPin3','btPin4','btPin5','btPin6']},
+  async play(c){await hop(c,H.pr,'pin4');H.lcd('28.0','V','DC');H.paper({k:'pins',mark:true});c.tell('28 volts on pin 4. That pin must be at zero.');await c.wait(2600);H.paper({k:'pins',mark:true,fix:true});H.lcd('0.0','V','DC');c.tell('The cable is repaired and tested again. Now it is safe to mate.');await c.wait(2600)},
+  why:'<p>Pin 4 had 28 volts, where the list wants <b>zero</b>. In the box, that pin leads to a small chip. The cable goes back for repair and gets the whole pin test again.</p><p>NASA uses this test to find crossed wires, too much voltage and reversed plus and minus <b>before</b> they reach flight hardware.</p>'},
+
+ {title:'Mate the connector',say:'<p>The cable is good. To <b>mate</b> means to join two connectors. Your wrist strap is on, because static can harm the parts in the box. The strap has its own lesson, Static and clean handling.</p>',
+  start(c){H.scene('mate',{on:true})},view:look(-1.5,2.2,1.1,-10,30,9),
+  order:{ask:'Tap them in the order you use them.',want:['btOut','btGround','btCap','btP1','btLog'],hint:'What has to be true before that is safe?',hints:{btP1:'Is the power off? Is the shell grounded? Did you look at the pins?',btCap:'The cap protects the pins. Two things come before you open it.',btLog:'You write down what you did. Did you do it yet?',btGround:'What should be dead before you touch anything?'},list:['btP1','btLog','btCap','btOut','btGround'],
+   on:n=>{if(n==='btOut')H.show(false,0,0);if(n==='btGround')H.ground(true);if(n==='btCap'){H.dust.position.set(1.2,1.82,2.5);H.dust.rotation.x=-Math.PI/2}if(n==='btP1')H.power('box',0);if(n==='btLog')H.logSet({on:true});Rig.current?.rig.shade()}},
+  async play(c){H.show(false,0,0);H.ground(true);H.dust.position.set(1.2,1.82,2.5);H.dust.rotation.x=-Math.PI/2;H.power('box',0);H.logSet({on:true});await c.fly(look(.3,2.1,1.2,-10,30,7.4));c.tell('Power off. Grounded. Pins checked. Pushed on straight. Logged.');await c.wait(2800)},
+  why:'<p><b>Power off</b> first, because pins that touch for a moment make sparks and jumps of voltage. Then <b>ground</b>, to drain static. Then look at the pins, line up the key, and push on straight. If it resists, stop, take it off and look.</p><p>The log counts how often the connector was used. Each time wears it a little.</p>'},
+
+ {title:'Ohms before volts',say:'<p>Before the first power, you ask the box a question: is there a <b>short</b>, a path with almost no resistance, between plus and return? The supply is not connected. The black probe is in pin 2, the return.</p>',
+  start:at('ohms',{mode:'ohm',black:'pin2'}),view:look(.7,2.2,.3,-3,40,10),
+  place:{ask:'Drag the red probe to the socket that answers the question.',tool:()=>H.pr,reach:.45,turn:k=>H.aim('red',k),move:()=>H.leads(),spots:()=>({pin1:H.at('pin1'),pin3:H.at('pin3'),pin5:H.at('pin5')}),names:{pin1:'Pin 1, +28 V',pin3:'Pin 3, chassis',pin5:'Pin 5, spare'},want:'pin1',hints:{pin3:'That tells you about the case. Which two pins will carry the power?',pin5:'Nothing is wired to a spare pin. Where will the 28 volts go in?'}},
+  async play(c){H.probe('red','pin1');c.tell('The reading climbs. The meter is charging the capacitors.');await c.go(2400,t=>{const r=300+4500*(1-Math.exp(-4.2*t))/(1-Math.exp(-4.2));H.lcd((r/1000).toFixed(2),'k\u03a9','\u03a9')});H.lcd('4.80','k\u03a9','\u03a9');c.tell('It settles at 4.8 thousand ohms. No short.');await c.wait(2400)},
+  why:'<p>It reads 4.8 kΩ. The k means thousand. The procedure for this training box wants more than 1 kΩ, so it passes. The number starts low and climbs, because the meter fills the <b>capacitors</b>, parts that store charge.</p><p>Measure ohms only when the power is off and the stored charge is gone.</p>'},
+
+ {title:'Set the current limit',say:'<p>A bench supply has a <b>current limit</b>. When something shorts, it holds the current there, so the damage stays small. This training box normally takes 0.42 amp. For a moment at the start it takes 0.80 amp. The output is still off.</p>',
+  scene:{read:['limit']},start:at('main',{limit:5,probes:false,paper:{k:'proc',at:4}}),view:look(-3.9,2.75,.2,8,14,6),
+  slide:{ask:'Set a limit that protects the box and still lets it start.',label:'Current limit',min:.1,max:5,step:.1,from:5,digits:1,unit:'A',best:1,on:v=>H.limit(v),goal:v=>v<.45?'That is less than the box needs to run. Its voltage would sag.':v<.85?'It could run on that, but what does it take in the first moment?':v>1.25?(v>3?'With a short, that much current could burn a trace off the board. Come closer to what the box needs.':'Closer. How much more than 0.80 does it need?'):true},
+  async play(c){c.tell('28.0 volts, 1 amp at the most. The output is still off.');await c.wait(2400)},
+  why:c=>`<p>The start takes ${F.start.toFixed(2)} amp, so a limit of about ${F.limit.toFixed(0)} amp leaves a little room. The procedure for this box says 1.00 A. A limit of 5 amps would protect nothing here.</p><p>The order matters: <b>set the volts, set the limit, connect, and then switch the output on</b>.</p>`},
+
+ {title:'The first look at power',say:'<p>Now the output is on. Watch the supply first, with a finger near the output button. The procedure wants 27.5 to 28.5 volts and <b>0.35 to 0.50 amp</b>.</p>',
+  scene:{read:[]},start:at('main',{on:true,amps:F.idle,probes:false,gnd:true,paper:{k:'proc',at:5}}),view:look(-4.1,3,.2,6,12,5.6),
+  pick:{ask:'Tap the reading that is out of its limits.',want:'btAmps',hint:'Hold each number against the limits in the text.',hints:{btVolts:'28.0 lies between 27.5 and 28.5.',btSet:'Those are the values you set. What does the box really take?'},list:['btVolts','btAmps','btSet']},
+  async play(c){await c.fly(look(.2,2.3,0,-4,34,11));c.tell('0.02 amp. The box is awake, but the load gets nothing.');await c.wait(2800)},
+  why:'<p>The voltage is right. But the box takes <b>0.02 amp</b>, far less than 0.35. Nothing is shorted. Something is <b>open</b>: a path is broken, and the load gets no current.</p><p>Low current is a clue, as good as high current. Write the number down before you go on.</p>'},
+
+ {title:'When the limit catches it',say:'<p>Last week, another box from this line went on the same bench. At once the display showed this: 3.1 volts, 1.00 amp, and the letters <b>CC</b>. They mean constant current: the supply is at its limit.</p>',
+  start:at('main',{on:true,volts:3.1,amps:1,cc:true,probes:false,gnd:true,paper:{k:'proc',at:5}}),view:look(-4.1,3,.2,6,12,5.6),
+  ask:{q:'What do you do first?',a:['Turn the limit up until the volts reach 28','Switch the output off and find the short with the power off','Leave it on and touch the parts to find the hot one'],c:1,why:['The box would get even more current. Where would all that power go?','','A hot part can burn you, and the damage grows with each second. What stops it?']},
+  async play(c){H.show(false,0,0);c.tell('Output off. The volts fall to zero.');await c.wait(2400)},
+  why:'<p>The box tries to take more than 1 amp, so the supply lowers the voltage to hold the limit. That points to a short. <b>Output off</b>, then look for it with the ohmmeter.</p><p>Never raise a limit to make a fault go away. Now back to our box, which has the opposite problem.</p>'},
+
+ {title:'Where the black probe goes',say:'<p>A voltage is a difference between two places. The limits in this procedure are all measured from the <b>return</b>, the path that takes the current back to the supply. Set the black probe there and leave it there.</p>',
+  start:at('main',{on:true,amps:F.idle,gnd:true,paper:{k:'proc',at:6}}),view:look(1.1,2.2,.5,-2,48,7.6),
+  place:{ask:'Drag the black probe to the return.',tool:()=>H.pk,reach:.4,turn:k=>H.aim('black',k),move:()=>H.leads(),spots:()=>({rtn:H.at('rtn'),tp8:H.at('tp8'),chassis:H.at('chassis')}),names:{rtn:'Post RTN',tp8:'Test point TP8',chassis:'A corner of the case'},want:'rtn',hints:{tp8:'That is the point you want to know about. It gets the red probe. Where is zero?',chassis:'In this box the case is not tied to the return inside. Which post has the return’s name on it?'}},
+  async play(c){H.probe('black','rtn');await hop(c,H.pr,'tp1',900);H.probe('red','tp1');H.lcd('28.0','V','DC');c.tell('TP1: 28.0 volts. The input is good.');await c.wait(2300);await hop(c,H.pr,'tp8',1000);H.probe('red','tp8');H.lcd('0.00','V','DC');c.tell('TP8: zero. It must be 4.90 to 5.10.');await c.wait(2600)},
+  why:'<p>Black on <b>RTN</b>, red on the point you ask about. The input is good and the output is dead. So the fault lies somewhere between TP1 and TP8. That is seven parts.</p><p>You work on live parts now. One hand holds the probe behind its guard. A slip from one post to the next makes a new short.</p>'},
+
+ {title:'Cut it in half',say:'<p>Good at TP1, dead at TP8. You could try every point in line. The <b>half-split</b> method is faster: measure in the middle, and one half is cleared at once. The paper in the back keeps track.</p>',
+  start:at('main',{...live,red:'tp8',lcd:['0.00','V','DC'],paper:{k:'chain',v:V1}}),view:look(1.1,2.5,-.5,-2,42,8.2),
+  pick:{ask:'Tap the best test point to measure next.',want:['btTp4','btTp5'],hint:'Which point leaves about the same number of parts on both sides?',hints:{btTp2:'If TP2 is good, you have cleared one part. Six are left. Can you clear more at once?',btTp3:'That clears two parts at best. Look nearer to the middle.',btTp6:'If TP6 is dead, five parts are still left. Look nearer to the middle.',btTp7:'If TP7 is dead too, six parts are left. Which point splits them evenly?'},list:TPS},
+  async play(c){await hop(c,H.pr,'tp4');H.probe('red','tp4');H.lcd('27.4','V','DC');H.paper({k:'chain',v:V2,lo:4});c.tell('TP4: 27.4 volts. Good. Everything to the left of it works.');await c.wait(3000)},
+  why:'<p>TP4 is good, so the fuse, the diode and the first choke all work. <b>One measurement cleared three parts.</b> The fault is between TP4 and TP8.</p><p>TP5 would have been as good a choice. With seven parts there is no exact middle.</p>'},
+
+ {title:'And in half again',say:'<p>Four parts are left: Q1, U1, R7 and L2. The same question again. A part counts as cleared when the point <b>behind</b> it is good.</p>',
+  start:at('main',{...live,red:'tp4',lcd:['27.4','V','DC'],paper:{k:'chain',v:V2,lo:4}}),view:look(1.6,2.5,-.5,-2,42,7.6),
+  pick:{ask:'Tap the point in the middle of what is left.',want:'btTp6',hint:'The fault is between TP4 and TP8. What lies in the middle?',hints:{btTp5:'That leaves one part on one side and three on the other. Is there an even split?',btTp7:'That leaves three parts on one side and one on the other. Is there an even split?',btTp3:'TP4 is good, so everything before it is cleared.',btTp2:'TP4 is good, so everything before it is cleared.',btTp4:'You just measured that one.'},list:TPS},
+  async play(c){await hop(c,H.pr,'tp6');H.probe('red','tp6');H.lcd('5.00','V','DC');H.paper({k:'chain',v:V3,lo:6});c.tell('TP6: 5.00 volts. The regulator works. Two parts are left.');await c.wait(2600);await hop(c,H.pr,'tp7',600);H.probe('red','tp7');H.lcd('0.00','V','DC');H.paper({k:'chain',v:V4,lo:6,hi:7,t:'Good at TP6, dead at TP7: look at R7.'});c.tell('TP7: zero. The voltage is lost between TP6 and TP7.');await c.wait(2800)},
+  why:'<p>TP6 has 5 volts and TP7 has none. Only <b>R7</b> and its two solder joints lie between them. It took three measurements. Point after point from the left would have taken six.</p><p>Notice what you know now: <b>where</b> the voltage is lost. You do not know <b>why</b> yet.</p>'},
+
+ {title:'Part or joint?',say:'<p>Many people change R7 now. But is R7 bad? The output is off, the cable is off, and the meter showed that the stored charge is gone. The dial is on ohms. The black probe is on the left wire of R7.</p>',
+  start:at('main',{mode:'ohm',black:'leadL',rest:[2.72,2.85,.9],restRot:[-.75,1.25,0],gnd:true,paper:{k:'chain',v:V4,lo:6,hi:7,t:'Good at TP6, dead at TP7: look at R7.'}}),view:look(2.3,2.35,-.35,-2,46,3.1),
+  place:{ask:'Drag the red probe to the spot that tests R7 alone, without its joint.',tool:()=>H.pr,reach:.22,turn:k=>H.aim('red',k),move:()=>H.leads(),spots:()=>({leadR:H.at('leadR'),tp7:H.at('tp7'),tp6:H.at('tp6')}),names:{leadR:'The right wire of R7',tp7:'Test point TP7',tp6:'Test point TP6'},want:'leadR',hints:{tp7:'Between R7 and TP7 there is also a solder joint. How do you leave it out?',tp6:'That is on the same side as the black probe. What would you measure?'}},
+  async play(c){H.probe('red','leadR');H.lcd('0.0','\u03a9','\u03a9');c.tell('Across R7 alone: 0.0 ohm. The resistor is good.');await c.wait(2700);await hop(c,H.pr,'tp7',700);H.probe('red','tp7');H.lcd('OL','M\u03a9','\u03a9');c.tell('Across R7 and its joint: OL, open. The joint is broken.');await c.wait(2700);H.pr.visible=H.pk.visible=false;H.leads();await c.fly(look(2.52,2.2,-.5,14,46,1.15));c.tell('Under the magnifier: a dark ring around the wire.');await c.wait(2600)},
+  why:'<p>R7 is good. Its value is so small that the meter shows 0.0. The path is open only when the <b>solder joint</b> is part of it. A crack runs around the wire.</p><p>That is proof: one test that passes, one that fails, and the joint is the only difference. A new resistor would have cost time, and nobody would have learned why it failed.</p>'},
+
+ {title:'Repair in the right order',say:'<p>You know the cause, and the box is still off. A repair on flight hardware is more than hot solder. Here are the four things you use.</p>',
+  start:at('fix'),view:look(1.4,2.1,1.5,-3,34,8.6),
+  order:{ask:'Tap them in the order you use them.',want:['btForm','btIron','btClean','btLoupe'],hint:'What must be finished before you use that?',hints:{btIron:'Who knows about the fault so far? What comes before you change the hardware?',btClean:'What will you clean off? It is not on the board yet.',btLoupe:'The last look comes at the end, on a clean joint.'}},
+  async play(c){H.fix.visible=false;await c.fly(look(2.52,2.2,-.55,14,46,1.3));await c.wait(500);H.joint(true);c.tell('New solder, smooth and shiny, up to the wire on all sides.');await c.wait(2800)},
+  why:'<p><b>Report, solder, clean, look.</b> The report comes first, so that the approval is there before the hardware changes and the fault does not get lost. Flux has to come off the board, and you see a clean joint better. So you clean before the last look.</p><p>The lesson Solder a through-hole joint shows the iron work. The report has a lesson too: Bad parts, traceability and root cause.</p>'},
+
+ {title:'Test it again',say:'<p>The joint is good, the box is back on the bench, and everybody is in a hurry. The first run failed at line 5. Look at the paper in the back.</p>',
+  start:at('main',{ok:true,probes:false,gnd:true,paper:{k:'proc'}}),view:look(.9,2.7,-.6,-2,30,8.8),
+  ask:{q:'Where does the second test start?',a:['At TP7, because that is where the fault was','At line 5, because the lines before it passed','At line 1, with the whole procedure'],c:2,why:['That shows one joint. What else could the repair have changed?','Those lines passed before somebody opened, heated and cleaned the box. Is it still the same box?','']},
+  async play(c){H.paper({k:'rec',n:4});c.tell('Lines 1 to 4 pass again.');await c.wait(1900);H.show(true,28,F.run);H.paper({k:'rec',n:5});c.tell('Output on: 0.42 amp. The load is working.');await c.wait(2200);H.pr.visible=H.pk.visible=true;H.probe('black','rtn');H.probe('red','tp8');H.lcd('4.97','V','DC');H.paper({k:'rec',n:6});c.tell('TP8: 4.97 volts. Pass.');await c.wait(2700)},
+  why:'<p>A repair makes a changed box. Hot solder, a slipped tool or a wire put back wrong can add a <b>new</b> fault. So the whole procedure runs again, from line 1.</p><p>The record keeps both runs. <b>The failed one stays in it</b>, with the cause and the repair. Do not erase it. The next technician with this symptom will thank you.</p>'}
+ ]});
+})();

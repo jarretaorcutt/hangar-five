@@ -14,6 +14,8 @@ export function h(tag, props = {}, ...kids) {
   el.append(...kids.flat(9).filter(x => x != null && x !== false));
   return el;
 }
+/** The credit. It stands on every page, print and record. tests/release.py checks that it is there. */
+export const CREDIT = 'Designed by Jarret A. Orcutt, instructional designer';
 export const p = (...t) => h('p', {}, ...t);
 export const btn = (text, onclick, cls = '', props = {}) => h('button', { type: 'button', class: 'btn ' + cls, onclick, ...props }, text);
 export const link = (text, href) => h('a', { href, target: '_blank', rel: 'noopener' }, text);

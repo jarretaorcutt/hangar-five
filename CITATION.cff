@@ -1,0 +1,21 @@
+# GitHub reads this file and shows a "Cite this repository" button.
+cff-version: 1.2.0
+message: Hangar Five is the work of Jarret A. Orcutt. Cite the author whenever you teach with it, print it, show it or quote it.
+type: software
+title: Hangar Five
+abstract: Free 3D training in the browser for aerospace, defense and drone jobs. Students study for the FAA Part 107 test, build a drone, solder, wire, measure parts and keep a training record.
+authors:
+  - family-names: Orcutt
+    given-names: Jarret A.
+    website: https://jarretaorcutt.github.io/
+version: 3.0.0
+date-released: 2026-12-28
+url: https://jarretaorcutt.github.io/hangar-five/
+license-url: https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE
+keywords:
+  - FAA Part 107 practice test
+  - drone training
+  - aerospace training
+  - wire harness assembly
+  - quality inspection
+  - career and technical education

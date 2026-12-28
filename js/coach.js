@@ -1,6 +1,6 @@
 // Part 107 coach: fly the rules, charts, weather, practice, mock test, class plan.
 import { show, has3d, good, bad, click, shuffle } from './engine.js';
-import { h, p, btn, link, more, table, bar, state, save, earn, toast, copy } from './ui.js';
+import { h, p, btn, link, more, table, bar, state, save, earn, toast, copy, CREDIT } from './ui.js';
 import { chartQ, metarQ, practiceQ, mockTest } from './exam.js';
 import { Q, AREAS } from './questions.js';
 import { SRC, CHECKED } from './data.js';
@@ -12,7 +12,7 @@ let tab = 'fly', panel, hud, body, F = null, C = null, mock = null, clock = 0, a
 const S = () => state.stats, bump = k => { S()[k] = (S()[k] || 0) + 1; save(); return S()[k]; };
 const flight = () => F ||= new Flight(), chartT = () => C ||= new ChartTable();
 const add = (...k) => body.append(...k.flat(9).filter(x => x != null && x !== false && x !== ''));
-const rule = s => /^107\./.test(s) ? link('Read rule ' + s, `https://www.law.cornell.edu/cfr/text/14/${s}`) : h('span', {}, 'Source: ' + s);
+const rule = s => /^(48|71|89|91|107)\.\d/.test(s) ? link('Read rule ' + s, `https://www.law.cornell.edu/cfr/text/14/${s}`) : h('span', {}, 'Source: ' + s);
 
 // ---------- one question ----------
 let lastQ = null;
@@ -22,7 +22,7 @@ function ask(q, done) {
   const bs = q.opts.map(o => { const b = h('button', { type: 'button', onclick: () => {
     bs.forEach((x, i) => { x.disabled = true; if (q.opts[i].ok) x.className = 'yes'; }); if (!o.ok) b.className = 'no'; o.ok ? good() : bad();
     if (q.id) { const m = state.missed; if (o.ok) { if (m[q.id] > 1) m[q.id]--; else delete m[q.id]; } else m[q.id] = (m[q.id] || 0) + 1; save(); }
-    after.append(h('div', { class: 'note ' + (o.ok ? 'yes' : 'no') }, h('b', {}, o.ok ? 'Right.' : 'Not this time.'), p(q.why), h('p', { class: 'small' }, rule(q.src))));
+    after.append(h('div', { class: 'note ' + (o.ok ? 'yes' : 'no') }, h('b', {}, o.ok ? 'Right.' : 'Not this time.'), o.no ? p(o.no) : null, p(q.why), h('p', { class: 'small' }, rule(q.src))));
     const nx = h('div', { class: 'row' }); after.append(nx); done(o.ok, nx, q);
     nx.querySelector('button')?.focus({ preventScroll: true });
   } }, o.t); return b; });
@@ -64,7 +64,7 @@ function wx() {
 function practice() {
   const slot = h('div'), weak = () => Object.keys(state.missed).length;
   const sel = h('select', { id: 'area', onchange: e => { area = e.target.value; next(); } }, [['all', 'Everything, mixed'], ...Object.entries(AREAS).map(([k, [n]]) => [k, n]), ['weak', `Ones I missed (${weak()})`]].map(([v, t]) => h('option', { value: v, selected: v === area }, t)));
-  add(p(`${Q.length} written questions, plus charts and weather reports that never repeat. Miss one and it comes back under “Ones I missed” until you get it right.`), h('label', { for: 'area' }, 'Topic'), sel, slot);
+  add(p(`${Q.length} written questions, plus charts and weather reports that never repeat. A wrong choice shows you why it is wrong. Miss a written question and it comes back under “Ones I missed” until you get it right.`), h('label', { for: 'area' }, 'Topic'), sel, slot);
   const next = () => { sel.lastChild.textContent = `Ones I missed (${weak()})`; const q = practiceQ(area, state.missed); if (!q) { slot.replaceChildren(h('div', { class: 'note yes' }, h('b', {}, 'Nothing here'), p('You have no missed questions waiting. Pick another topic.'))); return; } slot.replaceChildren(ask(q, (ok, nx) => { bump('done'); if (ok) bump('right'); nx.append(btn('Next question', next, 'go')); })); };
   next(); scenery();
 }
@@ -72,9 +72,9 @@ const mmss = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).pad
 function mockTab() {
   scenery(); clearInterval(clock);
   if (!mock) {
-    add(p('60 questions in two hours. You need 70 percent, which is 42 right. No hints until the end.'), table(['Topic', 'On this test', 'FAA range'], Object.entries({ r: '15 to 25%', a: '15 to 25%', w: '11 to 16%', l: '7 to 11%', o: '35 to 45%' }).map(([k, r]) => [AREAS[k][0], `${AREAS[k][1]} questions`, r])),
+    add(p('60 questions in two hours. You need 70 percent, which is 42 right. No hints until the end.'), table(['Topic', 'On this test', 'On the real test'], Object.values(AREAS).map(([n, k, pc]) => [n, k === 1 ? '1 question' : `${k} questions`, `${pc}%`])),
       S().best ? p(h('b', {}, `Your best score: ${S().best}%`)) : null, h('div', { class: 'row' }, btn('Start the test', () => { mock = { qs: mockTest(), i: 0, a: {}, flag: {}, end: Date.now() + 7200e3 }; draw(); }, 'go')),
-      h('p', { class: 'small' }, 'These questions were written for this site. They follow the FAA topic list, but they are not FAA questions. Stay on this page until you finish, because a refresh clears the test.')); return;
+      h('p', { class: 'small' }, 'These questions were written for this site. They follow the FAA topic list and the shares in force since September 29, 2025, but they are not FAA questions. The real test adds 5 trial questions that do not count. Stay on this page until you finish, because a refresh clears the test.')); return;
   }
   if (mock.done) return results();
   const t = h('b', { class: 'mono' }), q = mock.qs[mock.i], tick = () => { const s = Math.max(0, Math.round((mock.end - Date.now()) / 1000)); t.textContent = mmss(s); if (!s) finish(); }; tick(); clock = setInterval(tick, 1000);
@@ -89,12 +89,12 @@ function finish() { clearInterval(clock); mock.done = true; mock.ok = mock.qs.ma
 function results() {
   const r = mock.ok.filter(Boolean).length; add(h('p', { class: 'num' }, `${mock.pc}%`), p(`${r} of 60 right. ${mock.pc >= 70 ? 'That would pass.' : `You need 42. You were ${42 - r} short.`} ${mock.pc >= 70 && mock.pc < 85 ? 'Aim for 85 or better before you pay for the real one.' : ''}`),
     table(['Topic', 'Right'], Object.entries(AREAS).map(([k, [n]]) => { const ix = mock.qs.map((q, i) => i).filter(i => mock.qs[i].a === k); return [n, `${ix.filter(i => mock.ok[i]).length} of ${ix.length}`]; })),
-    h('div', { class: 'row' }, btn('Take a new test', () => { mock = null; draw(); }, 'go'), btn('Practice what I missed', () => { area = 'weak'; go('practice'); })), h('h3', {}, 'What you missed'), mock.qs.map((q, i) => mock.ok[i] ? null : more(`${i + 1}. ${q.q}`, q.media, p('You picked: ', mock.a[i] != null ? q.opts[mock.a[i]].t : 'nothing'), p(h('b', {}, 'Right answer: ' + q.opts.find(o => o.ok).t)), p(q.why), h('p', { class: 'small' }, rule(q.src)))));
+    h('div', { class: 'row' }, btn('Take a new test', () => { mock = null; draw(); }, 'go'), btn('Practice what I missed', () => { area = 'weak'; go('practice'); })), h('h3', {}, 'What you missed'), mock.qs.map((q, i) => mock.ok[i] ? null : more(`${i + 1}. ${q.q}`, q.media, p('You picked: ', mock.a[i] != null ? q.opts[mock.a[i]].t : 'nothing'), mock.a[i] != null ? p(q.opts[mock.a[i]].no) : null, p(h('b', {}, 'Right answer: ' + q.opts.find(o => o.ok).t)), p(q.why), h('p', { class: 'small' }, rule(q.src)))));
 }
 
 // ---------- class plan ----------
 export const COHORT = [
-  ['Rules', 'Read rules 107.12 to 107.51 together, out loud.', 'Practice: Rules, 30 questions', 'Fly “Inspect the tower” clean', 'Each person teaches one rule back in 60 seconds.'],
+  ['Rules', 'Read rules 107.12 to 107.51 together, out loud. Rules are almost half of the test.', 'Practice: Rules, 60 questions', 'Fly “Inspect the tower” clean', 'Each person teaches one rule back in 60 seconds.'],
   ['Airspace and charts', 'Trace Class B, C, D, E and G on a printed Reno chart.', 'Charts: 10 right', 'Fly “Survey the hospital roof” clean', 'Pairs pick a real address and decide if approval is needed.'],
   ['Weather', 'Decode the live KRNO report every morning.', 'Weather: 10 right', 'Fly “Check the canal under low clouds” clean', 'Go or no-go: the class votes, then defends it.'],
   ['Weight, power and batteries', 'Weigh a real drone with and without a payload.', 'Practice: Loading, until none are missed', 'Workshop sessions 1 to 4', 'Predict how hover time changes with load, then test it.'],
@@ -106,7 +106,7 @@ function cohort() {
     COHORT.map((c, i) => h('div', {}, h('h3', {}, `Week ${i + 1}: ${c[0]}`), h('ul', {}, h('li', {}, h('b', {}, 'In class: '), c[1]), h('li', {}, h('b', {}, 'On this site: '), c[2]), h('li', {}, h('b', {}, 'Hands-on: '), c[3]), h('li', {}, h('b', {}, 'Group: '), c[4])))),
     h('h3', {}, 'Booking the real test'), h('ol', {}, h('li', {}, 'Make an account in the FAA’s IACRA system and get your FAA tracking number.'), h('li', {}, 'Book the Unmanned Aircraft General, Small test at an approved test center. Check the current price when you book.'), h('li', {}, 'Bring government photo ID.'), h('li', {}, 'After you pass, finish the application in IACRA. The TSA runs a security check before the certificate is issued.')),
     h('div', { class: 'note' }, h('b', {}, 'Watch the January dates'), p('No one can book or take an FAA knowledge test on January 23, 24 or 25, 2027. A new booking system opens January 26. Tests already booked will carry over.'), link(SRC.atca[0], SRC.atca[1])),
-    h('p', {}, link(SRC.faa[0], SRC.faa[1])), h('div', { class: 'row' }, btn('Copy the plan', () => copy(COHORT.map((c, i) => `Week ${i + 1}: ${c[0]}\n- In class: ${c[1]}\n- On the site: ${c[2]}\n- Hands-on: ${c[3]}\n- Group: ${c[4]}`).join('\n\n'))), h('a', { href: '#teach' }, 'More teaching plans')), h('p', { class: 'small' }, `Test facts checked ${CHECKED}.`));
+    h('p', {}, link(SRC.faa[0], SRC.faa[1])), h('div', { class: 'row' }, btn('Copy the plan', () => copy(`Hangar Five. ${CREDIT}.\n\n` + COHORT.map((c, i) => `Week ${i + 1}: ${c[0]}\n- In class: ${c[1]}\n- On the site: ${c[2]}\n- Hands-on: ${c[3]}\n- Group: ${c[4]}`).join('\n\n'))), h('a', { href: '#teach' }, 'More teaching plans')), h('p', { class: 'small' }, `Test facts checked ${CHECKED}.`));
 }
 const scenery = () => { if (has3d()) { flight().fair(); F.scene(); show(F.w); } };
 const RUN = { fly, chart, wx, practice, mock: mockTab, cohort };

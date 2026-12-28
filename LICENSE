@@ -1,21 +1,51 @@
-MIT License
+Hangar Five
+Copyright (c) 2026 Jarret A. Orcutt. All rights reserved.
 
-Copyright (c) 2026 Jarret Orcutt
+Hangar Five belongs to Jarret A. Orcutt: the lessons, questions, words,
+pictures, 3D models and code. It is published so that anybody can learn with it.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+CITE THE AUTHOR
+Whenever you teach with it, print it, show it to others or quote it, you must
+name the author and the site. In a paper, write:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  Orcutt, J. A. (2026). Hangar Five [Computer software].
+  https://jarretaorcutt.github.io/hangar-five/
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+On a slide, a handout or a screen this is enough:
+
+  Hangar Five by Jarret A. Orcutt, jarretaorcutt.github.io/hangar-five
+
+On these terms you may, free of charge:
+  1. use the website, alone or with a class, and link to it;
+  2. print its pages and tests for your own study or for your own students,
+     with the author's name left on them;
+  3. quote short passages and show pictures of the screen in your own lessons,
+     papers, talks and news stories;
+  4. keep a copy on your own or your classroom's computers and use it offline
+     in the same way;
+  5. copy and change the code on GitHub to send the author a correction.
+
+For anything else, naming the author is not enough. You need written permission:
+  1. to publish, host or share the site, its code, models, pictures or text,
+     as they are or changed;
+  2. to sell them, or to put them into something you sell;
+  3. to remove or change the author's name.
+
+To ask for permission, write to the author:
+https://www.linkedin.com/in/jarret-orcutt
+
+Parts made by others keep their own licenses:
+  three.js                 MIT License              js/vendor/three-LICENSE.txt
+                                                    vendor/THREE-LICENSE.txt
+  B612, B612 Mono,
+  Saira Condensed          SIL Open Font License    fonts/README.txt
+  Land height data         U.S. Geological Survey   THIRD-PARTY.md
+The books, standards and rules named on the site belong to their publishers.
+
+Copies published before these terms came with the MIT License. Those copies keep
+it. Everything here from this version on is under the terms above.
+
+The site is for learning. On a real job, follow the drawing, the work
+instruction, the maker's documents and your supervisor. Everything is provided
+"as is", without warranty of any kind, express or implied. The author is not
+liable for any claim, damages or other liability that comes from using it.

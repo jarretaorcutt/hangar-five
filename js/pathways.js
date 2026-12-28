@@ -63,7 +63,7 @@ function draw() {
       job === 'assembler' ? h('div', { class: 'note' }, p('This is the fastest way in, and it pays the least of these jobs. Treat it as a first step. Test technicians in Reno earn about twice as much.')) : null,
       J.up ? h('p', {}, h('b', {}, 'Next step up: '), h('button', { type: 'button', class: 'btn', style: 'min-height:38px;padding:4px 12px', onclick: () => pickJob(J.up) }, JOBS[J.up].n)) : null,
       h('h4', {}, 'Credentials that help'), h('ul', {}, J.creds.map(c => h('li', {}, h('b', {}, CREDS[c].n), '. ', CREDS[c].w, CREDS[c].s ? [' ', h('a', { href: '#' + CREDS[c].s }, 'Get ready here')] : null))),
-      h('h4', {}, 'Local employers to look at'), J.emp.map(k => { const e = EMP[k]; return h('div', { class: 'note', id: 'emp-' + k }, h('b', {}, `${e.n}, ${e.city}`), p(e.what), p(e.now), link('Open its site', e.url)); }),
+      h('h4', {}, 'Local employers to look at'), h('p', {}, h('a', { href: 'aerospace-employers.html' }, 'See employers in other states')), J.emp.map(k => { const e = EMP[k]; return h('div', { class: 'note', id: 'emp-' + k }, h('b', {}, `${e.n}, ${e.city}`), p(e.what), p(e.now), link('Open its site', e.url)); }),
       h('p', { class: 'small' }, 'A match means the work fits. It does not mean this employer has that job open today.')),
     h('div', { class: 'row' }, btn(state.cls === cls && state.job === job ? 'Saved to your passport' : 'Save this path', () => { state.cls = cls; state.job = job; earn('path', `${C.n} to ${J.n}`); save(); good(); draw(); }, 'go'), h('a', { href: '#' + (J.st[0]) }, `Start with the ${stName[J.st[0]].toLowerCase()}`)),
     h('h3', {}, 'Records, background checks and clearances'),

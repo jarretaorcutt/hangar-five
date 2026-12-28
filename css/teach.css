@@ -1,0 +1,97 @@
+/* The teacher's pages: class.html, report.html, lab-sheets.html, schools.html and grade.html. It comes after page.css. */
+.doc main.wide{max-width:1120px}
+.doc main .lead{max-width:44ch;text-wrap:pretty}
+.doc main :is(p,li,dd,summary):not(.lead){max-width:74ch}
+.tools a[aria-current]{border-bottom-color:var(--tag)}
+.printOnly{display:none}
+.doc main .small,.doc main small{font-size:14.5px!important;line-height:1.5}
+
+/* class.html, the teacher */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:0 48px;align-items:start}
+.pick{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:8px 0 0}
+.pick legend{font:700 21px/1.2 var(--disp);padding:0 10px 0 0}
+label.pickRow{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 0;min-height:48px;cursor:pointer;font:inherit}
+.pickRow input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--skybg)}
+.pickRow b{display:block;font-size:16.5px}.pickRow small{display:block}
+.linkCard{position:sticky;top:16px;padding:20px;border:2px solid var(--ink)}
+.linkCard .cardName{margin:0;font-size:27px;overflow-wrap:anywhere}
+.qrBox{margin:14px 0}.qrBox svg{display:block;width:100%;max-width:320px;height:auto;background:#fff}
+.linkCard input{font:14px/1.4 var(--mono)}
+/* class.html, the student */
+.doc main .due{font:700 23px/1.2 var(--disp);color:var(--tagink)}
+.doc main .work{list-style:none;margin:20px 0 0;padding:0}
+.doc main .work li{max-width:none;margin:0;padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);gap:3px 20px;align-items:baseline}
+.work a{font:700 24px/1.15 var(--disp);padding:3px 0}.work span{grid-column:1;font-size:16px;line-height:1.45}.work small{grid-column:2;grid-row:1/3;text-align:end;max-width:26ch;font-size:15px!important}
+.work .done small{color:var(--ok);font-weight:700}.work .started small{color:var(--tagink);font-weight:700}
+
+/* report.html */
+.over main{outline:4px dashed var(--sky);outline-offset:10px}
+#paste{min-height:110px;font:14px/1.45 var(--mono)}
+.grid :is(th,td){padding-right:18px}.grid tbody th{font:700 16px/1.4 var(--body);border-bottom:1px solid var(--line);padding:9px 18px 9px 0;white-space:nowrap}.grid td{white-space:nowrap;font-variant-numeric:tabular-nums}
+.doc main .yes{color:var(--ok);font-weight:700}.doc main .no:not(.note){color:var(--tagink);font-weight:700}.doc main .none{color:var(--soft)}
+.doc main .note.yes{border-left-color:var(--ok)}#toast:not(.on){visibility:hidden}
+.note.yes{color:inherit!important;font-weight:400!important}
+.meterLine{display:inline-flex;gap:12px;align-items:center;white-space:nowrap}.meterLine i{display:block;width:90px;height:8px;background:var(--line)}.meterLine i b{display:block;height:100%;background:var(--ok)}
+.student{border-top:3px solid var(--ink);margin-top:44px;scroll-margin-top:16px}.student h2{margin-top:14px!important;overflow-wrap:anywhere}
+.stack td:first-child{width:46%}
+
+/* lab-sheets.html: a sheet is paper, so it is white on both the light and the dark page */
+.sheetList{columns:2 260px;list-style:none;padding:0!important}.sheetList a{display:inline-block;padding:7px 0}.sheetList [aria-current]{font-weight:700;color:var(--ink)}
+.sheet{color-scheme:light;background:#fff;color:#12202b;border:1px solid var(--line);margin:28px 0 0;padding:clamp(18px,4vw,44px);scroll-margin-top:12px}
+.doc main .sheet :is(p,li,span){font-size:14.5px;line-height:1.45;max-width:none}.doc main .sheet p{margin:6px 0}
+.sheet .small{color:#4b5b67;font-size:13px!important}
+.doc main .sheet h2{margin:0;font-size:33px}.doc main .sheet h3{margin:14px 0 4px;font-size:20px}
+.sheetTop{display:flex;justify-content:space-between;gap:20px;align-items:end;border-bottom:3px solid #12202b;padding-bottom:8px}.sheetTop p{margin:0!important}.sheetTime{white-space:nowrap;font-weight:700}
+.sheet .who{display:grid;grid-template-columns:2fr 2fr 1fr;gap:18px;margin:16px 0 12px!important}.sheet .who span,.sheet .sign span{border-bottom:1px solid #12202b;padding-bottom:3px;min-height:26px}
+.sheet .sign{margin-top:18px!important}.sheet .sign span{display:block}
+.sheet :is(ul,ol){margin:4px 0;padding-left:20px}.sheet li{margin:3px 0}.sheet ol>li{margin:7px 0}.sheet ol>li::marker{font-weight:700}
+.sheetTwo{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.sheet .safe{border-left:4px solid #cf2027;padding-left:14px}
+.sheet .boxes{list-style:none;padding:0}.sheet .boxes li{display:grid;grid-template-columns:15px 1fr;gap:9px}.sheet .boxes li::before{content:"";width:13px;height:13px;border:1.5px solid #12202b;margin-top:4px}
+.sheet footer{margin-top:16px;padding-top:7px;border-top:1px solid #12202b;font-size:12.5px;line-height:1.4}
+
+/* The same look as on paper (see @media print below), on a copy that nobody sees. js/sheets.js measures it, so that a long sheet gets smaller letters and stays on one page. */
+.doc main .paper{position:absolute;left:-9999px;top:0;width:7.5in;padding:0;border:0;margin:0;visibility:hidden}
+.doc main .paper :is(p,li,span){font-size:var(--fs,10pt);line-height:1.36}
+.doc main .paper h2{font-size:23pt}
+.doc main .paper h3{font-size:13.5pt;margin:7pt 0 1pt}
+.doc main .paper .who{grid-template-columns:2fr 2fr 1fr;margin:9pt 0 7pt!important}
+.doc main .paper li{margin:2pt 0}
+.doc main .paper footer{font-size:9pt;margin-top:9pt}
+.doc main .paper .small{font-size:9pt!important}
+.doc main .paper .sheetTwo{grid-template-columns:1fr 1fr}
+.doc main .paper .sheetTop{display:flex}
+.doc main .paper ol>li{margin:4.5pt 0}
+
+/* grade.html: a lesson inside a school's course */
+.grade.on{height:100vh;height:100dvh;overflow:hidden;display:flex}.grade.on :is(main,header){display:none}
+.grade iframe{display:none;flex:1;width:100%;border:0}.grade.on iframe{display:block}
+#bar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:8px 14px;background:#12202b;color:#fff}#bar[hidden]{display:none}#bar .btn{border-color:#fff;color:#fff}#bar .btn:hover{background:#ffffff22}
+
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.linkCard{position:static}.doc main{padding-top:28px}}
+@media(max-width:600px){
+ .doc .tools a{padding:0 6px;font-size:16.5px}
+ .doc main .work li{grid-template-columns:minmax(0,1fr)}.work small{grid-column:1;grid-row:auto;text-align:start;max-width:none}
+ .sheetTwo{grid-template-columns:1fr}.sheet .who{grid-template-columns:1fr}.sheetTop{display:block}.stack td:first-child{width:auto;font-weight:700;padding-left:0}.stack td:first-child::before{display:none}
+}
+@page{size:letter;margin:.5in}
+@media print{
+ :root{color-scheme:light}
+ body.doc{background:#fff}.doc main,.doc main.wide{max-width:none;padding:0}
+ .doc main :is(p,li):not(.sheet *){font-size:11pt}.doc main table{font-size:10pt}
+ .noprint,.doc main .row,.skip{display:none!important}.printOnly{display:revert}
+ .two{display:block}.linkCard{position:static;text-align:center;border:0}.qrBox svg{margin:auto;width:4in;max-width:none}.linkCard ol{display:inline-block;text-align:start}.linkCard .mono{font-size:9pt!important;overflow-wrap:anywhere}
+ .student{break-before:page;margin-top:0}tr,.sheetTwo,h2,h3{break-inside:avoid}h2,h3,summary{break-after:avoid}
+ summary{list-style:none}.meterLine i{border:1px solid #000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .sheet{border:0;margin:0;padding:0;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
+ .doc main .sheet :is(p,li,span){font-size:var(--fs,10pt);line-height:1.36}
+ .doc main .sheet h2{font-size:23pt}
+ .doc main .sheet h3{font-size:13.5pt;margin:7pt 0 1pt}
+ .doc main .sheet .who{grid-template-columns:2fr 2fr 1fr;margin:9pt 0 7pt!important}
+ .doc main .sheet li{margin:2pt 0}
+ .doc main .sheet footer{font-size:9pt;margin-top:9pt}
+ .doc main .sheet .small{font-size:9pt!important}
+ .doc main .sheet .sheetTwo{grid-template-columns:1fr 1fr}
+ .doc main .sheet .sheetTop{display:flex}
+ .doc main .sheet ol>li{margin:4.5pt 0}
+}

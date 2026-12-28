@@ -1,5 +1,7 @@
 # Hangar Five
 
+**Designed by Jarret A. Orcutt, instructional designer**
+
 A free 3D training site for aerospace, defense and drone jobs. Students match a class to a job, practice the real tasks, log their hours, and show an employer what they worked on.
 
 **[Open the training](https://jarretaorcutt.github.io/hangar-five)** · [About the project and one-minute video](https://jarretaorcutt.github.io/hangar-five/about.html)
@@ -20,7 +22,7 @@ I teach instructional design, applied AI and AI governance. This project puts al
 - **Applied AI.** I set the goals and directed the design. Claude wrote the code.
 - **AI governance.** There are no accounts, ads or trackers. Facts have sources and dates. A simulator badge is never called a certificate. No AI grades or answers students, and a person signs off on real skills.
 
-Jarret Orcutt
+Jarret A. Orcutt, instructional designer
 
 ## What is inside
 
@@ -32,8 +34,20 @@ Jarret Orcutt
 | Solder and wire lab | Make and inspect solder joints, build a wire harness, find the fault with a meter |
 | Quality shop | Read a print, measure a part to a thousandth of an inch, write up a bad part, walk the shop floor |
 
+**The 3D lessons.** Twelve lessons in two bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
+
+| Bay | Lessons |
+|---|---|
+| Electrical bench | Electricity and the meter, schematics and wire lists, static and clean handling, through-hole soldering, surface mount and rework, wire harness, test and troubleshoot a box |
+| Quality | Read the print, geometric tolerances, measure to a thousandth, first article inspection, bad parts and root cause |
+
 There is also:
 
+- **The Work Order.** Build one flight box from the traveler to the sign-off, with a different defect each time.
+- **Practice exams.** FAA Part 107, the FAA mechanic General subjects, and *Shop ready*. None of them gives a certificate.
+- **Review.** Steps a student missed come back after 1, 3, 7 and 21 days with a new question.
+- **Employer map.** Employers across the United States with the page where each one lists its jobs.
+- **Teacher tools.** A class link, a report for each student, printed lab sheets, and lesson files for a course system.
 - **Walkthroughs.** Press "Show me how" at any station and the site runs itself. The home page has a two-minute tour.
 - **Passport.** Badges, résumé lines and an hours log. Practice time counts by itself, and students add their hands-on hours.
 - **Training record.** One page a student can send to an employer. It says plainly that the student kept it and no one has verified it.
@@ -51,10 +65,13 @@ python tools/serve.py
 
 Then open http://127.0.0.1:8706. The site is plain files, so any web host will also work. The live site runs on GitHub Pages from this branch: a push to `main` publishes it. `404.html` uses the full `/hangar-five/` path.
 
-## Change it for your school
+## Where things are
 
 - **Classes, jobs, pay, employers and credentials** are in `js/data.js`. Each fact group lists its source.
-- **Test questions** are in `js/questions.js`.
+- **Part 107 questions** are in `js/questions.js`. The other two exams are in `exam/`.
+- **Employers** are in `js/employers.js`.
+- **The 3D lessons** are in `lessons/`. The engine is in `rig/`, the steps of a lesson in `course/play/`, and its deeper pages, follow-up questions and sources in `extra/`. After you change a lesson, run `node tools/lesson.mjs` to rewrite its page.
+- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/play.py`, `python tests/jobs.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
 - **The map** shows Northern Nevada. The land is in `js/terrain-data.js`, and the town labels are in `js/pathways.js`.
 
 Pay, job ads and rules were checked December 23, 2026. Check them again before you teach from them.
@@ -75,4 +92,10 @@ To design a practice exercise for a different field, see Jarret’s [guide to bu
 
 ## License
 
-[MIT](LICENSE). Use it, change it and share it. Fonts, three.js and map data keep their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
+Hangar Five is the work of Jarret A. Orcutt. All rights reserved. You may use it, teach with it and print it for your own students, free of charge, with the author's name on it. To publish it, host it, sell it or change it for your own site, you need written permission. The full terms are in [LICENSE](LICENSE).
+
+Cite it like this:
+
+> Orcutt, J. A. (2026). *Hangar Five* [Computer software]. https://jarretaorcutt.github.io/hangar-five/
+
+Fonts, three.js and map data keep their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).

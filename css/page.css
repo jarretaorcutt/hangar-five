@@ -1,16 +1,17 @@
 /* Plain reading pages: About and Not found. */
 html,body.doc{height:auto;overflow:auto;display:block}
 .doc main{display:block;max-width:760px;margin:0 auto;padding:44px 22px 80px}
-.doc h1{font:700 clamp(36px,6vw,58px)/1.02 var(--disp);margin:0 0 18px;text-wrap:balance}
-.doc h2{font:700 30px/1.1 var(--disp);margin:44px 0 10px}
-.doc p,.doc li,.doc dd{font-size:18px;line-height:1.6}.doc .lead{font-size:21px}.doc p.small{font-size:14.5px}.doc p.small:last-child{margin-top:44px}
-.doc a.btn{display:inline-block;text-decoration:none}
-.doc dt{font:700 22px/1.2 var(--disp);margin-top:18px}.doc dd{margin:2px 0 0}
-.doc video{display:block;width:100%;height:auto;background:#12202b;margin:14px 0 0}
+.doc main h1{font:700 clamp(36px,6vw,58px)/1.02 var(--disp);margin:0 0 18px;text-wrap:balance}
+.doc main h2{font:700 30px/1.1 var(--disp);margin:44px 0 10px}
+.doc main p:not(.flat-page *),.doc main li:not(.flat-page *),.doc main dd:not(.flat-page *){font-size:18px;line-height:1.6}.doc main:not(#x) .lead{font-size:21px}.doc main:not(#x) p.small{font-size:14.5px}.doc main:not(#x) p.small:last-child{margin-top:44px}
+.doc main a.btn{display:inline-block;text-decoration:none}
+.doc main dt:not(.flat-page *){font:700 22px/1.2 var(--disp);margin-top:18px}.doc main:not(#x) dd{margin:2px 0 0}
+.doc main video{display:block;width:100%;height:auto;background:#12202b;margin:14px 0 0}
 .doc .tools{margin-left:auto}
+.doc main:not(#x) p.by{margin:26px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;font-size:14.5px}
 /* Guides: tables, practice questions and callouts. */
-.doc h3{font:700 23px/1.15 var(--disp);margin:28px 0 6px}
-.doc table{font-size:16px;line-height:1.5}.doc td{padding-right:16px}
-.doc .note{margin:22px 0;padding:14px 18px;background:var(--wash);border-left:5px solid var(--tag)}
-.doc .quiz>li{margin:0 0 22px}.doc .quiz details{margin-top:6px}
-.doc h2,.doc h3{scroll-margin-top:16px}
+.doc main h3:not(.flat-page *){font:700 23px/1.15 var(--disp);margin:28px 0 6px}
+.doc main table{font-size:16px;line-height:1.5}.doc main td{padding-right:16px}
+.doc main .note:not(.flat-page *){margin:22px 0;padding:14px 18px;background:var(--wash);border-left:5px solid var(--tag)}
+.doc main .quiz>li{margin:0 0 22px}.doc main .quiz details{margin-top:6px}
+.doc main h2,.doc main h3{scroll-margin-top:16px}

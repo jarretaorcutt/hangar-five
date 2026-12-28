@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Jarret A. Orcutt">
+<title>Read student reports | Hangar Five</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See which steps each student got right the first time and which skills need another lesson. Print it or save a spreadsheet. Nothing leaves your computer.">
+<link rel="canonical" href="https://jarretaorcutt.github.io/hangar-five/report.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 32%27%3E%3Cpath d=%27M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z%27 fill=%27%2312202b%27/%3E%3Cpath d=%27M14 30v-9h20v9z%27 fill=%27%23cf2027%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hangar Five">
+<meta property="og:title" content="Read student reports from Hangar Five">
+<meta property="og:description" content="See which steps each student got right the first time and which skills need another lesson. Print it or save a spreadsheet. Nothing leaves your computer.">
+<meta property="og:url" content="https://jarretaorcutt.github.io/hangar-five/report.html">
+<meta property="og:image" content="https://jarretaorcutt.github.io/hangar-five/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/teach.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="brand" href="./"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z" fill="currentColor"/><path d="M14 30v-9h20v9z" fill="var(--tag)"/></svg>Hangar Five</a><div class="tools"><a href="class.html">Class</a><a href="report.html" aria-current="page">Reports</a><a href="lab-sheets.html">Lab sheets</a><a href="schools.html">Schools</a></div></header>
+<main id="main" class="wide">
+<div class="noprint">
+<h1>Read student reports</h1>
+<p class="lead">See who got which step right the first time, and what to teach again.</p>
+<label for="paste">Paste report links</label>
+<textarea id="paste" spellcheck="false" autocomplete="off" aria-describedby="how"></textarea>
+<p class="small" id="how">You can paste many at once, also a whole email or chat. Files work too: choose them, or drop them on this page.</p>
+<div class="row"><button type="button" class="btn go" id="add" disabled>Add these reports</button><button type="button" class="btn" id="choose" disabled>Choose files</button><button type="button" class="btn" id="sample" disabled>Try it with a made-up class</button></div>
+<input type="file" id="files" multiple accept=".txt,.json,text/plain,application/json" hidden>
+<p class="small">The reports are read in this browser. They are not sent anywhere, and this page keeps nothing. When you close or reload it, they are gone. Save the CSV or keep the links.</p>
+</div>
+<div id="told" role="status" class="noprint"></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<div id="out"></div>
+<p class="by">Designed by Jarret A. Orcutt, instructional designer. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="rig/record.js"></script>
+<script type="module" src="js/report.js"></script>
+</body>
+</html>

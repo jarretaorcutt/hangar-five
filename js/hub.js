@@ -2,8 +2,9 @@
 import { T, World, show, M, mat, box, cyl, slab, group, mesh, tube, torus, decal, textTex, canvasTex, isDark, tween, reduced, lerp } from './engine.js';
 import { makeDrone, bench, tray, matTop, propDisc } from './models.js';
 import { loadLand, makeLand } from './land.js';
-import { $, h, bar, state, btn } from './ui.js';
+import { $, h, bar, state, btn, CREDIT } from './ui.js';
 import { STATIONS } from './data.js';
+import { BAYS } from './catalog.js';
 
 let W = null, night = null;
 const PI = Math.PI;
@@ -56,15 +57,15 @@ async function build() {
   w.onTick((dt, t) => { d.position.y = 2.7 + Math.sin(t * 1.3) * .12; d.rotation.y = t * .16 + .6; d.rotation.z = Math.sin(t * .9) * .03; d.rotation.x = Math.cos(t * 1.1) * .03; d.userData.spin(dt, reduced ? 0 : 34); });
 
   // five stations
-  const at = { pathways: [-9.6, 0, 3.4, .55], 'drone-test': [-9.4, 0, -5.4, .75], workshop: [0, 0, -7.4, 0], solder: [9.4, 0, -5.4, -.75], quality: [9.6, 0, 3.4, -.55] };
-  const mk = { pathways: await mapTable(), 'drone-test': simBooth(), workshop: buildBench(), solder: solderBench(), quality: qualBench() };
-  for (const s of STATIONS) {
+  const at = { pathways: [-10.4, 0, 4.6, .6], 'drone-test': [-11.2, 0, -1.8, .85], structures: [-6.4, 0, -8.6, .4], workshop: [0, 0, -7.8, 0], aircraft: [7.6, 0, -8.2, -.5], solder: [11.2, 0, -1.8, -.85], quality: [10.4, 0, 4.6, -.6] };
+  const mk = { pathways: await mapTable(), 'drone-test': simBooth(), workshop: buildBench(), solder: solderBench(), quality: qualBench(), structures: sheetBench(), aircraft: engineStand() };
+  for (const s of stops()) {
     const g = mk[s.id], [x, y, z, ry] = at[s.id]; g.position.set(x, y, z); g.rotation.y = ry; w.add(g);
     const open = () => fly(g, s.id); w.pickable(g, open, 'Open ' + s.n);
-    w.label(new T.Vector3(x, 0, z), s.n, { cls: 'sta', click: open, dy: 4.7 });
+    w.label(new T.Vector3(x, 0, z), s.id === 'structures' ? 'Structures' : s.n, { cls: 'sta', click: open, dy: 4.7 });
   }
-  function fly(g, id) { const p = g.position; w.look({ r: 9, theta: g.rotation.y, phi: 1.2, target: [p.x, 2.4, p.z] }); setTimeout(() => { location.hash = id; }, reduced ? 0 : 620); }
-  w.home = () => { w.look({ r: 25, theta: .3, phi: 1.33, target: [0, 3.1, -2] }, true); w.look({ r: 23, theta: 0, phi: 1.36, target: [0, 3.3, -2] }); w.touched = false; };
+  function fly(g, id) { const p = g.position; w.look({ r: 9, theta: g.rotation.y, phi: 1.2, target: [p.x, 2.4, p.z] }); setTimeout(() => { const s = stops().find(s => s.id === id); if (s.href) location.href = s.href; else location.hash = id; }, reduced ? 0 : 620); }
+  w.home = () => { w.look({ r: 25, theta: .3, phi: 1.33, target: [0, 3.1, -2] }, true); w.look({ r: 23, theta: 0, phi: 1.36, target: [innerWidth > 900 ? -3 : 0, 3.3, -2] }); w.touched = false; };
   w.onTick((dt, t) => { if (!w.touched && !reduced) w.goal.theta = Math.sin(t * .12) * .16; });
   return w;
 }
@@ -107,6 +108,24 @@ function qualBench() {
   const mic = group(torus(.42, .07, M.darkAlu(), 0, 0, 0, PI * 1.25), cyl(.09, .09, .7, M.alu(), .75, 0, 0)); mic.children[1].rotation.z = PI / 2; mic.children[0].rotation.z = PI * .85; mic.position.set(1.15, 3.55, .5); mic.rotation.x = -PI / 2; g.add(mic);
   const hg = group(slab(.7, .14, .7, .05, M.steel(), 0, .07, 0), box(.12, 2, .14, M.steel(), 0, 1.1, -.15), slab(.4, .3, .3, .05, M.red(), 0, 1.3, -.08), box(.6, .05, .08, M.steel(), .35, 1.2, .02)); hg.position.set(-1.35, 3.4, -.55); g.add(hg); return g;
 }
+/** The five stations, and the two bays that are lessons only. */
+const stops = () => [...STATIONS, ...BAYS.filter(b => ['structures', 'aircraft'].includes(b.id) && b.lessons.length).map(b => ({ id: b.id, n: b.n, d: b.d, href: 'lessons.html#' + b.id }))];
+function sheetBench() {
+  const g = legsTable(5.4, 3, '#c69b63'); const m = matTop(4.6, 2.4, '#3a4148'); m.position.y = 2.9; g.add(m);
+  const a = slab(2.9, .06, 1.5, .03, M.alu(), -.5, 3.05, .1), b = slab(1.7, .06, 1.5, .03, mat('#8fae7a', .5, .2), .75, 3.12, .1); a.rotation.y = b.rotation.y = .12; g.add(a, b);
+  for (let i = 0; i < 6; i++) for (const x of [.15, .5]) { const X = x - .02, Z = -.45 + i * .22; g.add(i % 3 === 1 ? cyl(.06, .06, .5, mat('#c98a2b', .4, .3), X, 3.36, Z, 12) : mesh(new T.SphereGeometry(.05, 12, 8, 0, PI * 2, 0, PI / 2), M.alu(), X, 3.15, Z)); }
+  const gun = group(cyl(.2, .2, 1.1, M.steel()), cyl(.12, .16, .4, M.steel(), 0, .72, 0), cyl(.08, .08, .5, M.black(), 0, 1.1, 0), slab(.26, .9, .36, .08, M.red(), .42, -.35, 0)); gun.children[3].rotation.z = .35; gun.rotation.z = PI / 2; gun.rotation.y = .5; gun.position.set(-1.35, 3.2, .85); g.add(gun);
+  g.add(slab(.5, .4, .7, .04, M.steel(), 2.05, 3.12, .8)); const bay = group(); for (let i = 0; i < 4; i++) { const r = mesh(new T.TorusGeometry(1.5, .06, 8, 40, PI), M.alu(), 0, 0, i * -.55); bay.add(r); } const skin = new T.Mesh(new T.CylinderGeometry(1.56, 1.56, 1.8, 40, 1, true, -PI / 2, PI * .55), new T.MeshStandardMaterial({ color: '#a9bd96', roughness: .5, metalness: .25, side: T.DoubleSide })); skin.rotation.x = -PI / 2; skin.position.z = -.82; bay.add(skin); bay.scale.setScalar(.9); bay.position.set(0, 2.95, -.4); g.add(bay); return g;
+}
+function engineStand() {
+  const g = group(), e = group(), prof = (l, m) => { const x = mesh(new T.LatheGeometry(l.map(p => new T.Vector2(...p)), 48), m); x.material.side = T.DoubleSide; return x; };
+  e.add(prof([[1.5, 0], [1.62, .12], [1.62, 1.1], [1.45, 1.9], [1.36, 1.9], [1.4, 1.1], [1.42, .1]], mat('#e9ecea', .35, .1)), prof([[1.62, .6], [1.63, .62], [1.63, .8], [1.62, .82]], mat('#1a659a', .4)), prof([[.95, 1.5], [.8, 2.3], [.95, 2.9], [.7, 3.6], [.5, 4.1]], M.darkAlu()), prof([[.72, 3.3], [.66, 4], [.42, 4.5]], M.steel()), mesh(new T.ConeGeometry(.3, .6, 28).rotateX(PI), M.black(), 0, -.12, 0));
+  for (let i = 0; i < 22; i++) { const b = slab(.26, .03, 1.1, .012, M.steel()); const q = group(b); b.position.z = .82; b.rotation.z = .6; q.rotation.y = i / 22 * PI * 2; q.position.y = .32; e.add(q); }
+  for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2; e.add(tube([[Math.cos(a) * .98, 1.7, Math.sin(a) * .98], [Math.cos(a + .3) * 1.02, 2.4, Math.sin(a + .3) * 1.02], [Math.cos(a + .1) * .9, 3.3, Math.sin(a + .1) * .9]], .035, i % 2 ? M.copper() : M.steel())); }
+  e.rotation.x = -PI / 2; e.position.set(0, 3.1, 2); g.add(e);
+  const y = mat('#e8b320', .5); for (const z of [1.1, -1.4]) g.add(tube([[-1.5, .35, z], [-1.5, 2, z], [-.95, 2.35, z]], .1, y), tube([[1.5, .35, z], [1.5, 2, z], [.95, 2.35, z]], .1, y), box(3.2, .16, .2, y, 0, .4, z)); for (const x of [-1.5, 1.5]) { g.add(box(.2, .16, 2.9, y, x, .4, -.15)); for (const z of [1.1, -1.4]) { const w = cyl(.2, .2, .14, M.rubber(), x, .2, z); w.rotation.z = PI / 2; g.add(w); } }
+  return g;
+}
 function plane() {
   const g = new T.Group(), wh = new T.MeshPhysicalMaterial({ color: '#f5f6f4', roughness: .3, clearcoat: .8 }), bl = mat('#1a659a', .35);
   const prof = [[0, -4.6], [.12, -4.2], [.42, -2.6], [.78, -.6], [.86, .8], [.76, 2.2], [.5, 3], [.28, 3.35], [0, 3.4]].map(p => new T.Vector2(...p));
@@ -124,8 +143,8 @@ const wingGeo = (span, chord) => { const s = new T.Shape(); s.moveTo(-chord * .3
 export async function enter({ stage }) {
   const done = s => s.skills.filter(k => state.skills[k]).length / s.skills.length;
   $('#hero').replaceChildren(
-    h('div', { class: 'say' }, h('h1', {}, 'Train for the aerospace jobs next door'), h('p', {}, 'Five hands-on stations for drone, defense and aircraft work in Northern Nevada. Pick one and start.'), h('div', { class: 'row' }, btn('Take the two-minute tour', () => import('./tour.js').then(m => m.start(STATIONS.map(s => s.id).concat('passport'), true)), 'go')), h('p', { class: 'small', style: 'color:inherit' }, 'An independent project by Jarret Orcutt. Free to use. ', h('a', { href: '#about' }, 'Why I built it'))),
-    h('div', { class: 'rail' }, STATIONS.map(s => h('a', { href: '#' + s.id }, h('b', {}, s.n), h('span', {}, s.d), bar(done(s), s.n + ' progress'))))
+    h('div', { class: 'say' }, h('h1', {}, 'Train for aerospace and drone jobs'), h('p', {}, 'Learn drones, electronics, wiring and quality inspection by doing the work in 3D. Pick a bench and start.'), h('div', { class: 'row' }, btn('Take the two-minute tour', () => import('./tour.js').then(m => m.start(STATIONS.map(s => s.id).concat('passport'), true))), h('a', { class: 'btn go', href: 'lessons.html' }, 'See all lessons')), h('p', { class: 'small', style: 'color:inherit' }, CREDIT + '. Free to use. ', h('a', { href: '#about' }, 'Why I built it'))),
+    h('div', { class: 'rail' }, stops().map(s => h('a', { href: s.href || '#' + s.id }, h('b', {}, s.n), h('span', {}, s.d), s.skills ? bar(done(s), s.n + ' progress') : null)))
   );
   if (!W || night !== isDark()) { W?.clearLabels(); W = await build(); }
   if (location.hash.slice(1) && location.hash !== '#hangar') return;

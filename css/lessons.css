@@ -1,0 +1,31 @@
+/* The page with all lessons, and the exam page. */
+.all main{max-width:1080px}
+.bays{flex-wrap:wrap;gap:4px 8px;margin:22px 0 8px}
+.bays a{border:1px solid var(--line);padding:0 14px;min-height:44px}
+.bay{scroll-margin-top:16px;border-top:3px solid var(--ink);margin-top:38px;padding-top:12px}
+.bay h2{margin-top:0}
+.lessonList{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.lessonList li{margin:0;display:flex}
+.lessonList a{flex:1;display:flex;flex-direction:column;gap:6px;padding:14px 16px 13px;border:1px solid var(--line);background:var(--wash);color:var(--ink);text-decoration:none}
+.lessonList a:hover{border-color:var(--sky)}
+.lessonList b{font:700 22px/1.1 var(--disp)}
+.lessonList span{font-size:14.5px;line-height:1.45}
+.lessonList small{margin-top:auto;padding-top:4px}
+.lessonList .done{background:var(--okbg)}.lessonList .done small{color:var(--ok);font-weight:700}
+.lessonList .started small{color:var(--tagink);font-weight:700}
+
+.exam main{max-width:820px}
+.exam .qtop{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;font-variant-numeric:tabular-nums}
+.exam fieldset{border:0;margin:20px 0 0;padding:0}
+.exam legend{font:700 25px/1.2 var(--disp);padding:0;margin-bottom:14px}
+.exam .opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;border:1px solid var(--line);cursor:pointer;min-height:48px;line-height:1.45}
+.exam .opt:hover{border-color:var(--sky)}
+.exam .opt input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--skybg)}
+.exam .opt.right{background:var(--okbg);border-color:var(--ok)}.exam .opt.wrong{background:var(--nobg);border-color:var(--tag)}
+.exam .tell{border-left:4px solid var(--sky);padding:2px 0 2px 14px;margin:16px 0}
+.exam .row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.exam .dots{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}
+.exam .dots button{min-width:36px;min-height:36px;padding:0;border:1px solid var(--line);background:none;cursor:pointer;font-size:13px}
+.exam .dots .has{background:var(--wash);font-weight:700}.exam .dots .flag{border-color:var(--tag);border-width:2px}.exam .dots [aria-current]{outline:3px solid var(--sky)}
+.exam table{border-collapse:collapse;width:100%}.exam td,.exam th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.exam .miss{border-top:1px solid var(--line);padding:12px 0}

@@ -1,0 +1,134 @@
+/* Writes lessons/<slug>.html from the lesson itself (course/play/<slug>.js and extra/<slug>.js), so the written version always says the same as the 3D version.
+   Run it after you change a lesson:   node tools/lesson.mjs
+   With --check it changes nothing and fails when a page is out of date. */
+import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n'),SITE='https://jarretaorcutt.github.io/hangar-five/';
+/** The five bays and their lessons, in the order a student takes them. A lesson shows up once its two files are there. */
+const BAYS=[
+ {id:'drones',n:'Drones',d:'Fly for pay, build and repair.',jobs:'Drone pilot, drone technician',station:'workshop',lessons:['charts','weather','flight-rules','drone-build','drone-faults','survey']},
+ {id:'electrical',n:'Electrical bench',d:'Solder, wire and test.',jobs:'Electronics assembler, test technician, avionics',station:'solder',lessons:['electricity','schematics','static','soldering','surface-mount','harness','box-test']},
+ {id:'structures',n:'Assembly and structures',d:'Fasten, rivet, seal and laminate.',jobs:'Structures and composite technician',station:'hangar',lessons:['tool-control','torque','safety-wire','rivets','sealant','composites']},
+ {id:'quality',n:'Quality',d:'Read it, measure it, decide.',jobs:'Inspector, machinist, CNC operator',station:'quality',lessons:['blueprint','tolerances','measuring','first-article','nonconformance']},
+ {id:'aircraft',n:'Aircraft',d:'Systems, inspection and the logbook.',jobs:'Aircraft mechanic',station:'hangar',lessons:['how-it-flies','ground-handling','weight-balance','hydraulics','turbine','corrosion']}];
+const there=s=>['course/play/','extra/'].every(d=>fs.existsSync(path.join(root,d+s+'.js'))),ALL=BAYS.flatMap(b=>b.lessons.filter(there).map(s=>[s,b])),args=process.argv.slice(2),only=args.filter(a=>!a.startsWith('--')),bayOf=Object.fromEntries(ALL);
+/** What a page needs that the lesson does not say stands in extra/<slug>.js as Extra[slug].page: {gear:[files in rig/gear],goal,time,warn,facts:{numbers its reasons quote},note}. */
+const esc=t=>String(t).replace(/&(?!\w+;|#)/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),plain=t=>t.replace(/<[^>]+>/g,''),slugOf=t=>String(t).toLowerCase().replace(/<[^>]+>|['’]/g,'').replace(/&amp;/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const CREDIT='Designed by Jarret A. Orcutt, instructional designer';
+function load(slug){
+ const any=()=>new Proxy(function(){},{get:(t,k)=>k in t?t[k]:k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:any(),apply:()=>any(),construct:()=>any(),set:(t,k,v)=>(t[k]=v,true)}),mock=o=>new Proxy(o,{get:(t,k)=>k in t?t[k]:any()});
+ const w={console,window:null};w.window=w;vm.createContext(w);vm.runInContext(read(`extra/${slug}.js`),w,{filename:`extra/${slug}.js`});
+ const o=w.Extra[slug].page;if(!o?.gear||!o.goal)throw new Error(`extra/${slug}.js has no page:{gear,goal,time}`);let L;const H=mock({...o.facts});
+ w.Rig=mock({...o.facts,Harness:o.facts||{},Gear:new Proxy({},{get:()=>()=>H}),PARTS:{},lesson:l=>L=l});w.THREE=any();
+ vm.runInContext(read(`course/play/${slug}.js`),w,{filename:`course/play/${slug}.js`});
+ const c=mock({data:{},L});try{L.build?.(c)}catch(e){throw new Error(`${slug}: build does not run without 3D: ${e.message}`)}return{o,L,c,x:w.Extra[slug],S:w.Sources,K:w.Skills,PARTS:o.gear.map(g=>read(`rig/gear/${g}.js`)).join('\n')}}
+const text=(v,c)=>typeof v==='function'?v(c):v||'';
+function page(slug){
+ const {o,L,c,x,S,K,PARTS}=load(slug),bay=bayOf[slug]||BAYS.find(b=>b.lessons.includes(slug)),name=n=>(new RegExp(`\\b${n}:\\['([^']+)'`).exec(PARTS)||[])[1]||n,url=`${SITE}lessons/${slug}.html`,title=`${L.title}: free 3D lesson`,warn=o.warn||/const WARN='([^']+)'/.exec(read('rig/play.js'))[1];
+ const src=l=>`<ul class="cite-list">${l.map(([id,at])=>`<li><a href="${S[id].url}">${esc(S[id].title)}</a>, ${esc(at)}. <span class="by">${esc(S[id].by)}.</span></li>`).join('')}</ul>`,line=(l,k)=>`<div class="cite">${l?.length?`<p class="cite-src">Source: ${l.map(([id,at])=>`<a href="${S[id].url}">${esc(S[id].short)}</a>, ${esc(at)}`).join('; ')}.</p>`:''}${k?`<p class="cite-skill">Skill: ${esc(K[k].can)}.</p>`:''}</div>`;
+ const task=s=>{const p=s.pick||s.order||s.slide||s.place||s.turn;
+  if(s.ask)return[text(s.ask.q,c),`<ol class="abc">${text(s.ask.a,c).map(a=>`<li>${a}</li>`).join('')}</ol>`,text(s.ask.a,c)[s.ask.c]];
+  if(s.pick){const w=[].concat(p.want)[0],l=p.list||[];return[p.ask.replace(/^Tap /,'Choose ').replace('Turn them, zoom in, and tap','Choose'),l.length?`<ul>${l.map(n=>`<li>${name(n)}</li>`).join('')}</ul>`:'',name(w)]}
+  if(s.order)return[p.ask.replace(/^Tap/,'Put'),`<ul>${[...p.want].sort().map(n=>`<li>${name(n)}</li>`).join('')}</ul>`,p.want.map(name).join(', then ')];
+  if(s.place)return[p.ask.replace(/^Drag (.+) to (?:its|where it is) (\w+)\.$/,(m,a,b)=>`Where does ${a} go?`),`<ul>${Object.values(p.names).map(n=>`<li>${n}</li>`).join('')}</ul>`,p.names[p.want]];
+  return[p.ask,`<p class="small">${p.label}: from ${p.min} to ${p.max} ${p.unit||''}</p>`,`${p.best} ${p.unit||''}`]};
+ const steps=L.stops.map((s,i)=>{const [q,list,ans]=task(s);return`<section class="step" id="read-${slugOf(s.title)}"><h3><span>${i+1}</span> ${s.title}</h3>${text(s.say,c)}<p class="turn"><b>${q}</b></p>${list}<details><summary>Show the answer</summary><p><b>${ans.replace(/\.$/,'')}.</b></p>${text(s.why,c)}</details></section>`}).join('\n');
+ const D=L.stops.filter(s=>x.stops[s.title]?.deep),deep=D.map(s=>{const e=x.stops[s.title],p=e.deep;return`<details id="flat-${slugOf(s.title)}"><summary><b>${p.title}</b> <span>${s.title}</span></summary><div class="flat-page"><div class="say">${p.say}</div><div class="flat-live"></div>${[['job','On the job'],['rule','The rule']].filter(([k])=>p[k]).map(([k,n])=>`<div class="deep-note ${k}"><h3>${n}</h3><p>${p[k]}</p></div>`).join('')}${(e.more||[]).map(m=>`<div class="flat-more"><h3>One more question</h3><p>${m.q}</p><ol>${m.a.map(a=>`<li>${a}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><b>${m.a[m.c]}.</b> ${m.why}</p>${line(m.src,m.skill||e.skill)}</details></div>`).join('')}<div class="deep-src"><h3>Where this comes from</h3>${src(p.src)}${line(null,p.skill||e.skill)}</div></div></details>`}).join('\n');
+ const extra=Object.keys(x.stops).filter(t=>!L.stops.some(s=>s.title===t));if(extra.length)throw new Error(`extra/${slug}.js has pages for steps that do not exist: ${extra}`);
+ const data={'@context':'https://schema.org','@type':['LearningResource','WebPage'],name:L.title,description:o.goal,url,inLanguage:'en-US',isAccessibleForFree:true,learningResourceType:'Interactive 3D lesson',teaches:[...new Set(Object.values(x.stops).map(e=>K[e.skill].can))],author:{'@type':'Person',name:'Jarret A. Orcutt',jobTitle:'Instructional designer',url:'https://jarretaorcutt.github.io/'},copyrightHolder:{'@type':'Person',name:'Jarret A. Orcutt'},creditText:CREDIT,license:'https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE',isPartOf:{'@type':'WebSite',name:'Hangar Five',url:SITE}};
+ const js=f=>`<script src="../${f}"></script>`,used=[...new Set(Object.values(x.stops).flatMap(e=>[...(e.src||[]),...(e.deep?.src||[]),...(e.more||[]).flatMap(m=>m.src||[])]).map(r=>r[0]))];
+ return`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Jarret A. Orcutt">
+<title>${title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="${esc(o.goal)} Free, in 3D, with every rule cited.">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 32%27%3E%3Cpath d=%27M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z%27 fill=%27%2312202b%27/%3E%3Cpath d=%27M14 30v-9h20v9z%27 fill=%27%23cf2027%27/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hangar Five">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${esc(o.goal)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+${['css/fonts','css/site','css/page','rig/rig','rig/play','rig/cite','rig/deep',...(o.chart?['rig/chart']:[]),'css/lesson'].map(f=>`<link rel="stylesheet" href="../${f}.css">`).join('\n')}
+<script type="application/ld+json">${JSON.stringify(data)}</script>
+${js('rig/record.js')}
+${js('rig/words.js')}
+</head>
+<body class="doc lesson has-play"${o.warn?` data-warn="${esc(o.warn)}"`:''}>
+<a class="skip" href="#main">Skip to the written lesson</a>
+<header><a class="brand" href="../"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z" fill="currentColor"/><path d="M14 30v-9h20v9z" fill="var(--tag)"/></svg>Hangar Five</a><div class="tools"><a href="../lessons.html#${bay.id}">All lessons</a></div></header>
+<section class="play" data-play="${slug}" aria-label="${esc(L.title)} in 3D"><p class="play-wait">Loading the 3D lesson.</p><noscript><p class="play-none">The 3D lesson needs JavaScript. Everything it teaches is written out below.</p></noscript></section>
+<main id="main">
+<h1>${L.title}</h1>
+<p class="lead">${o.goal}</p>
+<p class="small">${L.stops.length} steps. ${o.time}. Free, no account.</p>
+<p class="realWarn">${warn}</p>
+<h2>The lesson in writing</h2>
+<p>The same steps as in 3D, for paper or for a computer that cannot show the picture.</p>
+${steps}
+<section class="flat" id="flat"><h2>Go deeper</h2><p>One more page on ${D.length} steps of the 3D lesson. Open a drawer to read it.</p>
+${deep}
+</section>
+<h2>Where the numbers come from</h2>
+<ul>${used.map(id=>`<li><a href="${S[id].url}">${esc(S[id].title)}</a>. ${esc(S[id].by)}.</li>`).join('')}</ul>
+<p>${o.note||'Your shop’s drawing and the maker’s instructions come first. When they ask for something else, follow them.'}</p>
+<p class="by">${CREDIT}. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p>
+</main>
+${['vendor/three','rig/skin','rig/form','rig/post','rig/pace','rig/stage','rig/hands',...(o.chart?['rig/chart']:[]),...o.gear.map(g=>'rig/gear/'+g),'rig/cite','rig/deep','extra/'+slug,'rig/play','course/play/'+slug,'rig/sound'].map(f=>js(f+'.js')).join('\n')}
+</body>
+</html>
+`}
+let old=0;const put=(f,now)=>{const had=fs.existsSync(path.join(root,f))?read(f):'';if(now===had)return;if(args.includes('--check')){console.log('OUT OF DATE',f);old++}else{fs.writeFileSync(path.join(root,f),now);console.log('wrote',f)}};
+for(const [slug] of ALL)if(!only.length||only.includes(slug))put(`lessons/${slug}.html`,page(slug));
+// The list every other page reads: js/catalog.js
+if(!only.length)put('js/catalog.js',`// Written by tools/lesson.mjs. The bays, their lessons and the steps of each lesson.\nexport const BAYS = ${JSON.stringify(BAYS.map(({lessons,...b})=>({...b,lessons:lessons.filter(there).map(s=>{const {o,L,x,K}=load(s);return{id:s,t:L.title,goal:o.goal,time:o.time,steps:L.stops.map(p=>p.title),tasks:L.stops.filter(p=>p.ask||p.pick||p.order||p.slide||p.place||p.turn).length,skills:Object.fromEntries([...new Set(Object.values(x.stops).map(e=>e.skill))].map(k=>[k,K[k].can]))}})})),null,1)};\n`);
+// lessons.html: every bay, lesson, exam and big job on one page. js/lessons-page.js adds the student's own progress.
+const MORE=[['exam.html?id=shop-ready','exam/shop-ready.js','Shop ready','Exam','40 questions on prints, solder, wire, torque and measuring.'],['./#drone-test','js/questions.js','FAA Part 107 practice','Exam','60 questions a try, with fresh charts and weather.'],['exam.html?id=general','exam/general.js','Mechanic General practice','Exam','60 questions a try on the FAA General subjects.'],['work-order.html','work-order.html','The Work Order','Big job','Build one flight box from the traveler to the sign-off.'],['grounded.html','grounded.html','Grounded','Big job','One aircraft, ten hidden faults. Prove each cause.'],['shift.html','shift.html','The Shift','Big job','24 short jobs across the five bays.'],['walk.html','walk.html','Walk through the workplace','Look around','An aircraft hangar, an electronics factory and a drone flight line.'],['aerospace-employers.html','aerospace-employers.html','Find an employer','Look around','A map of employers across the United States, by trade and state.'],['planner.html','planner.html','Design a repair shop','Look around','Lay out benches, tools and safety in 3D.']];
+if(!only.length){const info=ALL.map(([s,b])=>{const {o,L}=load(s);return{s,b,t:L.title,g:o.goal,m:o.time,n:L.stops.length}}),desc=`${info.length} free 3D lessons in drones, electronics, aircraft structures, quality inspection and aircraft maintenance. Designed by Jarret A. Orcutt.`,url=SITE+'lessons.html',icon=/<link rel="icon"[^>]+>/.exec(read('about.html'))[0],logo=/<a class="brand"[\s\S]*?<\/a>/.exec(read('about.html'))[0];
+put('lessons.html',`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Jarret A. Orcutt">
+<title>All lessons: free 3D aerospace and drone training | Hangar Five</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${url}">
+${icon}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hangar Five">
+<meta property="og:title" content="All lessons on Hangar Five">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/lessons.css">
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ItemList',name:'Hangar Five lessons',author:{'@type':'Person',name:'Jarret A. Orcutt'},itemListElement:info.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.t,url:`${SITE}lessons/${x.s}.html`}))})}</script>
+</head>
+<body class="doc all">
+<a class="skip" href="#main">Skip to the lessons</a>
+<header>${logo}<div class="tools"><a href="review.html">Review</a><a href="./#passport">Passport</a><a href="./#teach">Teach</a></div></header>
+<main id="main">
+<h1>All lessons</h1>
+<p class="lead">You learn each job by doing it in 3D. Start in any bay.</p>
+<p id="next" class="next" hidden></p>
+<nav class="bays" aria-label="Bays">${BAYS.filter(b=>info.some(x=>x.b===b)).map(b=>`<a href="#${b.id}">${b.n}</a>`).join('')}</nav>
+${BAYS.map(b=>{const l=info.filter(x=>x.b===b);return l.length?`<section class="bay" id="${b.id}"><h2>${b.n}</h2><p>${b.d} <span class="small">Jobs: ${b.jobs.toLowerCase()}.</span></p><ol class="lessonList">${l.map(x=>`<li><a href="lessons/${x.s}.html" data-lesson="${x.s}" data-of="${x.n}"><b>${esc(x.t)}</b><span>${esc(x.g)}</span><small>${x.n} steps. ${esc(x.m)}.</small></a></li>`).join('')}</ol></section>`:''}).join('\n')}
+${['Exam','Big job','Look around'].map(k=>{const l=MORE.filter(m=>m[3]===k&&fs.existsSync(path.join(root,m[1])));return l.length?`<section class="bay" id="${k.toLowerCase().replace(' ','-')}"><h2>${{Exam:'Exams',['Big job']:'Big jobs',['Look around']:'Look around'}[k]}</h2>${k==='Exam'?'<p>These are practice exams. They do not give you a certificate.</p>':''}<ul class="lessonList">${l.map(m=>`<li><a href="${m[0]}"><b>${m[2]}</b><span>${m[4]}</span></a></li>`).join('')}</ul></section>`:''}).join('\n')}
+<p class="by">${CREDIT}. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p>
+</main>
+<script src="rig/record.js"></script>
+<script src="js/lessons-page.js"></script>
+</body>
+</html>
+`)}
+if(!only.length){const has=read('sitemap.xml'),pages=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')&&!/^(404|google|index)/.test(f)),...ALL.map(([s])=>`lessons/${s}.html`)],was=Object.fromEntries([...has.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)/g)].map(m=>[m[1],m[2]])),day=new Date().toISOString().slice(0,10);
+put('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['',...pages.sort()].map(f=>`  <url><loc>${SITE}${f}</loc><lastmod>${was[SITE+f]||day}</lastmod></url>`).join('\n')}\n</urlset>\n`)}
+process.exit(old?1:0);

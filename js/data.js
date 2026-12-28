@@ -4,6 +4,7 @@ export const CHECKED = 'December 23, 2026';
 export const SRC = {
   bls: ['U.S. Bureau of Labor Statistics, Reno metro wages, May 2025', 'https://www.bls.gov/oes/tables.htm'],
   acs: ['FAA test standards for remote pilots', 'https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf'],
+  psi: ['PSI, what is on the drone test: shares since September 29, 2025', 'https://media.psiexams.com/faa/UAG_Information_Bulletin.pdf'],
   atca: ['FAA testing advisory, November 2026', 'https://www.faa.gov/training_testing/testing/November_2026_Special_Edition_ATCA.pdf'],
   p107: ['The Part 107 rules', 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107'],
   faa: ['FAA: become a certificated remote pilot', 'https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot'],

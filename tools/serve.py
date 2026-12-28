@@ -7,4 +7,5 @@ class H(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def end_headers(self): self.send_header('Cache-Control', 'no-store'); super().end_headers()
     def log_message(self, *a): pass
+ThreadingHTTPServer.request_queue_size = 256  # Several test browsers at once fill the usual line of 5, and Windows refuses the rest.
 ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1]) if len(sys.argv) > 1 else 8706), H).serve_forever()

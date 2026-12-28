@@ -2,6 +2,7 @@
 import { boot, show, setMuted, isDark, hum } from './engine.js';
 import { $, h, btn, state, onChange, addTime, persist, inDemo, today, hm } from './ui.js';
 import { STATIONS } from './data.js';
+import { BAYS } from './catalog.js';
 
 const LOAD = {
   hangar: () => import('./hub.js'), pathways: () => import('./pathways.js'), 'drone-test': () => import('./coach.js'),
@@ -10,7 +11,8 @@ const LOAD = {
 };
 const NAMES = { hangar: 'Hangar Five', passport: 'Passport', teach: 'Teach', about: 'About', record: 'Training record', ...Object.fromEntries(STATIONS.map(s => [s.id, s.n])) };
 const panel = $('#panel'), hud = $('#hud'), isStation = id => STATIONS.some(s => s.id === id);
-$('#nav').append(...STATIONS.map(s => h('a', { href: '#' + s.id }, s.n)));
+const BAY = { solder: 'electrical', quality: 'quality', workshop: 'drones', 'drone-test': 'drones' };
+$('#nav').append(h('a', { href: 'lessons.html' }, 'All lessons'), ...STATIONS.map(s => h('a', { href: '#' + s.id }, s.n)));
 boot($('#stage'));
 let mod = null, going = 0, view = '';
 async function go() {
@@ -38,7 +40,7 @@ onChange(count); count();
 const clock = h('span', { class: 'small' });
 const total = () => Object.values(state.log[today()] || {}).reduce((a, b) => a + b, 0);
 const tellTime = () => { const s = total(); clock.textContent = s >= 60 ? `${hm(s)} of practice today` : 'Practice time is on'; };
-function guide() { if (!isStation(view)) return; const id = view; $('#guide').replaceChildren(btn('Show me how', () => import('./tour.js').then(m => m.start([id]))), clock); tellTime(); }
+function guide() { if (!isStation(view)) return; const id = view; $('#guide').replaceChildren(btn('Show me how', () => import('./tour.js').then(m => m.start([id]))), clock, BAYS.find(b => b.id === BAY[id])?.lessons.length ? h('a', { href: 'lessons.html#' + BAY[id] }, '3D lessons') : null); tellTime(); }
 let touched = 0, since = 0; for (const t of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart']) addEventListener(t, e => { if (e.isTrusted) touched = Date.now(); }, { passive: true, capture: true });
 setInterval(() => { if (document.hidden || inDemo() || !isStation(view) || Date.now() - touched > 120e3) return; addTime(view, 1); if (++since % 15 === 0) { persist(); tellTime(); } }, 1000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); }); addEventListener('pagehide', persist);
