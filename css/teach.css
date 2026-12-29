@@ -60,7 +60,7 @@ label.pickRow{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 
 .doc main .paper footer{font-size:9pt;margin-top:9pt}
 .doc main .paper .small{font-size:9pt!important}
 .doc main .paper .sheetTwo{grid-template-columns:1fr 1fr}
-.doc main .paper .sheetTop{display:flex}
+.doc main .paper .sheetTop{display:flex}.doc main .paper .sheetTime{white-space:nowrap}
 .doc main .paper ol>li{margin:4.5pt 0}
 
 /* grade.html: a lesson inside a school's course */
@@ -72,7 +72,7 @@ label.pickRow{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 
 @media(max-width:600px){
  .doc .tools a{padding:0 6px;font-size:16.5px}
  .doc main .work li{grid-template-columns:minmax(0,1fr)}.work small{grid-column:1;grid-row:auto;text-align:start;max-width:none}
- .sheetTwo{grid-template-columns:1fr}.sheet .who{grid-template-columns:1fr}.sheetTop{display:block}.stack td:first-child{width:auto;font-weight:700;padding-left:0}.stack td:first-child::before{display:none}
+ .sheetTwo{grid-template-columns:1fr}.sheet .who{grid-template-columns:1fr}.sheetTop{display:block}.sheetTime{white-space:normal}.stack td:first-child{width:auto;font-weight:700;padding-left:0}.stack td:first-child::before{display:none}
 }
 @page{size:letter;margin:.5in}
 @media print{
