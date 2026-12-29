@@ -13,7 +13,7 @@ a.out:not(.button)::after{content:"\2197";content:"\2197"/"";display:inline-bloc
 .cite .sr,.cite-list .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cite .cite-text{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:8px 10px;border:1px solid #3a586a;border-radius:8px;background:#08131d;color:#dfeaf1;font:inherit}
 .cite-list{list-style:none;color:#a9c0cf;font-size:.9rem;line-height:1.45}
-.cite-list li+li{margin-top:8px}.cite-list a{font-weight:600}.cite-list .by{color:#a9c0cf}
+.cite-list li+li{margin-top:8px}.cite-list a{font-weight:600}.cite-list .by{color:#a9c0cf;background:none;border:0;padding:0}
 .cite-list .kind{display:inline-block;padding:0 7px;border:1px solid #35505f;border-radius:5px;color:#b9cedb;font-size:.78rem;font-weight:600;line-height:1.5}
 /* Under a finger: the sources, the skill and "Tell us" each on a line of their own, and links far enough apart to hit the right one. */
 @media (pointer:coarse){.cite{font-size:.92rem;line-height:1.75}.cite p{display:block}.cite p+p{margin-top:2px}.cite p+p::before{content:none}.cite-tell :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 5px;margin:-6px 0 -8px -5px}.cite-tell button{margin-left:6px}.cite-list li+li{margin-top:14px}.cite-list a{line-height:1.7}}

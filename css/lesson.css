@@ -17,3 +17,5 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:639px),(max-width:899px) and (min-height:500.02px){.play-by{right:auto;left:12px;bottom:14px;font-size:11px!important}.framed .play-low{bottom:auto!important}.lesson .play-stage .play-by{bottom:14px}}
 @media print{.lesson .play,.lesson header{display:none}.step details,.flat details{display:block}}
+/* The demo links to whole lessons from the dark card. */
+.play[data-play="demo"] p a:not([class]){color:#8fe6ff}
