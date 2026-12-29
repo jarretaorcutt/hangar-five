@@ -2,7 +2,7 @@
 // and each card copies its own part of it into a plain canvas. So a card scrolls with the page, and 30 cards need one WebGL context.
 // A card asks for its file, holo/<lesson>-c.bin, shortly before it comes on the screen.
 import { VS, FS, MAX, read, program, attach, spread, nameTags, still } from './holo.js';
-const N = 12000, ROOM = 5, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const N = 12000, ROOM = 6, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export function cards(list, { wake, picture }) {
   let gl = null; const sheet = document.createElement('canvas'); sheet.width = sheet.height = 4;
@@ -14,7 +14,7 @@ export function cards(list, { wake, picture }) {
   const D = Math.min(devicePixelRatio || 1, 1.75), all = new Map(), names = nameTags(), size = new ResizeObserver(L => { for (const e of L) { const c = all.get(e.target.closest('.cred')); if (c) { c.w = 0; c.flatDone = false; } } wake(); });
   for (const el of list) {
     const id = el.querySelector('a').dataset.lesson, view = el.querySelector('.view'), cv = view.querySelector('canvas'), three = el.querySelector('.plan canvas');
-    all.set(el, { el, id, view, cv, g: cv.getContext('2d'), three, state: 0, on: false, born: 0, ex: 0, turn: 0, w: 0, h: 0 }); size.observe(view);
+    all.set(el, { el, id, view, cv, g: cv.getContext('2d'), three, state: 0, on: false, born: 0, ex: 0, turn: 0, at: all.size * 1.3, w: 0, h: 0 }); size.observe(view);
   }
   const ask = c => {
     if (c.state) return; c.state = 1;
@@ -42,17 +42,17 @@ export function cards(list, { wake, picture }) {
   let turn = 0, t = 0;
   return {
     busy: () => [...all.values()].some(c => c.on && (c.state === 1 || c.state === 2 && (c.born < 1 || !c.flatDone))),
-    /** Draws the card that is lit and up to four others. With more on the screen, they take turns. */
+    /** Draws the card that is lit and up to five others. With more on the screen, they take turns. */
     frame(P, dt, hot, tilt) {
       if (!gl) return; t += still ? 0 : dt; const L = []; let lit = null;
       for (const c of all.values()) if (c.on && c.state === 2) { c.wait = (c.wait || 0) + dt; c.el === hot ? lit = c : L.push(c); }
       if (!lit && !L.length) return; const todo = L.find(c => !c.flatDone) || (lit && !lit.flatDone ? lit : null); if (todo) plan(todo);
-      const some = lit ? [lit] : []; for (let i = 0; i < Math.min(L.length, ROOM - some.length); i++) some.push(L[(turn + i) % L.length]); turn = L.length ? (turn + Math.min(L.length, ROOM - (lit ? 1 : 0))) % L.length : 0;
+      const some = lit ? [lit] : [], n = Math.min(L.length, ROOM - some.length); for (let i = 0; i < n; i++) some.push(L[(turn + i) % L.length]); turn = L.length ? (turn + n) % L.length : 0;
       let W = 0, H = 0; for (const c of some) { if (!c.w) { c.cw = c.view.clientWidth; c.ch = c.view.clientHeight; c.w = Math.max(2, Math.round(c.cw * D)); c.h = Math.max(2, Math.round(c.ch * D)); c.cv.width = c.w; c.cv.height = c.h; } c.y = H; H += c.h; W = Math.max(W, c.w); }
       begin(W, H);
       for (const c of some) {
         const is = c === lit, step = Math.min(.12, c.wait), m = c.m; c.wait = 0; c.born = still ? 1 : Math.min(1, c.born + step / 1.5); const want = is && !still ? 1 : 0; c.ex += (want - c.ex) * Math.min(1, step * 4.2); if (Math.abs(want - c.ex) < .002) c.ex = want; c.hue = (c.hue || 0) + ((is ? 1 : 0) - (c.hue || 0)) * (still ? 1 : Math.min(1, step * 6)); c.turn += still ? 0 : step * (is ? .1 : .16);
-        const k = tilt(c.el), R = [m.v[0] + Math.sin(c.turn * 1.6 + c.y * .01) * .42 + (k ? k.ry * .03 : 0), clamp(m.v[1] - (k ? k.rx * .02 : 0), -1.3, 1.3)], e = c.ex, w = m.f[0] + (m.f[2] - m.f[0]) * e, h = m.f[1] + (m.f[3] - m.f[1]) * e, s = Math.min(c.cw * .455 / w, c.ch * .43 / h), near = clamp(s / Math.min(c.cw * .455 / m.f[0], c.ch * .43 / m.f[1]), .5, 1);
+        const k = tilt(c.el), R = [m.v[0] + Math.sin(c.turn * 1.6 + c.at) * .42 + (k ? k.ry * .03 : 0), clamp(m.v[1] - (k ? k.rx * .02 : 0), -1.3, 1.3)], e = c.ex, w = m.f[0] + (m.f[2] - m.f[0]) * e, h = m.f[1] + (m.f[3] - m.f[1]) * e, s = Math.min(c.cw * .455 / w, c.ch * .43 / h), near = clamp(s / Math.min(c.cw * .455 / m.f[0], c.ch * .43 / m.f[1]), .5, 1);
         put(c, 0, c.y, c.w, c.h, R, s * D, { ex: e, t, born: c.born, lx: P.lx * 2 - 1, ly: 1 - P.ly * 2, hue: c.hue, scan: is ? ((t * .5) % 1.6) * 1.6 - 1.2 : 9, dot: clamp(c.cw / 300, .85, 1.35) * D * 1.5 * (.45 + .55 * near), gain: (.92 + c.hue * .3) * (.4 + .6 * near), glow: (.03 + c.hue * .02) * near });
         c.g.globalCompositeOperation = 'copy'; names(c.view, m, R, s, is && e > .45 && c.cw > 230, e, { width: c.cw, height: c.ch });
       }

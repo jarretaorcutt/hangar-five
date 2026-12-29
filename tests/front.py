@@ -22,6 +22,15 @@ with sync_playwright() as p:
     ok(c.locator('.view canvas').evaluate("c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i]>30;return n}") > 400, 'cards: an empty hologram')
     q.evaluate("document.documentElement.style.scrollBehavior='auto'")
     for i in ids: q.locator(f'#home .cred:has([data-lesson={i}])').scroll_into_view_if_needed(); q.wait_for_selector(f'#home .cred:has([data-lesson={i}]) .plan canvas.in', timeout=9000)
+    # steady: with six cards and with more than six on the screen every hologram moves, and none of them jumps from one frame to the next
+    for u, w, h, least in (('', 1832, 1000, 6), ('lessons.html', 1832, 1900, 7)):
+        s = page(f'steady {h}', viewport={'width': w, 'height': h}); s.goto(BASE + u); s.wait_for_selector('.stage.lit'); s.evaluate("document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.cred').getBoundingClientRect().top+scrollY-110)"); s.wait_for_timeout(3500)
+        for hover in (0, 1):
+            if hover: s.locator('.cred').nth(1).hover(); s.wait_for_timeout(1500)
+            r = s.evaluate("""async()=>{const L=[...document.querySelectorAll('.cred')].filter(c=>{const r=c.getBoundingClientRect();return Math.min(innerHeight,r.bottom)-Math.max(0,r.top)>r.height*.2}),t=document.createElement('canvas');t.width=64;t.height=48;const g=t.getContext('2d',{willReadFrequently:true}),grab=c=>{g.clearRect(0,0,64,48);g.drawImage(c.querySelector('.view canvas'),0,0,64,48);return g.getImageData(0,0,64,48).data.filter((_,i)=>i%4===3)};
+                const last=L.map(grab),out=L.map(()=>0);for(let n=0;n<70;n++){await new Promise(requestAnimationFrame);L.forEach((c,i)=>{const a=grab(c);let s=0,q=0;for(let k=0;k<a.length;k++){s+=Math.abs(a[k]-last[i][k]);q+=a[k]}out[i]=Math.max(out[i],s/(q||1));last[i]=a})}return out.map(x=>+x.toFixed(3))}""")
+            ok(len(r) >= least and all(0 < x < .8 for x in r), f'steady {h}, hover {hover}: a hologram jumps or stands still {r}'); print('steady', h, 'hover', hover, r)
+        s.close()
     # the class window
     a = q.locator('#home a[data-lesson=turbine]'); a.scroll_into_view_if_needed(); a.click(); q.wait_for_selector('.class-window[open]'); ok(q.locator('.class-window h2').inner_text() == 'Turbine engine and borescope', 'window: wrong class'); ok(q.locator('.class-window .btn.go').get_attribute('href').endswith('lessons/turbine.html'), 'window: wrong link')
     q.wait_for_selector('.class-window .names.on span', timeout=9000); ok('Fan cowl' in q.locator('.class-window .names').inner_text(), 'window: the parts have no names')
