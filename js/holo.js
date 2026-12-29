@@ -1,5 +1,5 @@
 // The hologram engine. One canvas behind the page draws a contour backdrop and one hologram, in the .stage nearest the middle of the screen.
-// Every lesson has a hologram in holo/<lesson>.bin, sampled from its own 3D parts. tools/holo.md says how the file is laid out.
+// Every lesson has a hologram in holo/<lesson>.bin, sampled from its own 3D parts. tools/holo/pack.py writes them.
 const $$ = (s, e = document) => [...e.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const MAX = 34, STRIDE = 12;
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,0 +1,39 @@
+"""The front page, the page with all lessons and the class window.  python tests/front.py [url]
+Checks the holograms of every class, the way in and out of the 3D stations, a computer without WebGL, reduced motion, the keyboard and a phone."""
+import sys, json
+from playwright.sync_api import sync_playwright
+BASE = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8706/')
+bad = []
+def ok(x, words): x or bad.append(words)
+with sync_playwright() as p:
+    b = p.chromium.launch(channel='chrome', args=['--use-angle=d3d11'])
+    def page(name, **k):
+        c = b.new_context(viewport=k.pop('viewport', {'width': 1366, 'height': 768}), **k); q = c.new_page()
+        q.on('pageerror', lambda e: bad.append(f'{name}: {e}')); q.on('console', lambda m: m.type == 'error' and bad.append(f'{name}: {m.text}')); return q
+    side = 'document.documentElement.scrollWidth-innerWidth'
+    # the front page
+    q = page('front'); q.goto(BASE); q.wait_for_selector('.hero .stage.lit'); ok(q.locator('#home .cred').count() == 30, 'front: not 30 classes'); ok(q.evaluate('performance.getEntriesByType("resource").every(r=>!/three|main\\.js/.test(r.name))'), 'front: the 3D stations load with the front page')
+    ids = q.evaluate("[...document.querySelectorAll('.cred a')].map(a=>a.dataset.lesson)"); ok(len(set(ids)) == 30, 'front: a class twice')
+    r = q.evaluate("""async ids=>{const w=new Worker('js/holo-read.js',{type:'module'}),out={};for(const id of ids)for(const n of [id,id+'-2'])out[n]=await new Promise(r=>{w.onmessage=e=>r(e.data);w.postMessage(n)}).then(m=>m.error||[m.n,m.data.byteLength/12,m.p?.length||0,(m.f||[1]).every(x=>x>0&&x<9)]);return out}""", ids)
+    for i in ids: ok(r[i][0] == 28000 == r[i][1] and 0 < r[i][2] < 35 and r[i][3], f'hologram {i}: {r[i]}'); ok(r[i + '-2'][0] == 68000 == r[i + '-2'][1], f'hologram {i}-2: {r[i + "-2"]}')
+    # the class window
+    a = q.locator('#home a[data-lesson=turbine]'); a.scroll_into_view_if_needed(); a.click(); q.wait_for_selector('.class-window[open]'); ok(q.locator('.class-window h2').inner_text() == 'Turbine engine and borescope', 'window: wrong class'); ok(q.locator('.class-window .btn.go').get_attribute('href').endswith('lessons/turbine.html'), 'window: wrong link')
+    q.wait_for_selector('.class-window .names.on span', timeout=9000); ok('Fan cowl' in q.locator('.class-window .names').inner_text(), 'window: the parts have no names')
+    q.click('text=Next class'); q.wait_for_function("document.querySelector('.class-window h2').textContent!=='Turbine engine and borescope'"); q.keyboard.press('Escape'); q.wait_for_function("!document.querySelector('.class-window').open&&document.querySelector('body>#sky')"); ok(q.evaluate("document.activeElement.dataset.lesson") == 'turbine', 'window: the focus does not come back')
+    # a click with Ctrl still opens the lesson in a tab of its own
+    with q.context.expect_page() as t: a.click(modifiers=['Control'])
+    ok('lessons/turbine' in t.value.url or t.value.wait_for_url('**/lessons/turbine.html') is None, 'front: Ctrl and click'); t.value.close()
+    # into the stations and back
+    q.evaluate("location.hash='passport'"); q.wait_for_selector('#panel h2:has-text("Passport")'); ok(not q.locator('#home').is_visible(), 'stations: the front page still shows'); q.click('.brand'); q.wait_for_selector('#home', state='visible'); q.wait_for_timeout(300); ok(not q.locator('#side').is_visible(), 'front: the station still shows'); q.close()
+    for h, w in (('hangar', '#hero h1'), ('teach', '#panel h2'), ('about', '#panel h2')): q = page('#' + h); q.goto(BASE + '#' + h); q.wait_for_selector(w); ok(not q.locator('#home').is_visible(), f'#{h}: the front page shows'); q.close()
+    # all lessons: progress, and a hologram that follows the list
+    q = page('lessons'); q.goto(BASE + 'lessons.html'); q.evaluate("localStorage.setItem('hangar-five-play-1',JSON.stringify({charts:{done:1,first:12,of:14},weather:{step:3}}))"); q.reload(); q.wait_for_selector('.stage.lit'); ok(q.locator('.cred .done').count() == 1 and '12 of 14' in q.locator('.done small').inner_text(), 'lessons: a finished class does not show'); ok('Continue' in q.locator('#next').inner_text(), 'lessons: no way to continue')
+    q.evaluate("document.querySelector('[data-lesson=harness]').scrollIntoView({block:'center'})"); q.wait_for_function("document.querySelector('.hold-stage .stage').dataset.h!=='charts'"); q.close()
+    # a phone, no WebGL, reduced motion
+    q = page('phone', viewport={'width': 360, 'height': 740}, is_mobile=True, has_touch=True)
+    for u in ('', 'lessons.html'): q.goto(BASE + u); q.wait_for_selector('.stage.lit'); ok(q.evaluate(side) <= 0, f'phone {u or "front"}: scrolls sideways')
+    q.locator('a[data-lesson=charts]').tap(); q.wait_for_selector('.class-window[open]'); ok(q.evaluate("document.querySelector('.class-window').scrollWidth-innerWidth") <= 0, 'phone window: scrolls sideways'); ok(not q.evaluate("performance.getEntriesByType('resource').some(r=>/-2\\.bin/.test(r.name))"), 'phone: loads the big holograms'); q.close()
+    q = page('no WebGL'); q.add_init_script("const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}"); q.goto(BASE); q.wait_for_selector('.noholo'); ok('img/class' in q.evaluate("document.querySelector('.hero .stage').style.backgroundImage"), 'no WebGL: no picture instead'); q.close()
+    q = page('reduced motion', reduced_motion='reduce'); q.goto(BASE); q.wait_for_selector('.stage.lit'); q.wait_for_timeout(1500); n = q.evaluate("new Promise(r=>{let n=0;const f=requestAnimationFrame;window.requestAnimationFrame=g=>{n++;return f(g)};setTimeout(()=>r(n),1000)})"); ok(n < 10, f'reduced motion: still draws, {n} times a second'); q.close()
+    q = b.new_context(java_script_enabled=False).new_page(); q.goto(BASE); ok(q.locator('#home h1').is_visible() and q.locator('#home .cred a').first.get_attribute('href') == 'lessons/charts.html', 'no JavaScript: no list of classes'); b.close()
+print('\n'.join(bad) or 'The front page: all checks passed.'); sys.exit(1 if bad else 0)

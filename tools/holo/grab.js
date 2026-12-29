@@ -1,0 +1,22 @@
+// Runs inside a lesson page: samples points from the 3D parts on the screen. See grab.py.
+({n,only,not,split})=>{let mi=0;const DD=window.Rig.PARTS||{},sayit=k=>{const v=DD[k.split('/').pop()];return v?[].concat(v)[0]:k.split('/').pop()},NO=not&&new RegExp('^('+not+')$');const rig=Rig.current.rig,T=THREE,was=T.Object3D.prototype.updateMatrixWorld;let sc=null,cam=null;T.Object3D.prototype.updateMatrixWorld=function(f){if(this.isScene&&(!sc||this.children.length>sc.children.length))sc=this;if(this.isPerspectiveCamera&&!cam)cam=this;return was.call(this,f)};const cu=T.Camera.prototype.updateMatrixWorld;T.Camera.prototype.updateMatrixWorld=function(f){if(this.isPerspectiveCamera)cam=this;return cu.call(this,f)};rig.shade?.();
+return new Promise((r,no)=>setTimeout(()=>{try{T.Object3D.prototype.updateMatrixWorld=was;T.Camera.prototype.updateMatrixWorld=cu;sc.updateMatrixWorld(true);cam?.updateMatrixWorld(true);const fr=cam&&new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+const tris=[],edges=[],box={},all=new T.Box3(),big=[];const re=only&&new RegExp(only);
+sc.traverse(o=>{if(!o.isMesh||o.isSprite)return;for(let p=o;p;p=p.parent)if(!p.visible)return;const m=[].concat(o.material)[0];if(!m||m.transparent&&m.opacity<.06||m.isShaderMaterial&&!m.color)return;let ch=[],x=o;while(x&&x!==sc){if(x.userData.part)ch.push(x.userData.part);x=x.parent}let name=ch.reverse().join('/')||'-';if(NO&&NO.test(sayit(name)))return;if(re?!re.test(name):/^(-|bench.*|loose)$|stand$|Stand$/.test(name))return;
+ const b=new T.Box3().setFromObject(o),z=b.getSize(new T.Vector3());if(Math.max(z.x,z.y,z.z)>26||fr&&!re&&!fr.containsPoint(b.getCenter(new T.Vector3())))return;
+ if(split)name+='#'+(mi++);const g=o.geometry,P=g.attributes.position,I=g.index,c=I?I.count:P.count,mats=[];if(o.isInstancedMesh)for(let i=0;i<o.count;i++){const M=new T.Matrix4();o.getMatrixAt(i,M);mats.push(M.premultiply(o.matrixWorld))}else mats.push(o.matrixWorld);
+ const E=c<2e5?new T.EdgesGeometry(g,26).attributes.position:{count:0};
+ for(const M of mats){for(let i=0;i<c;i+=3){const t=[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(P,I?I.getX(i+j):i+j).applyMatrix4(M)),N=new T.Vector3().crossVectors(t[1].clone().sub(t[0]),t[2].clone().sub(t[0])),A=N.length()/2;if(!(A>0))continue;tris.push({t,N:N.normalize(),w:A,name})}
+  for(let i=0;i<E.count;i+=2){const a=new T.Vector3().fromBufferAttribute(E,i).applyMatrix4(M),q=new T.Vector3().fromBufferAttribute(E,i+1).applyMatrix4(M);edges.push({a,b:q,w:a.distanceTo(q),name})}}
+ (box[name]??=new T.Box3()).union(b);all.union(b)});
+const names=Object.keys(box);if(!names.length)return no(new Error('nothing'));if(!edges.length)edges.push(...tris.map(t=>({a:t.t[0],b:t.t[1],w:t.w,name:t.name})));
+const C=all.getCenter(new T.Vector3()),S=all.getSize(new T.Vector3()),K=1/(Math.max(S.x,S.y,S.z)/2),id=Object.fromEntries(names.map((k,i)=>[k,Math.min(i,126)]));
+const pick=L=>{let s=0;const cum=L.map(e=>s+=e.w);return()=>{const u=Math.random()*s;let a=0,b=cum.length-1;while(a<b){const m=a+b>>1;cum[m]<u?a=m+1:b=m}return L[a]}};
+for(const L of [tris,edges]){const t={};L.forEach(e=>t[e.name]=(t[e.name]||0)+e.w);L.forEach(e=>e.w/=Math.pow(t[e.name],.42))}
+const pt=pick(tris),pe=pick(edges),out=new Int16Array(n*7);
+for(let i=0;i<n;i++){let p,N,nm;const ed=i%9<5;if(ed){const e=pe();p=e.a.clone().lerp(e.b,Math.random());N=p.clone().sub(box[e.name].getCenter(new T.Vector3())).normalize();nm=e.name}else{const e=pt();let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}p=e.t[0].clone().addScaledVector(e.t[1].clone().sub(e.t[0]),u).addScaledVector(e.t[2].clone().sub(e.t[0]),v);N=e.N;nm=e.name}
+ p.sub(C).multiplyScalar(K);out.set([p.x*32000,p.y*32000,p.z*32000,N.x*32000,N.y*32000,N.z*32000,id[nm]+(ed?128:0)].map(Math.round),i*7)}
+const D=window.Rig.PARTS||{},say=k=>{const l=k.split('/').pop().split('#')[0],v=D[l];return v?[].concat(v)[0]:l};
+const parts=names.map(k=>{const c=box[k].getCenter(new T.Vector3()).sub(C).multiplyScalar(K),z=box[k].getSize(new T.Vector3()).multiplyScalar(K/2);return[k,say(k),c.toArray().map(v=>+v.toFixed(3)),z.toArray().map(v=>+v.toFixed(3))]});
+const d=cam?cam.position.clone().sub(C):new T.Vector3(0,0,1);const u=new Uint8Array(out.buffer);let s='';for(let i=0;i<u.length;i+=8190)s+=btoa(String.fromCharCode(...u.subarray(i,i+8190)));
+r({d:s,parts,cam:[Math.atan2(d.x,d.z),Math.atan2(d.y,Math.hypot(d.x,d.z))],tris:tris.length,size:S.toArray()})}catch(e){no(e)}},900))}

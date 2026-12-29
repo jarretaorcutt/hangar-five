@@ -34,8 +34,8 @@
 /* the class window fills the screen, and the hologram stands over its own card */
 .open{overflow:hidden}
 .class-window{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#07090b;color:var(--ink);overflow:hidden;isolation:isolate}.class-window[open]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.class-window::backdrop{background:#07090b}
-.cw-case{position:relative;overflow:hidden;perspective:1500px}.cw-case .stage{position:absolute;inset:3% 2% 27%;z-index:2}.cw-case .pull{position:absolute;left:var(--p);right:var(--p);bottom:28px;z-index:3;grid-template-columns:auto minmax(80px,1fr) auto}
-.deck{--gap:calc(var(--x,0)*52px);position:absolute;left:50%;bottom:15%;width:min(250px,38%);aspect-ratio:63/80;margin-left:max(-125px,-19%);transform-style:preserve-3d;transform:rotateX(72deg) rotateZ(calc(-32deg + var(--ry,0deg)))}
+.cw-case{position:relative;overflow:hidden;perspective:1500px}.cw-case .stage{position:absolute;inset:2% 2% 37%;z-index:2}.cw-case .pull{position:absolute;left:var(--p);right:var(--p);bottom:28px;z-index:3;grid-template-columns:auto minmax(80px,1fr) auto}
+.deck{--gap:calc(var(--x,0)*34px);position:absolute;left:50%;bottom:13%;width:min(250px,38%);aspect-ratio:63/80;margin-left:max(-125px,-19%);transform-style:preserve-3d;transform:rotateX(72deg) rotateZ(calc(-32deg + var(--ry,0deg)))}
 .ly{position:absolute;inset:0;clip-path:var(--cutbox);--cut:18px}.l0{background:linear-gradient(130deg,#e9eef2,#69747d 30%,#2c3339 55%,#aab4bc 80%,#dfe6eb)}.l1{inset:4px;transform:translateZ(calc(2px + var(--gap)))}.l1 img{width:100%;height:100%;object-fit:cover;display:block}.ly.film{opacity:.9;transform:translateZ(calc(4px + var(--gap)*2))}.l3{transform:translateZ(calc(6px + var(--gap)*3));background:linear-gradient(112deg,#ffffff0a,#ffffff30 50%,#ffffff0a);box-shadow:inset 0 0 0 1px #ffffff60}
 .cw-info{overflow:auto;padding:clamp(24px,7vh,76px) var(--p) 40px 24px;overscroll-behavior:contain}.cw-info h2{font-size:clamp(22px,2.7vw,40px);margin:4px 0 14px;padding-right:44px;outline:0}.cw-info .small{font-size:15.5px;margin:0}.cw-info .goal{font-size:19px;color:#d3dbe1;margin:0 0 8px}.cw-info .row{margin:22px 0}.cw-info h3{font-size:17.5px;margin:26px 0 8px}.cw-info ol{columns:2;column-gap:34px}.cw-info li{break-inside:avoid;color:#d3dbe1}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.three img{display:block;width:100%;height:auto;clip-path:var(--cutbox);--cut:9px;background:#141a1f}
@@ -68,3 +68,4 @@ body:not([data-view=home])>header #nav a:not(.sta-link):nth-child(n+3){display:n
 .exam:has(.qtop) .beside{display:none}
 @media(max-width:760px){.all #sky{z-index:4;clip-path:inset(54px 0 calc(100% - 340px) 0)}.all .class-window #sky{z-index:-1;clip-path:none}.all .hold-stage{background:#07090b;height:286px;top:54px}.all .bays{gap:8px}}
 .home-bay,.shots{content-visibility:auto;contain-intrinsic-size:auto 1500px}.shots{contain-intrinsic-height:auto 900px}
+@media(min-width:761px) and (max-width:1330px){.hero .stage{left:45%}.hero .say{max-width:46vw}.hero h1{font-size:clamp(25px,3.7vw,48px)}}

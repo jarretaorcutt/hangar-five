@@ -6,7 +6,7 @@ A free 3D training site for aerospace, defense and drone jobs. Students match a 
 
 **[Open the training](https://jarretaorcutt.github.io/hangar-five)** · [About the project and one-minute video](https://jarretaorcutt.github.io/hangar-five/about.html)
 
-![The hangar, with five training stations around a drone](docs/hangar.jpg)
+![The front page: a hologram of a twin turboprop that comes apart](docs/hangar.jpg)
 
 ## Why I built it
 
@@ -79,7 +79,7 @@ Then open http://127.0.0.1:8706. The site is plain files, so any web host will a
 - **Part 107 questions** are in `js/questions.js`. The other two exams are in `exam/`.
 - **Employers** are in `js/employers.js`.
 - **The 3D lessons** are in `lessons/`. The engine is in `rig/`, the steps of a lesson in `course/play/`, and its deeper pages, follow-up questions and sources in `extra/`. After you change a lesson, run `node tools/lesson.mjs` to rewrite its page.
-- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
+- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/front.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
 - **The map** shows Northern Nevada. The land is in `js/terrain-data.js`, and the town labels are in `js/pathways.js`.
 
 Pay, job ads and rules were checked December 23, 2026. Check them again before you teach from them.
