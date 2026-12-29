@@ -6,7 +6,199 @@ export const BAYS = [
   "d": "Fly for pay, build and repair.",
   "jobs": "Drone pilot, drone technician",
   "station": "workshop",
-  "lessons": []
+  "lessons": [
+   {
+    "id": "charts",
+    "t": "Charts and airspace",
+    "goal": "Find a job on a sectional chart, read the airspace above it, and know when a drone flight needs approval.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Meet the chart",
+     "Find the job",
+     "Two ways to say how high",
+     "Read an obstacle",
+     "The big blue number",
+     "Read an airport",
+     "Build Class D",
+     "Class C has a shelf",
+     "Class B, the big one",
+     "Class E at the ground",
+     "Where Class G ends",
+     "Keep out, or keep watch",
+     "Ask with LAANC",
+     "Three jobs, one call"
+    ],
+    "tasks": 14,
+    "skills": {
+     "chr-01": "Read airport symbols, colors and data on a sectional chart",
+     "chr-02": "Find a place by latitude and longitude",
+     "chr-03": "Change between height above sea level and height above the ground",
+     "chr-04": "Read obstacles and maximum elevation figures and work out a legal height",
+     "chr-05": "Say where Class B, C, D, E and G airspace starts and ends",
+     "chr-06": "Recognize special use airspace and name who gives permission",
+     "chr-07": "Decide if a job needs approval and ask for the right height"
+    }
+   },
+   {
+    "id": "weather",
+    "t": "Weather and thin air",
+    "goal": "Read a weather report and a forecast, find the limits they set for a drone, and know what thin air, ice and storms do to it.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Read the report",
+     "Where the wind comes from",
+     "How much cloud",
+     "Find the ceiling",
+     "Stay under the clouds",
+     "Stay beside the clouds",
+     "Go or no go",
+     "Read a forecast",
+     "Wind meets a building",
+     "Two kinds of air",
+     "Before the fog",
+     "Thin air",
+     "Ice on the blades",
+     "The life of a storm"
+    ],
+    "tasks": 14,
+    "skills": {
+     "wxr-01": "Read a METAR and a TAF group by group",
+     "wxr-02": "Find the ceiling from the cloud groups",
+     "wxr-03": "Keep the legal visibility and cloud distances",
+     "wxr-04": "Predict rough air near buildings, hills and warm ground",
+     "wxr-05": "Notice when fog, ice or a storm is on its way",
+     "wxr-06": "Work out density altitude and say what it does to a propeller"
+    }
+   },
+   {
+    "id": "flight-rules",
+    "t": "Rules on a real job",
+    "goal": "Take one drone job from the first call to the last report, and know the Part 107 rule at each stop.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Papers before the job",
+     "The night before",
+     "Mark the drone",
+     "The signal stops",
+     "Check it before each flight",
+     "Keep it in sight",
+     "Higher than 400 feet",
+     "People under the drone",
+     "Cars on the street",
+     "Drones made for people",
+     "A helicopter comes",
+     "After sunset",
+     "What you must report",
+     "Ask for a waiver"
+    ],
+    "tasks": 14,
+    "skills": {
+     "rul-01": "Check papers, dates and the label before a drone job",
+     "rul-02": "Decide if a pilot is fit to fly",
+     "rul-03": "Say what Remote ID sends and act when it stops",
+     "rul-04": "Keep the drone in sight and inside the height limit",
+     "rul-05": "Decide if a drone may fly over a person, a car or a crowd",
+     "rul-06": "Give way to aircraft and light the drone after sunset",
+     "rul-07": "Know what to report to the FAA and which rules can be waived"
+    }
+   },
+   {
+    "id": "drone-build",
+    "t": "Build and bench test a drone",
+    "goal": "Build a quadcopter, prove its wiring, motors and balance on the bench with the props off, and store its battery safely.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Meet the kit",
+     "Pick the motor screw",
+     "One drop, one place",
+     "Plus to plus",
+     "Find the short",
+     "First power",
+     "Which way is front?",
+     "Teach it level",
+     "Motors in order",
+     "One turns the wrong way",
+     "Which prop fits?",
+     "Find the balance point",
+     "Reject a battery",
+     "Put the battery to sleep"
+    ],
+    "tasks": 14,
+    "skills": {
+     "bld-01": "Name the parts of a quadcopter and say what each one does",
+     "bld-02": "Choose a motor screw and lock it so it stays",
+     "bld-03": "Wire a battery plug and find a short before power goes in",
+     "bld-04": "Give a new build its first power through a current limit",
+     "bld-05": "Mount and level a flight controller",
+     "bld-06": "Prove motor order, motor direction and propeller fit",
+     "bld-07": "Balance a drone and look after its lithium battery"
+    }
+   },
+   {
+    "id": "drone-faults",
+    "t": "Find the fault and fix it",
+    "goal": "Find the real cause of seven common drone faults with simple tests, fix each one, and prove the repair before the drone goes back to work.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Read the report first",
+     "Swap one thing",
+     "Three wires, three readings",
+     "Tug every plug",
+     "Find the shaky flight",
+     "Check the props",
+     "Is the shaft bent?",
+     "Move the compass away",
+     "The log that just stops",
+     "Find the weak cell",
+     "Two props traded places",
+     "Prove it, in order",
+     "The first hover",
+     "Write it down"
+    ],
+    "tasks": 14,
+    "skills": {
+     "flt-01": "Read a pilot’s report and make the drone safe to test",
+     "flt-02": "Trace a dead motor to one wire by swapping and measuring",
+     "flt-03": "Find a loose connection",
+     "flt-04": "Read a vibration log and find the part that shakes",
+     "flt-05": "Move a compass out of magnetic interference",
+     "flt-06": "Find a weak battery cell from a flight log and a load test",
+     "flt-07": "Prove a repair step by step and record it"
+    }
+   },
+   {
+    "id": "survey",
+    "t": "Plan a survey and deliver the data",
+    "goal": "Plan a drone mapping flight from the first look at the site to a map with a proven error, and deliver it in a package the client can use.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Walk the site first",
+     "How high do you fly?",
+     "Photos have to overlap",
+     "Pick the flight plan",
+     "Follow the ground",
+     "Place a control target",
+     "Spread them out",
+     "Pick the hour",
+     "Go or no go",
+     "Bring it home with power left",
+     "Look before you leave",
+     "Read the error report",
+     "Protect the neighbors",
+     "Name it and send it"
+    ],
+    "tasks": 14,
+    "skills": {
+     "srv-01": "Look over a site and decide go or no go",
+     "srv-02": "Set the flight height from the ground sample distance",
+     "srv-03": "Plan overlap and flight lines over flat ground and hills",
+     "srv-04": "Lay out control points and check points",
+     "srv-05": "Plan battery swaps and check the photos on site",
+     "srv-06": "Read an error report and find the bad point",
+     "srv-07": "Protect privacy and deliver a complete package"
+    }
+   }
+  ]
  },
  {
   "id": "electrical",
