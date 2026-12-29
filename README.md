@@ -98,6 +98,10 @@ Hangar Five is an independent project. It is not connected to or endorsed by the
 
 To design a practice exercise for a different field, see Jarret’s [guide to building a learning prototype with AI](https://jarretaorcutt.github.io/ai-tutoring/building-with-ai/).
 
+## Put it in your own course system
+
+The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge 1.1: 30 lessons, 680 quiz questions with a reason for every wrong choice, 30 lab sheets, 7 practice tests and a teacher guide. `node tools/course.mjs` writes it, and `python tests/course.py` checks it.
+
 ## License
 
 Hangar Five is the work of Jarret A. Orcutt. All rights reserved. You may use it, teach with it and print it for your own students, free of charge, with the author's name on it. To publish it, host it, sell it or change it for your own site, you need written permission. The full terms are in [LICENSE](LICENSE).

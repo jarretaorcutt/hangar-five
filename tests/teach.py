@@ -132,7 +132,7 @@ def main(p):
 
     # ---------- the course file ----------
     t.bring_to_front(); t.select_option('#csco', slug)
-    with t.expect_download() as d: t.click('text=Make the course file')
+    with t.expect_download() as d: t.click('text=Make the lesson file')
     assert d.value.suggested_filename == f'hangar-five-{slug}.zip'; z = zipfile.ZipFile(d.value.path()); assert z.testzip() is None and sorted(z.namelist()) == ['course.js', 'imsmanifest.xml', 'index.html'], z.namelist()
     ns = {'c': 'http://www.imsproject.org/xsd/imscp_rootv1p1p2', 'a': 'http://www.adlnet.org/xsd/adlcp_rootv1p2'}; m = ET.fromstring(z.read('imsmanifest.xml'))
     res = m.find('.//c:resource', ns); item = m.find('.//c:item', ns); org = m.find('c:organizations', ns)
