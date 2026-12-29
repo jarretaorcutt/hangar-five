@@ -3,7 +3,7 @@
 import { program, attach } from './holo.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }, mix = (a, b, k) => a + (b - a) * k;
 const GROUP = 64, EYE = 2.7, FAR = 10, NAME = 8;           // points in a drone; the height of the eye; how far the aircraft is; how far the name is
-const TURN = [3, 5.7, 8.4], MORPH = 2.1, BREAK = 11.3, SWARM = 5.2, SHOW = 14; export const END = BREAK + SWARM + .2;   // seconds
+const TURN = [3, 6.25, 9.5], MORPH = 2.6, BREAK = 12.9, SWARM = 5.2, SHOW = BREAK + 2.7; export const END = BREAK + SWARM + .2;   // seconds
 
 const HEAD = `#version 300 es
 precision highp float;precision highp int;uniform vec4 cam;uniform vec2 px,look;uniform float T,t,sz;out vec4 v;

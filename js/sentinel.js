@@ -1,5 +1,5 @@
 // What makes the cards and the class window: the tilt, the light, a hologram on every card, and a class that opens as a hologram over its own card.
-import { start, still } from './holo.js';
+import { start, still, alone } from './holo.js';
 import { cards as holograms } from './cards.js';
 import { wing } from './wing.js';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -56,7 +56,7 @@ export function sentinel() {
     info.replaceChildren(make('p', 'small', `${l.bay.n}, class ${l.no} of ${L.length}`), h2, make('p', 'goal', l.goal), make('p', 'small', `${l.steps.length} steps. ${l.time}. Free, no account. Best on a computer, where you have room to explore in 3D. It works on a phone too.`), row, ...lab, make('h3', '', 'What you can do after'), list('ul', Object.values(l.skills)), make('h3', '', 'What you do'), list('ol', l.steps)); info.scrollTop = 0;
     if (!win.open) { back = from; win.showModal(); win.prepend(sky); if (pal?.ready) win.append(pal.el); document.documentElement.classList.add('open'); } holo.only(st); h2.focus({ preventScroll: true });
     // the card opens on its own once, so everybody sees what is inside
-    if (!still) { const mine = open.n = (open.n || 0) + 1, t0 = performance.now(); let hands = 0; rail.onpointerdown = rail.onkeydown = () => { hands = 1; }; const f = now => { if (hands || mine !== open.n || !win.open) return; const k = clamp((now - t0 - 1100) / 1600, 0, 1), e = k * k * (3 - 2 * k); s.x = e * .8; rail.value = e * 80; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+    if (!still && !alone.matches) { const mine = open.n = (open.n || 0) + 1, t0 = performance.now(); let hands = 0; rail.onpointerdown = rail.onkeydown = () => { hands = 1; }; const f = now => { if (hands || mine !== open.n || !win.open) return; const k = clamp((now - t0 - 1100) / 1600, 0, 1), e = k * k * (3 - 2 * k); s.x = e * .8; rail.value = e * 80; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
   }
   // the middle layer of the card is the drawing from the class card
   const drawing = id => { const from = $(`.cred [data-lesson="${id}"] .plan canvas`), c = $('.l2 canvas', win), g = c.getContext('2d'); c.width = 300; c.height = 380; if (from?.classList.contains('in')) { const w = from.width / 3, k = Math.min(280 / w, 118 / from.height); for (let i = 0; i < 3; i++) g.drawImage(from, i * w, 0, w, from.height, 150 - w * k / 2, 10 + i * 122, w * k, from.height * k); } };

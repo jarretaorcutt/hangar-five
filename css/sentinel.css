@@ -72,6 +72,9 @@
  .class-window[open]{display:block;overflow:auto}.cw-case{height:min(64svh,520px)}.cw-case .deck{width:150px;margin-left:-75px;bottom:19%}.cw-case .pull{bottom:6px}.cw-info{overflow:visible;padding:14px var(--p) 40px}.cw-info ol{columns:1}.cw-x{position:fixed;background:#07090bd9;right:10px;top:10px}
  .all .deckwrap{display:block}.all .hold-stage{display:none}.all .lists{padding-top:26px}
 }
+/* a phone: no slider, the models move by themselves (js/holo.js) */
+@media (prefers-reduced-motion:no-preference) and (max-width:760px),(prefers-reduced-motion:no-preference) and (max-height:500px){html:not(.noholo) .pull,.cw-case .deck{display:none!important}.cw-case .stage{inset:14px 6px 6px}}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){.cw-case{height:min(50svh,430px)}}
 @media print{#sky,.stage,.pull,.names{display:none!important}}
 .all .creds{grid-template-columns:minmax(0,1fr);gap:14px}.all .creds>li:nth-child(n){grid-column:auto}.all .face{flex-direction:row}.all .view{flex:none;width:40%;height:auto;min-height:210px}.all .plan{display:none}.all .pad{top:72%}.all .cred:not(.now):not(.hot) .view{opacity:.75}.all .view{transition:opacity .4s}
 .all .bay{border:0;margin-top:54px;padding:0;scroll-margin-top:80px}.all .bay .creds{margin-top:18px}

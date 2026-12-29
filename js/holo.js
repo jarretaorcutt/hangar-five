@@ -3,6 +3,9 @@
 const $$ = (s, e = document) => [...e.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const MAX = 34; const STRIDE = 12;
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// On a phone there is no slider: the model comes apart by itself, shows its names, turns, and goes back together, again and again. css/sentinel.css has the same line.
+export const alone = matchMedia('(prefers-reduced-motion: no-preference) and (max-width: 760px),(prefers-reduced-motion: no-preference) and (max-height: 500px)');
+const WHOLE = 1.3, MOVE = 2.8, HOLD = 4.6, ROUND = WHOLE + MOVE * 2 + HOLD, soft = v => { v = clamp(v, 0, 1); return v * v * v * (v * (v * 6 - 15) + 10); };   // seconds
 const thrifty = navigator.connection?.saveData, small = Math.min(innerWidth, innerHeight) < 700;
 
 // ---------- files: js/holo-read.js unpacks them beside the page, so the page never waits ----------
@@ -79,7 +82,7 @@ export function start(canvas, { picture, onframe, first } = {}) {
   // ---------- models ----------
   const models = {}, model = id => models[id] ||= { state: 0, ask() { if (this.state) return this; this.state = 1; read(id).then(m => { Object.assign(this, { ...m, ...spread(m), base: put(m.data), data: null, state: 2 }); wake(); }, e => { console.warn('hologram', e); this.state = 3; }); return this; }, more() { if (this.state !== 2 || this.rich) return; this.rich = 1; read(id + '-2').then(m => { this.extra = put(m.data); this.nx = m.n; this.fade = 0; this.rich = 2; wake(); }, () => { }); } };
   const put = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
-  let A, B, quad, cur = null, was = null, mx = 1, ex = 0, born = 0, rich = !thrifty && !small, cap = small ? 1.75 : 1.6;
+  let round = null, A, B, quad, cur = null, was = null, mx = 1, ex = 0, born = 0, rich = !thrifty && !small, cap = small ? 1.75 : 1.6;
   const setup = () => { A = program(gl, '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}', SKY); B = program(gl, VS, FS); quad = put(new Float32Array([-1, -1, 3, -1, -1, 3])); A.at = gl.getAttribLocation(A.p, 'p'); };
   if (gl) try { setup(); } catch (e) { console.warn(e); gl = null; }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl && flat(); gl = null; });
@@ -101,9 +104,10 @@ export function start(canvas, { picture, onframe, first } = {}) {
     if (next.state === 2 && next !== cur) { was = cur || next; if (!cur) { born = still ? 1 : 0; mx = 1; } else mx = still ? 1 : 0; cur = next; best.classList.add('lit'); }
     if (!cur) return true;
     mx = Math.min(1, mx + dt / 1.15); born = Math.min(1, born + dt / 1.9); if (mx === 1) was = cur;
+    if (alone.matches) { if (s !== round) { round = s; s.c = 0; } if (!s.drag && born === 1) s.c = (s.c + dt) % ROUND; s.x = (soft((s.c - WHOLE) / MOVE) - soft((s.c - WHOLE - MOVE - HOLD) / MOVE)); s.go = Math.sin(s.c / ROUND * 6.28318) * .6; } else if (s.go) { s.go = s.x = 0; }
     const r = best.r, far = only ? 0 : clamp((bd - H * .26) / (H * .42), 0, 1), want = Math.max(s.x, far * .8); ex += (want - ex) * (still ? 1 : Math.min(1, dt * 3.4)); if (Math.abs(want - ex) < .002) ex = want;
-    const look = m => [m.v[0] + s.yaw + (still ? 0 : Math.sin(t * .22) * .34) + (P.lx - .5) * .22, clamp(m.v[1] + s.tip + (P.ly - .5) * .18, -1.4, 1.4)];
-    const fit = m => { const e = clamp(ex, 0, 1), w = m.f[0] + (m.f[2] - m.f[0]) * e, h = m.f[1] + (m.f[3] - m.f[1]) * e; return Math.min(r.width * .47 / w, r.height * .47 / h) * (+best.dataset.size || 1); };
+    const look = m => [m.v[0] + s.yaw + (s.go || 0) + (still ? 0 : Math.sin(t * .22) * .34) + (P.lx - .5) * .22, clamp(m.v[1] + s.tip + (P.ly - .5) * .18, -1.4, 1.4)];
+    const fit = m => { const e = clamp(ex, 0, 1), w = m.f[0] + (m.f[2] - m.f[0]) * e, h = m.f[1] + (m.f[3] - m.f[1]) * e; return Math.min(r.width * .47 / w, r.height * .47 / h) * (alone.matches ? .9 : +best.dataset.size || 1); };
     const a = was, b = cur, sa = fit(a), sb = fit(b), Rb = look(b), u = B.u;
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.useProgram(B.p); gl.uniform4fv(u.OA, a.o); gl.uniform4fv(u.CA, a.c); gl.uniform4fv(u.OB, b.o); gl.uniform4fv(u.CB, b.c);
     gl.uniform1f(u.mx, mx); gl.uniform1f(u.ex, ex); gl.uniform1f(u.t, t); gl.uniform1f(u.born, born); gl.uniform1f(u.scan, still ? 9 : ((t * .24) % 1.9) * 1.5 - 1.1); gl.uniform2f(u.S, sa, sb); gl.uniform2fv(u.ra, look(a)); gl.uniform2fv(u.rb, Rb); gl.uniform2f(u.at, (r.left + r.width / 2) / W * 2 - 1, 1 - (r.top + r.height / 2) / H * 2); gl.uniform2f(u.px, 2 / W, 2 / H); gl.uniform2f(u.L, P.lx * 2 - 1, 1 - P.ly * 2);
@@ -113,7 +117,7 @@ export function start(canvas, { picture, onframe, first } = {}) {
     if (full && seen > .5) { bind(a.extra, 'A', 1); bind(b.extra, 'B', 1); gl.uniform1f(u.gain, seen * .8 * full); gl.uniform1f(u.sz, dot * 1.3); gl.drawArrays(gl.POINTS, 0, Math.min(a.nx, b.nx)); }
     // a soft light around the lines
     bind(a.base, 'A', 16); bind(b.base, 'B', 16); gl.uniform1f(u.glow, .021 * seen); gl.uniform1f(u.sz, dot * 34); gl.drawArrays(gl.POINTS, 0, 1750);
-    tags(best, b, Rb, sb, ex > .3 && s.x > .2 && mx > .8 && far < .3, ex, r); return true;
+    tags(best, b, Rb, sb, ex > .3 && s.x > (alone.matches ? .5 : .2) && mx > .8 && far < .3, ex, r); return true;
   }
   let slow = 0, seenStage = true, tick = 0;
   function loop(now) {
