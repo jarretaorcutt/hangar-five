@@ -48,6 +48,10 @@ There is also:
 
 - **The Work Order.** Build one flight box from the traveler to the sign-off, with a different defect each time.
 - **Grounded.** One aircraft with ten hidden faults. Students find each one, prove the cause and return the aircraft to service.
+- **The Shift.** 24 short jobs across the five bays, with new numbers each time and a report at the end.
+- **Workplace walk-throughs.** An aircraft hangar, an electronics factory and a drone flight line, each with a safety hunt.
+- **Shop planner.** Students lay out a repair shop. The page checks exits, aisles, storage and safety gear.
+- **Five-minute demo.** One step from each of five lessons, for a first look.
 - **Practice exams.** FAA Part 107, the FAA mechanic General subjects, and *Shop ready*. None of them gives a certificate.
 - **Review.** Steps a student missed come back after 1, 3, 7 and 21 days with a new question.
 - **Employer map.** Employers across the United States with the page where each one lists its jobs.
@@ -75,7 +79,7 @@ Then open http://127.0.0.1:8706. The site is plain files, so any web host will a
 - **Part 107 questions** are in `js/questions.js`. The other two exams are in `exam/`.
 - **Employers** are in `js/employers.js`.
 - **The 3D lessons** are in `lessons/`. The engine is in `rig/`, the steps of a lesson in `course/play/`, and its deeper pages, follow-up questions and sources in `extra/`. After you change a lesson, run `node tools/lesson.mjs` to rewrite its page.
-- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
+- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
 - **The map** shows Northern Nevada. The land is in `js/terrain-data.js`, and the town labels are in `js/pathways.js`.
 
 Pay, job ads and rules were checked December 23, 2026. Check them again before you teach from them.

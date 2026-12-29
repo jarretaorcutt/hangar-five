@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Jarret A. Orcutt">
+<title>Design a repair shop | Hangar Five</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan a repair shop in 3D. Place benches, parts, exits and safety gear, and get a live check list with the rule behind each check. Free, no account.">
+<link rel="canonical" href="https://jarretaorcutt.github.io/hangar-five/planner.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 32%27%3E%3Cpath d=%27M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z%27 fill=%27%2312202b%27/%3E%3Cpath d=%27M14 30v-9h20v9z%27 fill=%27%23cf2027%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hangar Five">
+<meta property="og:title" content="Design a repair shop">
+<meta property="og:description" content="Plan a repair shop in 3D. Place benches, parts, exits and safety gear, and get a live check list with the rule behind each check. Free, no account.">
+<meta property="og:url" content="https://jarretaorcutt.github.io/hangar-five/planner.html">
+<meta property="og:image" content="https://jarretaorcutt.github.io/hangar-five/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/planner.css">
+</head>
+<body class="doc planning">
+<a class="skip" href="#main">Skip to the planner</a>
+<header><a class="brand" href="./"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z" fill="currentColor"/><path d="M14 30v-9h20v9z" fill="var(--tag)"/></svg>Hangar Five</a><div class="tools"><a href="lessons.html">All lessons</a></div></header>
+<main id="main">
+<div class="top"><h1>Design a repair shop</h1><div class="seg" id="views" role="group" aria-label="What to show"><button type="button" data-v="both">Both</button><button type="button" data-v="plan">Plan</button><button type="button" data-v="room">3D</button></div></div>
+<div id="note" role="status"></div>
+<div class="desk">
+<section id="set" aria-label="The shop">
+<label for="kind">Kind of shop</label><select id="kind"></select>
+<div class="two"><div><label for="wide">Width, feet</label><input id="wide" type="number" min="16" max="100" step="2" inputmode="numeric"></div><div><label for="deep">Depth, feet</label><input id="deep" type="number" min="16" max="100" step="2" inputmode="numeric"></div></div>
+<h2>Start with</h2><div class="stack" id="starts"></div>
+<h2>Add</h2><div id="add"></div>
+</section>
+<section id="mid" aria-label="The drawing">
+<div id="plan" tabindex="0" role="application" aria-label="Plan of the shop" aria-describedby="how"></div>
+<div id="room"><p class="wait">Opening the 3D picture.</p><div class="cam"><button type="button" class="btn" data-c="left" aria-label="Turn the picture left">&#8634;</button><button type="button" class="btn" data-c="right" aria-label="Turn the picture right">&#8635;</button><button type="button" class="btn" data-c="in" aria-label="Closer">+</button><button type="button" class="btn" data-c="out" aria-label="Farther">&#8722;</button></div></div>
+<div id="held"></div>
+<p id="how" class="small">Tap an item to choose it, then drag it. On the keyboard: comma and period choose an item, the arrows move it half a foot, R turns it, Delete removes it.</p>
+</section>
+<section id="side" aria-label="Check list"><h2 id="score" aria-live="polite"></h2><div id="checks"></div></section>
+</div>
+<div class="under">
+<section aria-label="Save, share and print"><h2>Save, share and print</h2><p>This browser keeps your shop. A link carries the plan and the shop name, not your own name.</p>
+<div class="two"><div><label for="name">Name of the shop</label><input id="name" type="text" maxlength="60" autocomplete="off"></div><div><label for="who">Your name, for the printed plan</label><input id="who" type="text" maxlength="60" autocomplete="off"></div></div>
+<div class="row"><button type="button" class="btn go" id="print">Print the plan</button><button type="button" class="btn" id="share">Make a link</button></div>
+<div id="link" hidden><label for="url">Link to this shop</label><input id="url" type="text" readonly><p class="small" id="copied" role="status"></p></div></section>
+<section aria-label="Parts list"><h2>Parts list</h2><div id="parts"></div></section>
+</div>
+<noscript><p>The planner needs JavaScript.</p></noscript>
+<p class="small">This is practice. The check list looks at a few rules. It does not make a shop legal or safe. A real shop needs the local fire and building codes, and people who know them. Rules were read at the linked addresses in 2026.</p>
+<p class="by">Designed by Jarret A. Orcutt, instructional designer. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p>
+</main>
+<div id="sheet" aria-hidden="true"></div>
+<script defer src="vendor/three.js"></script>
+<script defer src="rig/skin.js"></script>
+<script defer src="rig/form.js"></script>
+<script defer src="rig/post.js"></script>
+<script defer src="rig/pace.js"></script>
+<script defer src="rig/gear/kit.js"></script>
+<script defer src="rig/gear/hall.js"></script>
+<script defer src="rig/gear/planner.js"></script>
+<script type="module" src="js/planner.js"></script>
+</body>
+</html>

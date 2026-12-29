@@ -143,7 +143,7 @@ const wingGeo = (span, chord) => { const s = new T.Shape(); s.moveTo(-chord * .3
 export async function enter({ stage }) {
   const done = s => s.skills.filter(k => state.skills[k]).length / s.skills.length;
   $('#hero').replaceChildren(
-    h('div', { class: 'say' }, h('h1', {}, 'Train for aerospace and drone jobs'), h('p', {}, 'Learn drones, electronics, wiring and quality inspection by doing the work in 3D. Pick a bench and start.'), h('div', { class: 'row' }, btn('Take the two-minute tour', () => import('./tour.js').then(m => m.start(STATIONS.map(s => s.id).concat('passport'), true))), h('a', { class: 'btn go', href: 'lessons.html' }, 'See all lessons')), h('p', { class: 'small', style: 'color:inherit' }, CREDIT + '. Free to use. ', h('a', { href: '#about' }, 'Why I built it'))),
+    h('div', { class: 'say' }, h('h1', {}, 'Train for aerospace and drone jobs'), h('p', {}, 'Learn drones, electronics, aircraft work and quality inspection by doing it in 3D. Pick a bench and start.'), h('div', { class: 'row' }, btn('Take the two-minute tour', () => import('./tour.js').then(m => m.start(STATIONS.map(s => s.id).concat('passport'), true))), h('a', { class: 'btn go', href: 'lessons.html' }, 'See all lessons'), h('a', { class: 'btn', href: 'demo.html' }, 'Five-minute demo')), h('p', { class: 'small', style: 'color:inherit' }, CREDIT + '. Free to use. ', h('a', { href: '#about' }, 'Why I built it'))),
     h('div', { class: 'rail' }, stops().map(s => h('a', { href: s.href || '#' + s.id }, h('b', {}, s.n), h('span', {}, s.d), s.skills ? bar(done(s), s.n + ' progress') : null)))
   );
   if (!W || night !== isDark()) { W?.clearLabels(); W = await build(); }
