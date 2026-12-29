@@ -1,6 +1,7 @@
 /* Writes lessons/<slug>.html from the lesson itself (course/play/<slug>.js and extra/<slug>.js), so the written version always says the same as the 3D version.
    Run it after you change a lesson:   node tools/lesson.mjs
    With --check it changes nothing and fails when a page is out of date. */
+import zlib from 'node:zlib';
 import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n'),SITE='https://jarretaorcutt.github.io/hangar-five/';
 /** The five bays and their lessons, in the order a student takes them. A lesson shows up once its two files are there. */
@@ -89,7 +90,8 @@ for(const [slug] of ALL)if(!only.length||only.includes(slug))put(`lessons/${slug
 if(!only.length)put('js/catalog.js',`// Written by tools/lesson.mjs. The bays, their lessons and the steps of each lesson.\nexport const BAYS = ${JSON.stringify(BAYS.map(({lessons,...b})=>({...b,lessons:lessons.filter(there).map(s=>{const {o,L,x,K}=load(s);return{id:s,t:L.title,goal:o.goal,time:o.time,steps:L.stops.map(p=>p.title),tasks:L.stops.filter(p=>p.ask||p.pick||p.order||p.slide||p.place||p.turn).length,skills:Object.fromEntries([...new Set(Object.values(x.stops).map(e=>e.skill))].map(k=>[k,K[k].can]))}})})),null,1)};\n`);
 // The class card, on the front page and on the page with all lessons. js/sentinel.js moves the light on it and opens the class window.
 const photo=(f,w,h,more='')=>`<picture><source type="image/avif" srcset="${f}.avif"><img src="${f}.webp" width="${w}" height="${h}" loading="lazy" decoding="async" alt=""${more}></picture>`;
-const card=x=>`<li class="cred"><a href="lessons/${x.s}.html" data-lesson="${x.s}" data-of="${x.n}"><span class="rim"><span class="face"><span class="ph">${photo('img/class/'+x.s+'-1',720,507)}</span><span class="tx"><b>${esc(x.t)}</b><span>${esc(x.g)}</span><small>${x.n} steps. ${esc(x.m)}.</small></span><span class="film"></span><span class="seal" aria-hidden="true"><i></i><b>${x.no}</b></span><span class="glare"></span></span></span></a></li>`;
+const inside=s=>{const b=zlib.gunzipSync(fs.readFileSync(path.join(root,'holo',s+'-c.bin'))),h=JSON.parse(b.subarray(4,4+b.readUInt32LE(0)));return{parts:h.p.length,names:h.l.map(l=>l[1])}};
+const card=x=>{const h=inside(x.s),n=h.names.slice(0,4);return`<li class="cred"><a href="lessons/${x.s}.html" data-lesson="${x.s}" data-of="${x.n}"><span class="rim"><span class="face"><span class="view" aria-hidden="true"><i class="pad"></i><canvas></canvas></span><span class="plan" aria-hidden="true"><canvas></canvas></span><span class="tx"><b>${esc(x.t)}</b><span>${esc(x.g)}</span>${n.length>1?`<span class="in"><em>Inside</em> ${esc(n.join(', '))}</span>`:''}<small><i class="bar" aria-hidden="true">${'<i></i>'.repeat(x.n)}</i>${x.n} steps. ${esc(x.m)}.</small></span><span class="light"></span><span class="seal" aria-hidden="true"><i></i><b>${x.no}</b></span><span class="glare"></span></span></span></a></li>`};
 const stage=(id,name)=>`<div class="stage" data-h="${id}" role="img" aria-label="A hologram from the class ${esc(name)}. Drag to turn it."></div>`,pull=name=>`<label class="pull"><span>${esc(name)}</span><input type="range" min="0" max="100" value="0" aria-label="Pull it apart"><span>Pull it apart</span></label>`;
 const FACE={drones:'drone-build',electrical:'harness',structures:'torque',quality:'measuring',aircraft:'turbine'};
 // lessons.html: every bay, lesson, exam and big job on one page. js/lessons-page.js adds the student's own progress.
@@ -121,6 +123,7 @@ ${icon}
 <link rel="stylesheet" href="css/sentinel.css">
 <link rel="modulepreload" href="js/sentinel.js">
 <link rel="modulepreload" href="js/holo.js">
+<link rel="modulepreload" href="js/cards.js">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ItemList',name:'Hangar Five lessons',author:{'@type':'Person',name:'Jarret A. Orcutt'},itemListElement:info.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.t,url:`${SITE}lessons/${x.s}.html`}))})}</script>
 </head>
 <body class="doc all">
@@ -134,7 +137,7 @@ ${icon}
 <p class="lead">You learn each job by doing it in 3D. Start in any bay.</p>
 <p id="next" class="next" hidden></p>
 <nav class="bays" aria-label="Bays">${BAYS.filter(b=>info.some(x=>x.b===b)).map(b=>`<a href="#${b.id}">${b.n}</a>`).join('')}</nav>
-${BAYS.map((b,i)=>{const l=info.filter(x=>x.b===b);return l.length?`<section class="bay" id="${b.id}"><h2>${b.n}</h2><p>${b.d} <span class="small">Jobs: ${b.jobs.toLowerCase()}.</span></p><ol class="creds" data-film="${i}">${l.map(card).join('')}</ol></section>`:''}).join('\n')}
+${BAYS.map((b,i)=>{const l=info.filter(x=>x.b===b);return l.length?`<section class="bay" id="${b.id}"><h2>${b.n}</h2><p>${b.d} <span class="small">Jobs: ${b.jobs.toLowerCase()}.</span></p><ol class="creds" data-light>${l.map(card).join('')}</ol></section>`:''}).join('\n')}
 ${['Exam','Big job','Look around'].map(k=>{const l=MORE.filter(m=>m[3]===k&&fs.existsSync(path.join(root,m[1])));return l.length?`<section class="bay" id="${k.toLowerCase().replace(' ','-')}"><h2>${{Exam:'Exams',['Big job']:'Big jobs',['Look around']:'Look around'}[k]}</h2>${k==='Exam'?'<p>These are practice exams. They do not give you a certificate.</p>':''}<ul class="lessonList">${l.map(m=>`<li><a href="${m[0]}"><b>${m[2]}</b><span>${m[4]}</span></a></li>`).join('')}</ul></section>`:''}).join('\n')}
 </div></div>
 <p class="by">${CREDIT}. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p>
@@ -150,7 +153,7 @@ const shot=(h,f,t,d,wide)=>`<li${wide?' class="wide"':''}><a href="${h}">${photo
 const front=`<!-- front page: tools/lesson.mjs writes this part -->
 <div id="home">
 <section class="hero" data-stage>${stage('how-it-flies','What every part does')}<div class="say"><h1>Train for aerospace and drone jobs</h1><p>Do the real work in 3D. Pick a class, put your hands on the part and see what happens.</p><div class="row"><a class="btn go" href="lessons.html">See all ${info.length} classes</a><a class="btn" href="demo.html">Try the five-minute demo</a></div><p class="small">${CREDIT}. Free to use, no account.</p></div>${pull('Twin turboprop')}</section>
-${BAYS.map((b,i)=>{const l=info.filter(x=>x.b===b),f=l.find(x=>x.s===FACE[b.id]);return`<section class="bay home-bay" id="bay-${b.id}" data-stage><div class="bh"><div class="bt"><h2>${b.n}</h2><p>${b.d}</p><p class="n">${l.length} classes</p></div>${stage(f.s,f.t)}${pull(f.t)}</div><ol class="creds c${l.length}" data-film="${i}">${l.map(card).join('')}</ol></section>`}).join('\n')}
+${BAYS.map((b,i)=>{const l=info.filter(x=>x.b===b),f=l.find(x=>x.s===FACE[b.id]);return`<section class="bay home-bay" id="bay-${b.id}" data-stage><div class="bh"><div class="bt"><h2>${b.n}</h2><p>${b.d}</p><p class="n">${l.length} classes</p></div>${stage(f.s,f.t)}${pull(f.t)}</div><ol class="creds c${l.length}" data-light>${l.map(card).join('')}</ol></section>`}).join('\n')}
 <section class="shots"><h2>Big jobs</h2><ul>${shot('grounded.html','grounded','Grounded','One aircraft, ten hidden faults. Prove each cause.',1)}${shot('work-order.html','work-order','The Work Order','Build one flight box from the traveler to the sign-off.',1)}${shot('shift.html','shift','The Shift','24 short jobs across the five bays.',1)}${shot('walk.html','walk','Walk the workplace','An aircraft hangar, an electronics factory and a drone flight line.',1)}</ul></section>
 <nav class="home-end" aria-label="The rest of the site">${links('Practice',[['#hangar','Walk into the 3D hangar'],['#drone-test','FAA Part 107 practice'],['exam.html?id=general','Mechanic General practice'],['exam.html?id=shop-ready','Shop ready exam'],['review.html','Review what you missed']])}${links('Find work',[['#pathways','Match a class to a job'],['aerospace-employers.html','Find an employer'],['aerospace-jobs-reno.html','Aerospace jobs in Reno'],['part-107-study-guide.html','Part 107 study guide'],['drone-wont-fly.html','Why won’t my drone fly?']])}${links('Teach',[['#teach','Lesson plans and class tools'],['schools.html','Use it at your school'],['lab-sheets.html','Lab sheets'],['planner.html','Design a repair shop'],['#about','Why Jarret built this']])}<p class="by">${CREDIT}. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p></nav>
 </div>
