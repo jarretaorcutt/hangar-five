@@ -1,0 +1,23 @@
+HANGAR FIVE
+Free 3D training for aerospace and drone jobs
+Designed by Jarret A. Orcutt, instructional designer
+
+START
+  Windows: open "start-windows.cmd". If Windows asks, choose "More info", then "Run anyway".
+  Mac:     hold Control, click "start-mac-linux.command" and choose "Open".
+  Linux:   run  sh start-mac-linux.command
+
+  Your browser opens with the site. It runs on this computer only and needs no internet.
+  Keep the small black window open while you use it. Close it to stop.
+
+GOOD TO KNOW
+  Unzip the whole folder first. The site does not work from inside the zip.
+  Your progress stays in the browser on this computer.
+  To remove it, delete the folder. Nothing was installed.
+
+TERMS
+  Free to use and to teach with, with the author's name on it. You may not sell it,
+  host it or publish it somewhere else. The full terms are in LICENSE.txt.
+
+  Cite it:  Orcutt, J. A. (2026). Hangar Five [Computer software].
+            https://jarretaorcutt.github.io/hangar-five/

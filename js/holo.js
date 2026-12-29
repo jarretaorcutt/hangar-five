@@ -8,8 +8,9 @@ const thrifty = navigator.connection?.saveData, small = Math.min(innerWidth, inn
 // ---------- files: js/holo-read.js unpacks them beside the page, so the page never waits ----------
 let worker = null; const asked = {};
 export const read = name => new Promise((ok, no) => {
-  if (!worker) { worker = new Worker(new URL('./holo-read.js', import.meta.url), { type: 'module' }); worker.onmessage = ({ data }) => { const [y, n] = asked[data.name]; delete asked[data.name]; data.error ? n(new Error(data.error)) : y(data); }; worker.onerror = () => Object.values(asked).forEach(q => q[1](new Error('no worker'))); }
-  asked[name] = [ok, no]; worker.postMessage(name);
+  if (!worker) { worker = new Worker(new URL('./holo-read.js', import.meta.url), { type: 'module' }); worker.onmessage = ({ data }) => { const all = asked[data.name]; delete asked[data.name]; for (const [y, n] of all) data.error ? n(new Error(data.error)) : y(data); }; worker.onerror = () => Object.values(asked).flat().forEach(q => q[1](new Error('no worker'))); }
+  if (asked[name]) return asked[name].push([ok, no]);   // two parts of a page may want the same file
+  asked[name] = [[ok, no]]; worker.postMessage(name);
 });
 
 // ---------- shaders ----------
