@@ -144,7 +144,7 @@ def main(p):
     (BUILD / 'scorm-fake.html').write_text(FAKE, 'utf8'); lms = BASE.replace('127.0.0.1', 'localhost') + '.claude/build/scorm-fake.html'
     school = context()
     def visit(q=''):
-        x = school.new_page(); x.goto(lms + q); x.wait_for_function('CALLS.length>3'); fr = None
+        x = school.new_page(); x.goto(lms + q); x.wait_for_function('typeof CALLS!=="undefined"&&CALLS.length>3'); fr = None
         for _ in range(120):
             fr = next((f for f in x.frames if f'/lessons/{slug}.html' in f.url), None)
             if fr and fr.evaluate('!!(window.Rig&&Rig.current&&Rig.current.api)'): break
