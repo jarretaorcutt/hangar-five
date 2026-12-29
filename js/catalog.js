@@ -438,7 +438,200 @@ export const BAYS = [
   "d": "Fasten, rivet, seal and laminate.",
   "jobs": "Structures and composite technician",
   "station": "hangar",
-  "lessons": []
+  "lessons": [
+   {
+    "id": "tool-control",
+    "t": "Tool control and loose objects",
+    "goal": "Keep every tool and every loose object out of the aircraft, and know what to do when the count is wrong.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Every tool has one home",
+     "Count in",
+     "No tool, no tag",
+     "Carry only what the job needs",
+     "Close the open line",
+     "Before you walk away",
+     "Count out",
+     "What stops now",
+     "Four moves in order",
+     "Look where you cannot see",
+     "In front of the fan",
+     "The FOD walk",
+     "A report somebody can use",
+     "Hand it over"
+    ],
+    "tasks": 14,
+    "skills": {
+     "fod-01": "Count tools in and out and see at once what is missing",
+     "fod-02": "Choose what goes to the aircraft and what stays behind",
+     "fod-03": "Protect open lines and clean as you go",
+     "fod-04": "Stop the work when a tool is missing and report it",
+     "fod-05": "Search an area so that nothing is skipped",
+     "fod-06": "Find loose objects at an inlet and on a ramp",
+     "fod-07": "Write a lost tool report and hand over a work site"
+    }
+   },
+   {
+    "id": "torque",
+    "t": "Fasteners and torque",
+    "goal": "Pick the right bolt and nut, tighten them to the right torque, and know when a joint is not good.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Read the head",
+     "Read the number",
+     "How long is right?",
+     "Put it together",
+     "Which nut goes here?",
+     "A bolt is a spring",
+     "One drop of oil",
+     "Measure the drag",
+     "Set the wrench",
+     "Where the hand goes",
+     "A longer wrench lies",
+     "Across, not around",
+     "What the paint tells you",
+     "Too far"
+    ],
+    "tasks": 14,
+    "skills": {
+     "trq-01": "Identify an aircraft bolt by its head marks and part number",
+     "trq-02": "Choose the right grip length, washer and nut for a joint",
+     "trq-03": "Prepare threads and assemble a bolted joint in order",
+     "trq-04": "Explain what torque does to a bolt and find its limits in a table",
+     "trq-05": "Measure drag and set a torque wrench for it",
+     "trq-06": "Use a click wrench and a crowfoot without a false reading",
+     "trq-07": "Tighten a bolt pattern in order, mark it, and act on a bad joint"
+    }
+   },
+   {
+    "id": "safety-wire",
+    "t": "Safety wire and cotter pins",
+    "goal": "Lock bolts with safety wire and nuts with cotter pins, and spot a lock that does not hold.",
+    "time": "About 20 minutes",
+    "steps": [
+     "How a bolt gets loose",
+     "Which way does it pull?",
+     "Pick the wire",
+     "The hole points the wrong way",
+     "Where the wire comes out",
+     "Before you cut",
+     "How many twists?",
+     "The pigtail",
+     "How many on one wire?",
+     "Pass one, reject three",
+     "A slot meets a hole",
+     "Bend it right",
+     "The cable in between",
+     "The whole job"
+    ],
+    "tasks": 14,
+    "skills": {
+     "saf-01": "Explain what safety wire does and which way it must pull",
+     "saf-02": "Choose the right wire for the part and the hole",
+     "saf-03": "Keep the torque right while lining up holes and slots",
+     "saf-04": "Install double twist wire with even twists and a safe pigtail",
+     "saf-05": "Protect eyes and hands when cutting wire",
+     "saf-06": "Judge a finished wire or cotter pin and give the reason",
+     "saf-07": "Check a turnbuckle and its lock"
+    }
+   },
+   {
+    "id": "rivets",
+    "t": "Drill and rivet",
+    "goal": "Lay out, drill, drive, judge and remove an aircraft rivet, and say why each step is there.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Meet the joint",
+     "Read the head",
+     "Choose the length",
+     "Place the next rivet",
+     "Pick the drill bit",
+     "Hold the drill square",
+     "Four tools, one order",
+     "Flush rivets in thin skin",
+     "Where the bucking bar goes",
+     "Listen for the taps",
+     "Drive the rivet",
+     "Judge four driven heads",
+     "Take one out",
+     "The hole got bigger"
+    ],
+    "tasks": 14,
+    "skills": {
+     "riv-01": "Name the parts of a riveted joint and read a rivet callout and head mark",
+     "riv-02": "Work out rivet length, edge distance and spacing from the shank diameter",
+     "riv-03": "Pick the drill bit and make a square, clean hole",
+     "riv-04": "Choose between a countersink and a dimple for a flush rivet",
+     "riv-05": "Work safely as a gunner and bucker team",
+     "riv-06": "Measure and judge a shop head",
+     "riv-07": "Take out a bad rivet and choose its replacement"
+    }
+   },
+   {
+    "id": "sealant",
+    "t": "Sealant and electrical bonding",
+    "goal": "Seal a joint with no leak path, and give electricity a clean metal path around it.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Meet the sealed joint",
+     "Pick the right kit",
+     "Clean, then dry at once",
+     "Weigh the mix",
+     "The warm shop",
+     "Cover the whole face",
+     "Hold the gun right",
+     "Judge three fillets",
+     "Is it ready?",
+     "Find the leak path",
+     "A path for electricity",
+     "Bare metal under the lug",
+     "Read the milliohms",
+     "One strap is broken"
+    ],
+    "tasks": 14,
+    "skills": {
+     "sea-01": "Name the seals in a joint and say what each one holds back",
+     "sea-02": "Choose a kit, weigh the mix and work out the time it gives you",
+     "sea-03": "Clean a surface so that sealant sticks",
+     "sea-04": "Lay a faying surface seal and a fillet with no voids",
+     "sea-05": "Judge a cured seal and repair a bad spot",
+     "sea-06": "Install a bonding jumper on clean metal and protect it again",
+     "sea-07": "Read a bonding meter and compare the number with the limit"
+    }
+   },
+   {
+    "id": "composites",
+    "t": "Carbon fiber layup and repair",
+    "goal": "Lay up a carbon fiber part that is right on the inside, and plan a repair that carries load.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Fibers have a direction",
+     "Turn the ply to its angle",
+     "Make the stack a mirror",
+     "How long was it out?",
+     "Let it warm up in the bag",
+     "Count the films",
+     "Build the vacuum bag",
+     "Find the leak",
+     "Heat it at the right speed",
+     "Tap and listen",
+     "Sand a long, flat taper",
+     "Lay in the repair plies",
+     "Keep the dust out of you",
+     "Carbon and aluminum"
+    ],
+    "tasks": 14,
+    "skills": {
+     "cmp-01": "Read fiber direction and explain what each angle carries",
+     "cmp-02": "Lay a stack to a ply table with the warp clock, films out",
+     "cmp-03": "Track out time and thaw prepreg without wetting it",
+     "cmp-04": "Build a vacuum bag in order and prove that it holds",
+     "cmp-05": "Work out a cure ramp and read a cure chart",
+     "cmp-06": "Find a disbond by tapping and plan a tapered repair",
+     "cmp-07": "Control carbon dust and keep carbon away from bare aluminum"
+    }
+   }
+  ]
  },
  {
   "id": "quality",
@@ -610,6 +803,198 @@ export const BAYS = [
   "d": "Systems, inspection and the logbook.",
   "jobs": "Aircraft mechanic",
   "station": "hangar",
-  "lessons": []
+  "lessons": [
+   {
+    "id": "how-it-flies",
+    "t": "How it flies and what every system does",
+    "goal": "Explain what makes an airplane fly, turn and stay steady, and what its main systems do.",
+    "time": "About 20 minutes",
+    "steps": [
+     "What holds it up",
+     "The angle that makes lift",
+     "Too much angle",
+     "Roll into a turn",
+     "Three axes, three surfaces",
+     "Let the trim hold it",
+     "Slower with flaps",
+     "Where the weight has to sit",
+     "Follow the fuel",
+     "Pressure needs a way out",
+     "Who feeds the bus?",
+     "Air for the cabin",
+     "The gauges disagree",
+     "When the pitot tube is shut"
+    ],
+    "tasks": 14,
+    "skills": {
+     "fly-01": "Explain how a wing makes lift and what angle of attack does",
+     "fly-02": "Recognize a stall and say what ends it",
+     "fly-03": "Match each control surface to the way it turns the airplane",
+     "fly-04": "Explain what trim and flaps do for the pilot",
+     "fly-05": "Tell why the center of gravity sits ahead of the center of lift",
+     "fly-06": "Trace the fuel, hydraulic, electrical and cabin air systems and name their main parts",
+     "fly-07": "Find a blocked static port or pitot tube from what the gauges show"
+    }
+   },
+   {
+    "id": "ground-handling",
+    "t": "Ground handling and hangar safety",
+    "goal": "Move, park, fuel and jack an airplane without hurting anyone, and act right when something goes wrong.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The way to the door",
+     "Two engines are running",
+     "Block the wheels",
+     "How far may it turn?",
+     "Who watches the wing?",
+     "Where the pilot can see you",
+     "One of them says stop",
+     "Bring it in",
+     "Four cables before fuel",
+     "Fuel on the ground",
+     "Pick the right extinguisher",
+     "One jack is not safe",
+     "Lock it before you reach in",
+     "How long can your ears take it?"
+    ],
+    "tasks": 14,
+    "skills": {
+     "gnd-01": "Stay clear of propeller, intake and exhaust zones",
+     "gnd-02": "Chock and tow an airplane inside its limits with the right people in place",
+     "gnd-03": "Give and read the basic marshalling signals",
+     "gnd-04": "Ground and bond an airplane before fueling and act on a spill",
+     "gnd-05": "Match a fire to the right extinguisher",
+     "gnd-06": "Check a jack’s safety collar and lock out a system before work",
+     "gnd-07": "Choose hearing and eye protection from the noise and the job"
+    }
+   },
+   {
+    "id": "weight-balance",
+    "t": "Weight and balance",
+    "goal": "Weigh an airplane, find its center of gravity, and load it so that it stays inside its limits.",
+    "time": "About 20 minutes",
+    "steps": [
+     "What does not belong?",
+     "Make it level",
+     "Not all of it is airplane",
+     "The real number",
+     "Where do you measure from?",
+     "Measure the arm",
+     "From weights to one point",
+     "Does it really balance?",
+     "Where do the bags go?",
+     "How much fuel fits?",
+     "Where does it land?",
+     "Nobody in the back",
+     "New radio, new numbers",
+     "One thing is missing"
+    ],
+    "tasks": 14,
+    "skills": {
+     "wnb-01": "Prepare an airplane for weighing: clean, drained, level",
+     "wnb-02": "Find net weights and arms from scales, tare and datum",
+     "wnb-03": "Calculate moments and the empty weight center of gravity",
+     "wnb-04": "Load an airplane so that it stays inside its envelope from takeoff to landing",
+     "wnb-05": "Calculate the ballast that brings an airplane back inside its limits",
+     "wnb-06": "Work out and sign a revision after an equipment change"
+    }
+   },
+   {
+    "id": "hydraulics",
+    "t": "Hydraulics and landing gear",
+    "goal": "Make pressure, limit it, store it and steer it, then swing a landing gear on jacks and lock it.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Follow the pressure",
+     "Pressure times area",
+     "Set the relief valve",
+     "Pressure in storage",
+     "Steer the fluid",
+     "Which fluid goes in?",
+     "Look for a leak",
+     "How much may leak?",
+     "Pump up the strut",
+     "Get the air out",
+     "What a tire tells you",
+     "Before the gear swings",
+     "Swing it slowly",
+     "Lock it down"
+    ],
+    "tasks": 14,
+    "skills": {
+     "hyd-01": "Name the parts of a hydraulic system and say what each one does",
+     "hyd-02": "Work out force from pressure and area",
+     "hyd-03": "Choose the right hydraulic fluid and keep it clean",
+     "hyd-04": "Look for a hydraulic leak safely and judge what may stay",
+     "hyd-05": "Service a shock strut and bleed a brake",
+     "hyd-06": "Read the wear on an aircraft tire",
+     "hyd-07": "Run a gear swing on jacks and lock the gear for ground work"
+    }
+   },
+   {
+    "id": "turbine",
+    "t": "Turbine engine and borescope",
+    "goal": "Follow the air through a turbofan, start it without cooking it, and find a cracked blade with a camera.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Follow the air",
+     "Where the squeeze ends",
+     "The hardest place to live",
+     "Most of the air goes around",
+     "Look before you start",
+     "Start it",
+     "Too hot, too fast",
+     "Which one is stuck?",
+     "Let it cool down",
+     "Send the camera in",
+     "Turn the core",
+     "What may stay?",
+     "Ask the oil",
+     "Wash it"
+    ],
+    "tasks": 14,
+    "skills": {
+     "tur-01": "Follow the air through a turbofan and name each section",
+     "tur-02": "Say where pressure and temperature rise and fall along the core",
+     "tur-03": "Keep foreign objects out of an engine",
+     "tur-04": "Run a normal start and spot a hot start and a hung start",
+     "tur-05": "Use a borescope and match the picture to the place",
+     "tur-06": "Judge blade damage by its shape and place",
+     "tur-07": "Read a chip detector and prepare a compressor wash"
+    }
+   },
+   {
+    "id": "corrosion",
+    "t": "Corrosion, inspection and the logbook",
+    "goal": "Find corrosion, clean it off, measure what is left, protect the metal, and write an entry that holds up.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Every metal has its own color",
+     "Take one thing away",
+     "Where does water wait?",
+     "Hold the light low",
+     "What may touch it?",
+     "How deep did it go?",
+     "Put the coat back on",
+     "Let the crack show itself",
+     "Feel under the paint",
+     "Is this rule for you?",
+     "When is it due again?",
+     "Who may sign the annual?",
+     "What is missing here?",
+     "Close it out"
+    ],
+    "tasks": 14,
+    "skills": {
+     "cor-01": "Name corrosion by its color and say what feeds it",
+     "cor-02": "Search the places where water and corrosion hide",
+     "cor-03": "Remove corrosion with the right tool and measure what is left",
+     "cor-04": "Protect clean metal again",
+     "cor-05": "Explain what dye penetrant and eddy current can find",
+     "cor-06": "Decide if a directive applies and when an inspection is due",
+     "cor-07": "Write a complete maintenance entry and say who may sign"
+    }
+   }
+  ]
  }
 ];
