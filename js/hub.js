@@ -72,7 +72,7 @@ async function build() {
   let n = 0; w.draw = r => { n++; if (w.room.level) { if (w.room.level > 1 || small) (small && n % 2) || floor.draw(r, back, w.camera, .3); w.room.draw(r, back, w.camera); } else r.render(back, w.camera); };
   w.px = small ? 1.1e6 : 2.6e6;   // most dots drawn in one picture
   w.ease = () => { if (w.px > 8e5) { w.px *= .62; return true; } if (!w.room.level) return false; if (!--w.room.level || !small) floor.off(); return true; };
-  w.home = now => { mark(-1); w.touched = false; const tall = tallness(w); w.look({ r: (tall ? 21 : 23) / w.fit(), theta: 0, phi: tall ? 1.42 : 1.38, target: [!tall && innerWidth > 1100 ? -2 : 0, tall ? 4.2 : 3.2, tall ? -3 : -2] }, now); };
+  w.home = now => { mark(-1); w.touched = false; const tall = tallness(w); w.look({ r: (tall ? 21 : 25.5) / w.fit(), theta: 0, phi: tall ? 1.42 : 1.38, target: [!tall && innerWidth > 1100 ? -.6 : 0, tall ? 4.2 : 3.2, tall ? -3 : -2] }, now); };
   w.onTick((dt, t) => { if (!w.touched && w.at === -1 && !reduced) w.goal.theta = Math.sin(t * .12) * .14; for (const s of w.stops) { const k = s.i === w.at ? 1 : 0, m = s.b.material.uniforms.k; m.value += ((k ? 1.5 : .55) - m.value) * Math.min(1, dt * 5); s.ring.material.color.setRGB(.5 + k * 1.6, 1.3 + k * 2.4, 2 + k * 3); } });
   return w;
 }

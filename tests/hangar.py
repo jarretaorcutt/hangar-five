@@ -34,7 +34,9 @@ with sync_playwright() as p:
             elif i in (0, 4): a.hover(); q.wait_for_timeout(200); ok(q.locator('.dock a.on').count() == 1, f'hangar {name}: hover does nothing')
             if name == 'small phone' and i % 3: continue
             a.tap() if touch else a.click(); q.wait_for_function('u=>location.href.endsWith(u)', arg=GO[n], timeout=9000); q.wait_for_selector('#panel h2' if GO[n][0] == '#' else '.bay h2'); q.goto(BASE + '#hangar'); q.wait_for_selector('.dock a', state='visible'); q.wait_for_function("import('./js/engine.js').then(m=>m.current()?.stops?.length===7)", timeout=30000)
-        # a tap on the bench itself
+        # a tap on the bench itself, with that bench in front on a phone
+        if touch: q.evaluate("(()=>{const d=document.querySelector('.dock'),c=d.children[3];d.scrollTo({left:c.offsetLeft-d.clientWidth/2+c.offsetWidth/2,behavior:'instant'})})()")
+        else: ok(all(0 < x < w for x in q.evaluate("import('./js/engine.js').then(m=>{const w=m.current();return w.stops.map(s=>m.project([s.x,2.6,s.z],w)[0])})")), f'hangar {name}: a bench starts off the screen')
         q.wait_for_timeout(1500); x, y = q.evaluate("import('./js/engine.js').then(m=>{const w=m.current(),s=w.stops[3];return m.project([s.x,2.6,s.z],w)})"); (q.touchscreen.tap if touch else q.mouse.click)(x, y); q.wait_for_function("location.hash.length>1&&location.hash!=='#hangar'||/lessons/.test(location.href)", timeout=5000)
         # and a station on this screen shows its picture and its page
         q.goto(BASE + '#workshop'); q.wait_for_selector('#panel h2'); q.wait_for_timeout(300); r = q.evaluate("(()=>{const a=document.querySelector('#stage').getBoundingClientRect(),b=document.querySelector('#side').getBoundingClientRect();return [a.width,a.height,b.width,b.height]})()"); ok(r[0] > 300 and r[1] > 240 and r[2] > 260 and r[3] > 200, f'station {name}: too small {r}'); q.close()
