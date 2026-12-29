@@ -1,0 +1,12 @@
+// Fewer, bigger pieces: what never moves is joined, so the graphics card gets a few orders in place of hundreds.
+// Designed by Jarret A. Orcutt, instructional designer.
+import { T } from './engine.js';
+const V = (x, y, z) => new T.Vector3(x, y, z);
+export const geoOf = (pos, nor, col, uv) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); if (nor) g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); if (col) g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); if (uv) g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); return g; };
+/** Many pieces that never move against each other become one piece for each material. Pieces under anything in keep stay as they are. */
+const known = new Map, key = m => m.map || m.transparent || m.vertexColors || !m.isMeshStandardMaterial ? m : [m.type, m.color.getHex(), m.roughness, m.metalness, m.clearcoat, m.side, m.emissive.getHex(), m.emissiveIntensity].join();
+export function bake(g, keep = []) {
+  g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), by = new Map, gone = []; const walk = o => { if (keep.includes(o) || !o.visible) return; if (o.isMesh && !Array.isArray(o.material) && !o.isInstancedMesh) { const k = key(o.material); if (!known.has(k)) known.set(k, o.material); const m = known.get(k); if (!by.has(m)) by.set(m, []); by.get(m).push(o); gone.push(o); } o.children.forEach(walk); }; walk(g);
+  for (const [m, L] of by) { const P = [], N = [], U = [], n3 = new T.Matrix3, v = V(0, 0, 0); let cast = false; for (const o of L) { const a = inv.clone().multiply(o.matrixWorld), q = o.geometry, ix = q.index, p = q.attributes.position, n = q.attributes.normal, t = q.attributes.uv, flip = a.determinant() < 0; n3.getNormalMatrix(a); cast ||= o.castShadow; const c = ix ? ix.count : p.count; for (let i = 0; i < c; i++) { const e = flip ? i - i % 3 + [0, 2, 1][i % 3] : i, k = ix ? ix.getX(e) : e; v.fromBufferAttribute(p, k).applyMatrix4(a); P.push(v.x, v.y, v.z); v.fromBufferAttribute(n, k).applyMatrix3(n3).normalize(); N.push(v.x, v.y, v.z); t ? U.push(t.getX(k), t.getY(k)) : U.push(0, 0); } } const o = new T.Mesh(geoOf(P, N, null, U), m); o.castShadow = cast; o.receiveShadow = true; g.add(o); }
+  gone.forEach(o => { if (o.children.some(c => keep.includes(c) || !gone.includes(c))) { o.geometry = new T.BufferGeometry; o.visible = true; } else o.removeFromParent(); }); return g;
+}

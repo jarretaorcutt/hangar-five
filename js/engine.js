@@ -39,7 +39,7 @@ export const size = () => ({ W, H });
 
 function resize() {
   W = Math.max(1, stage.clientWidth); H = Math.max(1, stage.clientHeight);
-  renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+  renderer.setPixelRatio(world?.px ? Math.min(dpr, Math.sqrt(world.px / (W * H))) : dpr); renderer.setSize(W, H, false);
   if (world) { world.camera.aspect = W / H; world.camera.updateProjectionMatrix(); }
 }
 
@@ -137,7 +137,7 @@ function frame(now) {
   if (!world || document.hidden) return;
   // Drop resolution on slow computers rather than dropping frames.
   if (raw > 34 && raw < 400) slow++; else slow = Math.max(0, slow - .5);
-  if (slow > 45 && world.ease?.()) slow = 0;
+  if (slow > 45 && world.ease?.()) { slow = 0; if (world.px) resize(); }
   else if (slow > 45 && dpr > .75) { dpr = Math.max(.75, dpr - .35); slow = 0; resize(); }
   for (const t of [...tweens]) {
     t.t += dt * 1000; const k = clamp(t.t / t.ms, 0, 1); t.f(t.curve(k));

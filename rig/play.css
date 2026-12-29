@@ -151,3 +151,12 @@
 @media (prefers-reduced-motion:reduce){.play-foot .onward.count::before{animation:none}.play *{transition:none!important}.framed :is(.play-body,.play-head)>*,.framed .play-low .play-tell,.framed .play-more.open,.framed .why .watch{animation:none}}
 @media(scripting:none){.play[data-play]{height:auto;min-height:0}.play[data-play] noscript{position:static}.play[data-play] .play-wait{display:none}}
 @media print{.play{display:none}}   /* rig/deep.css prints the second page while it is out */
+
+/* A phone: the lesson is the whole page. The site bar goes up with the first scroll, and the picture stays. */
+.read-on{display:none}
+@media (max-width:639px),(max-width:899px) and (min-height:500.02px){
+ .in-3d{scroll-padding-top:0!important}.in-3d body.lesson>header{position:relative!important}
+ .in-3d:not(.reading) .lesson main>:not(.read-on){display:none}.in-3d .read-on{display:block;padding:4px 0 10px}.in-3d .read-on p{margin:0 0 12px;color:#c3ced6}.in-3d:not(.reading) .lesson main{padding-top:22px;padding-bottom:26px;margin-top:0}
+ .framed .play-hint{bottom:auto;top:10px}
+}
+@media print{.read-on{display:none!important}.in-3d .lesson main>:not(.read-on){display:revert!important}}

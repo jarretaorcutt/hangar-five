@@ -51,13 +51,13 @@ c+=texture2D(glow,v).rgb*.11+texture2D(ray,v).rgb*vec3(1.,.72,.45)*.12;vec2 q=v-
   size(gl) {
     const s = gl.getDrawingBufferSize(this.s), w = s.x, h = s.y; if (this.w === w && this.h === h && this.was === this.level) return; this.free(); Object.assign(this, { w, h, was: this.level });
     const make = (k, o = {}) => new T.WebGLRenderTarget(Math.max(2, w >> k), Math.max(2, h >> k), { type: T.HalfFloatType, depthBuffer: false, ...o });
-    this.main = make(0, { depthBuffer: true, samples: this.level > 1 ? 4 : 2, depthTexture: new T.DepthTexture(w, h, T.FloatType) }); this.A = [1, 2, 3, 4, 5, 6].map(k => make(k)); this.B = [1, 2, 3, 4, 5].map(k => make(k)); this.R = make(2); this.O = make(1, { type: T.UnsignedByteType });
+    this.main = make(0, { depthBuffer: true, samples: this.level > 1 ? this.fine || 4 : 2, depthTexture: new T.DepthTexture(w, h, T.FloatType) }); this.A = [1, 2, 3, 4, 5, 6].map(k => make(k)); this.B = [1, 2, 3, 4, 5].map(k => make(k)); this.R = make(2); this.O = make(1, { type: T.UnsignedByteType });
   }
   free() { [this.main, ...(this.A || []), ...(this.B || []), this.R, this.O].forEach(t => { t?.depthTexture?.dispose(); t?.dispose(); }); }
   run(gl, m, to, src) { this.quad.material = m; if (src) { m.uniforms.a.value = src.texture; m.uniforms.px.value.set(1 / src.width, 1 / src.height); } gl.setRenderTarget(to); gl.render(this.scene, this.cam); }
   draw(gl, scene, camera) {
     if (!this.level) { gl.render(scene, camera); return; }
-    this.size(gl); this.odd = !this.odd; gl.shadowMap.autoUpdate = false; if (this.odd) gl.shadowMap.needsUpdate = true; const keep = gl.autoClear, { cams: c, main, A, B } = this; gl.setRenderTarget(main); gl.render(scene, camera);
+    this.size(gl); this.n = (this.n || 0) + 1; gl.shadowMap.autoUpdate = false; if (this.n % (this.every || 2) === 1) gl.shadowMap.needsUpdate = true; const keep = gl.autoClear, { cams: c, main, A, B } = this; gl.setRenderTarget(main); gl.render(scene, camera);
     c.z.value = main.depthTexture; c.ip.value.copy(camera.projectionMatrixInverse); c.iv.value.copy(camera.matrixWorld);
     this.last.uniforms.hasAo.value = this.level > 1 ? 1 : 0; if (this.level > 1) { this.shade.uniforms.pr.value.copy(camera.projectionMatrix); this.shade.uniforms.px.value.set(1 / this.w, 1 / this.h); this.run(gl, this.shade, this.O); }
     this.run(gl, this.bright, A[0], main); for (let i = 1; i < A.length; i++) this.run(gl, this.down, A[i], A[i - 1]);

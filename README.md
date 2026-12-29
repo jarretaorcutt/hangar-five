@@ -103,7 +103,7 @@ Then open http://127.0.0.1:8706. The site is plain files, so any web host will a
 - **Part 107 questions** are in `js/questions.js`. The other two exams are in `exam/`.
 - **Employers** are in `js/employers.js`.
 - **The 3D lessons** are in `lessons/`. The engine is in `rig/`, the steps of a lesson in `course/play/`, and its deeper pages, follow-up questions and sources in `extra/`. After you change a lesson, run `node tools/lesson.mjs` to rewrite its page.
-- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/front.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py`, `python tests/teach.py`, `python tests/flight.py`, `python tests/fly.py`, `python tests/app.py` and `python tests/course.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
+- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/front.py`, `python tests/hangar.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py`, `python tests/teach.py`, `python tests/flight.py`, `python tests/fly.py`, `python tests/app.py` and `python tests/course.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
 - **The drone flight** is in `js/flight.js`, its world in `js/flight-world.js`, and its light, haze and glow in `js/flight-look.js`. All of it is made in code.
 - **The app:** `python tools/app.py` writes the list of files to save. With `--zip FOLDER` it also makes the download.
 - **The map** shows Northern Nevada. The land is in `js/terrain-data.js`, and the town labels are in `js/pathways.js`.
@@ -130,14 +130,15 @@ The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar
 
 ## License
 
-Copyright © 2026 Jarret A. Orcutt. All rights reserved. **This is not an open source license.** It is free to use and free to teach with, and the author's name stays on it.
+Copyright © 2026 Jarret A. Orcutt. All rights reserved. **These are the author's own terms, not an open source license.** It is free to use and free to teach with, and the author's name stays on it.
 
 | You may, with the author's name on it | You need written permission to |
 |---|---|
 | Use it, alone or with a class | Publish, host or share the site or its parts |
 | Print it for your own students | Sell it, or put it into something you sell |
 | Install it or keep an offline copy | Change it for your own site |
-| Put the course file into your own school's course system | Remove or change the author's name |
+| Put the course file into your own school's course system | Remove the author's name, or present it as your own |
+| Quote short passages and show pictures of the screen | Collect it for a data set, or train an AI system with it |
 
 The full terms are in [LICENSE](LICENSE). Fonts, three.js and map data keep their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 

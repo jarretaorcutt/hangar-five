@@ -1,6 +1,7 @@
 // The page where the pointer is a drone. It flies to where you point, scans a hologram when it passes the ring, and gains a wingman for each one.
 // Designed by Jarret A. Orcutt, instructional designer.
 import { start, read, program, attach, spread, still, MAX } from './holo.js';
+import { VS, TS, FS } from './wing.js';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), root = document.documentElement;
 const pic = id => new URL(`../img/class/${id}-1.webp`, import.meta.url).href, holo = start($('#sky'), { picture: pic }); root.classList.add('live');
 const legs = $$('.leg[data-part]'), score = $('.score'), pin = $('.pin'), end = $('.leg.end'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches; let got = 0;
@@ -15,16 +16,6 @@ function scan(leg) {
 for (const leg of legs) $('[data-scan]', leg).onclick = () => { if (wing && !still) { const r = $('.stage', leg).getBoundingClientRect(); wing.to(r.left + r.width / 2, r.top + r.height / 2, 1.2); setTimeout(() => scan(leg), 650); } else scan(leg); };
 
 // ---------- the drone ----------
-const VS = `#version 300 es
-precision highp float;in vec3 pA,nA;in vec2 iA;uniform vec4 OA[${MAX}],CA[${MAX}];uniform vec2 at,px;uniform vec3 att;uniform float S,t,sz,gain;out vec4 v;
-vec3 turn(vec3 p,float ax,float a){float s=sin(a),c=cos(a);return ax<.5?vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c):ax<1.5?vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s):vec3(p.x*c-p.y*s,p.x*s+p.y*c,p.z);}
-void main(){int i=int(iA.x);vec3 p=pA,n=nA;if(OA[i].w!=0.){float a=t*OA[i].w*6.28318*2.;p=CA[i].xyz+turn(p-CA[i].xyz,CA[i].w,a);n=turn(n,CA[i].w,a);}
-p=turn(p,1.,att.z);n=turn(n,1.,att.z);p=turn(p,2.,att.x);n=turn(n,2.,att.x);p=turn(p,0.,att.y);n=turn(n,0.,att.y);float z=3.6/(3.6-p.z);gl_Position=vec4(at+p.xy*z*S*px,0.,1.);
-float fr=1.-abs(n.z);vec3 sp=.5+.5*cos(6.28318*(n.x*.55+n.y*.8+p.y*.35+t*.05+vec3(0.,.33,.67)));vec3 c=mix(vec3(.86,.94,1.),sp*1.25,.15+.5*fr);float a=(iA.y>.5?.85:.10+.3*fr*fr)*gain*smoothstep(-1.4,.6,p.z+.5);gl_PointSize=sz*z;v=vec4(c*a,a*.8);}`;
-const TS = `#version 300 es
-precision highp float;in vec4 d;uniform vec2 px;uniform float sz;out vec4 v;void main(){gl_Position=vec4(d.x*px.x-1.,1.-d.y*px.y,0.,1.);gl_PointSize=sz*(.6+d.z*1.1);float a=d.z*d.z*.75;v=vec4((.5+.5*cos(6.28318*(d.w+vec3(0.,.33,.67))))*a+a*.35,a*.4);}`;
-const FS = `#version 300 es
-precision highp float;in vec4 v;out vec4 o;void main(){o=v*smoothstep(.5,.12,length(gl_PointCoord-.5));}`;
 let wing = null;
 function drones(canvas) {
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null; let P, T, buf = null, m = null, W = 0, H = 0, D = 1, lost = false; const mk = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); return b; };

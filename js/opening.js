@@ -3,7 +3,7 @@
 import { program, attach } from './holo.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }, mix = (a, b, k) => a + (b - a) * k;
 const GROUP = 64, EYE = 2.7, FAR = 10, NAME = 8;           // points in a drone; the height of the eye; how far the aircraft is; how far the name is
-const TURN = [3.1, 5, 6.9], MORPH = 1.15, BREAK = 8.6, SWARM = 5.2, SHOW = 11.3; export const END = BREAK + SWARM + .2;   // seconds
+const TURN = [3, 5.7, 8.4], MORPH = 2.1, BREAK = 11.3, SWARM = 5.2, SHOW = 14; export const END = BREAK + SWARM + .2;   // seconds
 
 const HEAD = `#version 300 es
 precision highp float;precision highp int;uniform vec4 cam;uniform vec2 px,look;uniform float T,t,sz;out vec4 v;
@@ -18,13 +18,15 @@ void main(){vec3 q=p.xyz;q.x=mod(q.x-run+24.,48.)-24.;float d=length(q.xz-vec2(0
 q.y+=(1.-w)*(h(p.x*3.1+p.z)-.3)*2.4;q=yaw(q,head);float k=see(q),lamp=step(2.,p.w),pulse=exp(-pow((d-mod(T*5.5,30.))*.9,2.));
 float a=(lamp>.5?.8+.2*sin(t*3.+p.x):p.w*1.05)*w*far*gain*(1.+pulse*1.5)*smoothstep(9.6,6.,q.z);
 vec3 c=lamp>.5?(p.w>2.9?vec3(1.,.93,.8):vec3(.45,.75,1.)):mix(vec3(.55,.8,.95),vec3(.8,.95,1.),pulse);gl_PointSize=min(sz*k*(lamp>.5?4.2:1.),sz*8.)*(1.+pulse*.4);v=vec4(c,a);}`;
-const CLOUD = HEAD + `in vec3 pA,nA,pB,nB;in vec2 iA,iB;uniform highp sampler2D D;uniform vec4 HA[8],HB[8],mouse;uniform vec3 pos,att;uniform float size,mx,br,step_,own,glow,small,letter,scan;
+const CLOUD = HEAD + `in vec3 pA,nA,pB,nB;in vec2 iA,iB;uniform highp sampler2D D;uniform vec4 HA[8],HB[8],mouse;uniform vec3 pos,att;uniform float size,mx,br,ra,rb,step_,own,glow,small,letter,scan;
 vec3 spin(vec3 p,vec4 H,float i){if(i<.5)return p;float a=t*(H.w>.5&&H.w<1.5?9.:13.),s=sin(a),c=cos(a);p-=H.xyz;p=H.w<.5?vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c):H.w<1.5?vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s):vec3(p.x*c-p.y*s,p.x*s+p.y*c,p.z);return p+H.xyz;}
 vec3 fly(vec3 p){return yaw(pitch(roll(p,att.x),att.y),att.z);}
 // one point of a small drone: four rotors, the arms and the body
 vec3 drone(int j,float r){float J=float(j);if(j<40){int q=j/10;float a=(float(j%10)/10.)*6.28318+t*7.;return vec3((q&1)==0?.62:-.62,.1,(q&2)==0?.62:-.62)+vec3(cos(a),0.,sin(a))*.38;}if(j<52){int q=(j-40)&3;float f=float((j-40)/4+1)*.25;return vec3((q&1)==0?.62:-.62,.02,(q&2)==0?.62:-.62)*f;}float a=(J-52.)/12.*6.28318;return vec3(cos(a)*.26,mod(J,2.)*.14-.05,sin(a)*.17);}
+// between two aircraft four small drones fly as one bigger drone with four times the points, so its shape is sharp
+vec3 big(int j){float J=float(j);if(j<168){int q=j/42;float a=(float(j%42)/42.)*6.28318;vec3 c=vec3((q&1)==0?.64:-.64,.1,(q&2)==0?.64:-.64);if(j%42>35){float f=float(j%42-38)*.13;return c+vec3(cos(t*9.),0.,sin(t*9.))*f;}return c+vec3(cos(a),0.,sin(a))*.4;}if(j<216){int q=(j-168)&3;float f=float((j-168)/4+1)/12.;return vec3((q&1)==0?.64:-.64,.03,(q&2)==0?.64:-.64)*f;}float a=(J-216.)/40.*6.28318*2.;return vec3(clamp(cos(a)*1.5,-1.,1.)*.27,j<236?.09:-.09,clamp(sin(a)*1.5,-1.,1.)*.17);}
 vec3 round_(float r,float q,float T_){float a=r*6.28318+T_*(.16+.2*q)*(q>.5?1.:-1.);return vec3(cos(a)*(4.+7.*q)+1.5,1.+3.6*h(r*17.)+.18*sin(T_*1.3+r*40.),sin(a)*(3.+3.*q)-2.5);}
-void main(){int id=gl_VertexID*int(step_),d=id/${GROUP},j=id-d*${GROUP};float k=h(float(id%7919)+.5),r=h(float(d)*1.37+.21),q=h(float(d)*2.11+.7);vec4 aim=texelFetch(D,ivec2(d,0),0),from=texelFetch(D,ivec2(d,1),0);bool mine=float(d)<own;
+void main(){int id=gl_VertexID*int(step_),d=id/${GROUP},j=id-d*${GROUP};float k=h(float(id%7919)+.5),r=h(float(d)*1.37+.21),q=h(float(d)*2.11+.7);vec4 aim=texelFetch(D,ivec2(d,0),0),from=texelFetch(D,ivec2(d,4),0);bool mine=float(d)<own;
 vec3 P,N;float edge=1.,w=0.;vec3 at=drone(j,r),n=normalize(at+vec3(0.,.35,0.));
 float u=clamp(br*1.42-r*.42,0.,1.),e=u*u*u*(u*(u*6.-15.)+10.),land=smoothstep(.74,1.,u);
 vec3 p0=mine?fly(from.xyz)*size+pos:round_(r,q,min(T,${BREAK})+br*2.),p1=mine?vec3(mix(-3.,9.,h(r*91.)),-5.2+2.*q,mix(-5.,4.5,h(r*37.))):p0+vec3(0.,-4.*q,2.),p2=vec3(mix(6.,-13.,h(r*53.)),mix(-1.,9.5,h(r*71.)),mix(1.5,6.4,q)),p3=aim.xyz;
@@ -32,14 +34,17 @@ if(aim.w<.5){float a=r*6.28318+t*(.22+.1*q);p3=aim.xyz+vec3(cos(a)*3.4,sin(a*2.)
 float m=1.-e;vec3 c=m*m*m*p0+3.*m*m*e*p1+3.*m*e*e*p2+e*e*e*p3,V=3.*m*m*(p1-p0)+6.*m*e*(p2-p1)+3.*e*e*(p3-p2);V*=1.-land;
 c.y=max(c.y,.22+.25*q+.05*sin(t*5.+r*30.)-land*14.);if(!mine)c.y*=clamp(T*.8-r*.5,0.,1.);
 if(aim.w>.5&&land>0.){vec2 g=c.xy-mouse.xy;float l=length(g);c+=vec3(g/(l+.01),1.4)*mouse.z*smoothstep(mouse.w,0.,l)*land;}
-float s=mix(small*(.8+.5*q),letter*(aim.w<.5?1.25:1.),land);float lean=clamp(length(V.xz)*.05,0.,.7)*(1.-land),dir=atan(V.z,V.x);
-vec3 l=at*s;l=yaw(pitch(yaw(l,-dir),-lean),dir);n=yaw(pitch(yaw(n,-dir),-lean),dir);float up=mix(.5,.95+.18*sin(t*.9+r*40.),land),ss=sin(up),cc=cos(up);l=vec3(l.x,l.y*cc-l.z*ss,l.y*ss+l.z*cc);n=vec3(n.x,n.y*cc-n.z*ss,n.y*ss+n.z*cc);
+// between two aircraft: every drone lets go of its part, flies to the next one and takes its place there
+float mv=0.,tg=0.;if(mine&&mx<1.&&u<.2){int g4=d/4*4;float r4=h(float(g4)*1.37+.21),q4=h(float(g4)*2.11+.7);tg=clamp(mx*1.25-r4*.25,0.,1.);mv=smoothstep(0.,.22,tg)*(1.-smoothstep(.78,1.,tg));vec3 ca=texelFetch(D,ivec2(g4+1,int(ra)),0).xyz,cb=texelFetch(D,ivec2(g4+1,int(rb)),0).xyz;float go=smoothstep(.12,.88,tg),up=sin(3.14159*go);vec3 co=mix(ca,cb,go),dirn=normalize(vec3(co.x*.6,co.y+.3*(q4-.4),co.z)+vec3(h(r4*61.)-.5,h(r4*23.)-.4,h(r4*47.)-.5)*.9);
+co+=dirn*up*(.3+.7*q4)+up*vec3(sin(go*6.28318+r4*6.28318)*.14,.1*sin(go*9.+r4*30.),cos(go*6.28318+r4*6.28318)*.2);c=fly(co)*size+pos;V+=(fly(cb-ca)*size*1.2+vec3(3.,0.,0.))*up;at=big(j+(d-g4)*64);n=normalize(at+vec3(0.,.35,0.));r=r4;}
+float s=mix(mix(small*(.8+.5*q),small*(1.5+.7*h(r*83.)),step(.001,mv)),letter*(aim.w<.5?1.25:1.),land);float lean=clamp(length(V.xz)*.05,0.,mix(.7,.2,mv))*(1.-land),dir=atan(V.z,V.x);
+vec3 l=at*s;l=yaw(pitch(yaw(l,-dir),-lean),dir);n=yaw(pitch(yaw(n,-dir),-lean),dir);float up=mix(mix(.5,1.05,mv),.95+.18*sin(t*.9+r*40.),land),ss=sin(up),cc=cos(up);l=vec3(l.x,l.y*cc-l.z*ss,l.y*ss+l.z*cc);n=vec3(n.x,n.y*cc-n.z*ss,n.y*ss+n.z*cc);
 P=c+l;N=n;float y=0.;
-if(mine&&u<.2){float g=clamp(mx*1.6-k*.6,0.,1.);g=g*g*(3.-2.*g);vec3 a=spin(pA,HA[int(iA.x)],iA.x),b=spin(pB,HB[int(iB.x)],iB.x);vec3 o=mix(a,b,g);y=o.y;w=sin(3.14159*g);o+=w*.3*vec3(sin(k*91.+o.y*3.),sin(k*57.+o.x*3.),sin(k*33.+o.z*3.));edge=mix(iA.y,iB.y,step(.5,g));
-float z=smoothstep(0.,.2,u);vec3 F=fly(o)*size+pos;F+=(F-pos)*z*.5;P=mix(F,P,z);N=normalize(mix(fly(mix(nA,nB,g)),n,z)+1e-4);edge=mix(edge,1.,z);w=max(w,sin(3.14159*z)*.5);}
-float K=see(P),fr=1.-abs(N.z),bk=smoothstep(-.5,.2,N.z);vec3 sp=.5+.5*cos(6.28318*(N.x*.5+N.y*.7+P.y*.12+P.x*.05+t*.04+r*step(.001,br)*.35+vec3(0.,.33,.67)));
-float up2=mine?smoothstep(0.,.2,u):1.;vec3 col=mix(vec3(.80,.90,.97),sp*1.2,mix(.12+.5*fr*fr,.42,up2));float sw=mine?exp(-pow((P.x-pos.x-scan)*3.,2.))*(1.-up2):0.;col=mix(col,vec3(1.),sw*.8);
-float al=mix(edge>.5?.74:.07+.22*fr*fr,.8,up2)*mix(mix(.35,1.,bk),1.,up2)*(1.-.4*w)+sw*.3;if(!mine)al*=smoothstep(0.,.5,T-r*.5);al*=clamp(.35+K*.62,.3,1.15)*smoothstep(9.9,7.8,P.z);
+if(mine&&u<.2){bool nx=mx>=1.||tg>.5;vec3 o=nx?spin(pB,HB[int(iB.x)],iB.x):spin(pA,HA[int(iA.x)],iA.x),nn=nx?nB:nA;y=o.y;edge=nx?iB.y:iA.y;
+float z=smoothstep(0.,.2,u);vec3 F=fly(o)*size+pos;F+=(F-pos)*z*.5;float zz=max(z,mv);P=mix(F,P,zz);N=normalize(mix(fly(nn),n,zz)+1e-4);edge=mix(edge,1.,zz);w=sin(3.14159*zz)*.4;}
+float K=see(P),fr=1.-abs(N.z),bk=smoothstep(-.5,.2,N.z);vec3 sp=.5+.5*cos(6.28318*(N.x*.5+N.y*.7+P.y*.12+P.x*.05+t*.04+r*max(step(.001,br),mv)*.35+vec3(0.,.33,.67)));
+float up2=mine?max(smoothstep(0.,.2,u),mv):1.;vec3 col=mix(vec3(.80,.90,.97),sp*1.2,mix(.12+.5*fr*fr,.42,up2));float sw=mine?exp(-pow((P.x-pos.x-scan)*3.,2.))*(1.-up2):0.;col=mix(col,vec3(1.),sw*.8);
+float al=mix(edge>.5?.74:.07+.22*fr*fr,.8,up2)*mix(mix(.35,1.,bk),1.,up2)*(1.-.4*w)+sw*.3;if(!mine)al*=smoothstep(0.,.5,T-r*.5);al*=1.+mv*.25;al*=clamp(.35+K*.62,.3,1.15)*smoothstep(9.9,7.8,P.z);
 gl_PointSize=clamp(sz*K*mix(1.,.95,up2),1.,sz*3.4);if(glow>0.){al=glow*clamp(K,.5,1.3);gl_PointSize=min(sz*K,sz*2.);}v=vec4(col,al*(1.-.22*land));}`;
 const DOT = `#version 300 es
 precision highp float;in vec4 v;out vec4 o;uniform float soft;void main(){float l=length(gl_PointCoord-.5),a=soft>0.?pow(max(0.,1.-l*2.),2.):smoothstep(.5,.16,l);o=vec4(v.rgb,v.a*a);}`;
@@ -64,10 +69,10 @@ function letters(el, most) {
 /** Makes the opening. draw(...) draws one picture of it and gives how much of the hologram beside the name shows, from 0 to 1. */
 export function opening(gl, hero, sign) {
   const little = innerWidth < 761, OWN = little ? 300 : 440, MORE = little ? 60 : 110, ALL = OWN + MORE, N = OWN * GROUP, field = little ? 20000 : 46000;
-  const F = program(gl, FIELD, DOT), C = program(gl, CLOUD, DOT), fp = gl.getAttribLocation(F.p, 'p'); let S = null, T = 0, run = 0, key = '', name = null, over = false, push = 0;
-  const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }, tex = gl.createTexture(), D = new Float32Array(ALL * 8);
+  const F = program(gl, FIELD, DOT), C = program(gl, CLOUD, DOT), fp = gl.getAttribLocation(F.p, 'p'); let S = null, T = 0, run = 0, key = '', name = null, over = false, push = 0, page = null, at = [0, 0];
+  const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }, tex = gl.createTexture(), D = new Float32Array(ALL * 20);
   const w = new Worker(new URL('./opening-shapes.js', import.meta.url), { type: 'module' }), fail = () => { over = true; api.failed = true; document.documentElement.classList.remove('air'); };
-  w.onmessage = ({ data }) => { w.terminate(); if (gl.isContextLost()) return; const pad = new Uint8Array(ALL * GROUP * 12); S = { m: data.f.map(m => { const all = pad.slice(); all.set(new Uint8Array(m.buf)); return { b: buf(all), hubs: m.hubs, mid: m.mid }; }), field: buf(data.a.data) }; S.m[3].mid.forEach((p, i) => D.set(p, (ALL + i) * 4)); key = ''; api.ready?.(); };
+  w.onmessage = ({ data }) => { w.terminate(); if (gl.isContextLost()) return; const pad = new Uint8Array(ALL * GROUP * 12); S = { m: data.f.map(m => { const all = pad.slice(); all.set(new Uint8Array(m.buf)); return { b: buf(all), hubs: m.hubs, mid: m.mid }; }), field: buf(data.a.data) }; S.m.forEach((m, k) => m.mid.forEach((p, i) => D.set(p, (ALL * (k + 1) + i) * 4))); key = ''; api.ready?.(); };
   w.onerror = fail; w.postMessage({ n: N, group: GROUP, field });
   const cam = (W, H) => { const r = hero.querySelector('.stage').getBoundingClientRect(), h = hero.getBoundingClientRect(); return little ? { x: W * .5, y: r.top + r.height * .5, f: Math.max(W * 1.02, 380), top: h.top } : { x: W * .64, y: h.top + h.height * .5, f: Math.min(h.height * 1.12, W * .62), top: h.top }; };
   // the words to write, again when the page changes its size
@@ -75,10 +80,12 @@ export function opening(gl, hero, sign) {
     const c = cam(W, H), k = `${W} ${H} ${sign.offsetWidth} ${sign.offsetHeight} ${c.f.toFixed()}`; if (k === key) return; key = k; const a = letters(sign, ALL - (little ? 10 : 18)), b = sign.getBoundingClientRect(), to = (x, y) => [(x - c.x) * NAME / c.f, EYE - (y - scrollY - c.y) * NAME / c.f, FAR - NAME];
     // neighbours in the word come from everywhere in the swarm
     const L = a.best.map(s => [to(s[0], s[1]), Math.random()]).sort((p, q) => p[1] - q[1]), mid = to(b.left + b.width / 2, b.top + scrollY + b.height / 2); for (let i = 0; i < ALL; i++) { const j = (i * 7 + 3) % ALL, l = L[i]?.[0]; D.set(l ? [...l, 1] : [...mid, 0], j * 4); }
-    name = api.name = { gap: a.gap * NAME / c.f, spots: a.best.length }; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, ALL, 2, 0, gl.RGBA, gl.FLOAT, D); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+    page = a.best; name = api.name = { gap: a.gap * NAME / c.f, spots: a.best.length }; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, ALL, 5, 0, gl.RGBA, gl.FLOAT, D); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
   }
   const api = {
     get T() { return T; }, set T(v) { T = v; }, again() { T = 0; run = 0; }, failed: false,
+    /** The drones that write the name, in pixels of the page, once they are there. knock: something flew into them. */
+    spots: () => T > END && !api.failed ? page : null, knock(x, y, k) { at = [x, y]; push = Math.max(push, .3 * k); },
     // how much of the opening is on the screen: the lines behind the page make room for it
     near: () => clamp(hero.getBoundingClientRect().bottom / innerHeight, 0, 1),
     draw({ W, H, D: dpr, P, t, dt }) {
@@ -89,8 +96,8 @@ export function opening(gl, hero, sign) {
       const stay = 1 - ease((T - BREAK - 2.6) / 2.4) * .8; common(F); gl.bindBuffer(gl.ARRAY_BUFFER, S.field); gl.enableVertexAttribArray(fp); gl.vertexAttribPointer(fp, 4, gl.FLOAT, false, 0, 0); gl.uniform1f(F.u.run, run % 48); gl.uniform1f(F.u.head, head); gl.uniform1f(F.u.gain, stay); gl.uniform1f(F.u.soft, 0); gl.uniform1f(F.u.sz, (little ? 1.1 : 1.7) * dpr); gl.drawArrays(gl.POINTS, 0, field); gl.disableVertexAttribArray(fp);
       common(C); const u = C.u; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.D, 0); gl.uniform4fv(u.HA, A.hubs); gl.uniform4fv(u.HB, B.hubs);
       gl.uniform3f(u.pos, mix(-15, 0, into) + sx * .18, mix(6.6, 3.5, into) + Math.sin(T * 1.3) * .1, mix(6.2, 0, into)); gl.uniform3f(u.att, mix(-.75, bank, into) + Math.sin(T * .8) * .16, mix(-.12, .06, into) + Math.sin(T * 1.1) * .03, mix(-.25, .55, into) + Math.sin(T * .55) * .22);
-      const hit = [(P.lx * W - c.x) * NAME / c.f + view[0], EYE - (P.ly * H - c.y) * NAME / c.f + view[1]]; push += ((br === 1 ? .34 : 0) - push) * Math.min(1, dt * 2);
-      gl.uniform4f(u.mouse, hit[0], hit[1], push, .85); gl.uniform1f(u.size, size); gl.uniform1f(u.mx, mx); gl.uniform1f(u.br, br); gl.uniform1f(u.own, OWN); gl.uniform1f(u.small, little ? .17 : .21); gl.uniform1f(u.letter, name.gap * .62); gl.uniform1f(u.scan, ((T * 2.6) % 9) - 4.5);
+      push *= Math.exp(-dt * 7); const hit = [(at[0] - c.x) * NAME / c.f + view[0], EYE - (at[1] - c.y) * NAME / c.f + view[1]];
+      gl.uniform4f(u.mouse, hit[0], hit[1], push, .5); gl.uniform1f(u.ra, Math.max(0, i - 1) + 1); gl.uniform1f(u.rb, i + 1); gl.uniform1f(u.size, size); gl.uniform1f(u.mx, mx); gl.uniform1f(u.br, br); gl.uniform1f(u.own, OWN); gl.uniform1f(u.small, little ? .17 : .21); gl.uniform1f(u.letter, name.gap * .62); gl.uniform1f(u.scan, ((T * 2.6) % 9) - 4.5);
       const pass = (step, glow, sz) => { attach(gl, C, A.b, 'A', step); attach(gl, C, B.b, 'B', step); gl.uniform1f(u.step_, step); gl.uniform1f(u.glow, glow); gl.uniform1f(u.soft, glow); gl.uniform1f(u.sz, sz * dpr); gl.drawArrays(gl.POINTS, 0, ALL * GROUP / step); };
       pass(1, 0, little ? 1.05 : 1.75); pass(16, little ? .035 : .05, little ? 13 : 26); hero.classList.toggle('flown', T > SHOW); return ease((T - SHOW) / 1.6);
     }

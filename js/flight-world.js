@@ -4,6 +4,7 @@
 import { T, World, M, mat, box, cyl, slab, group, mesh, clamp, tube, lerp, canvasTex, textTex, gl } from './engine.js';
 import { makeDrone } from './models.js';
 import { Look, makeSky, skyLight, SKY, SUN, SUNLIGHT } from './flight-look.js';
+import { bake, geoOf } from './bake.js';
 const PI = Math.PI, small = matchMedia('(pointer:coarse)').matches;
 export const TOWER = [22, 12], HOSP = [-62, 30], AIR = [-110, 20], DR = 78;
 const ROAD = 54, V = (x, y, z) => new T.Vector3(x, y, z), glow = (r, g, b) => new T.MeshBasicMaterial({ color: new T.Color(r, g, b) });
@@ -26,17 +27,10 @@ function kit(m, geo = UNIT) {
   return { put, bar(a, b, t, c) { const A = V(...a), B = V(...b), d = B.clone().sub(A), n = d.length(); L.push([new T.Matrix4().compose(A.add(B).multiplyScalar(.5), q.setFromUnitVectors(up, d.divideScalar(n)).clone(), V(t, t, n)), c]); },
     done(to, cast = true) { const o = new T.InstancedMesh(geo, m, L.length), c = new T.Color; L.forEach(([x, k], i) => { o.setMatrixAt(i, x); o.setColorAt(i, c.set(k)); }); o.castShadow = cast; o.receiveShadow = true; to.add(o); return o; } };
 }
-const geoOf = (pos, nor, col, uv) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); if (nor) g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); if (col) g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); if (uv) g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); return g; };
 /** A strip along a line. prof is a list of [sideways, up]. */
 function ribbon(pts, prof, m, len = 1) {
   const p = [], uv = [], ix = [], n = prof.length; let run = 0; pts.forEach((a, i) => { const b = pts[Math.min(i + 1, pts.length - 1)], c = pts[Math.max(i - 1, 0)], dx = b.x - c.x, dz = b.z - c.z, l = Math.hypot(dx, dz); if (i) run += a.distanceTo(pts[i - 1]); prof.forEach(([o, y], j) => { p.push(a.x - dz / l * o, a.y + y, a.z + dx / l * o); uv.push(j / (n - 1), run / len); if (i && j) { const k = i * n + j; ix.push(k - n - 1, k - n, k - 1, k - 1, k - n, k); } }); });
   const g = geoOf(p, null, null, uv); g.setIndex(ix); g.computeVertexNormals(); if (g.attributes.normal.getY(0) + g.attributes.normal.getY(1) < 0) { ix.reverse(); g.setIndex(ix); g.computeVertexNormals(); } const o = new T.Mesh(g, m); o.receiveShadow = true; return o;
-}
-/** Many pieces that never move against each other become one piece for each material. Pieces under anything in keep stay as they are. */
-function bake(g, keep = []) {
-  g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), by = new Map, gone = []; const walk = o => { if (keep.includes(o) || !o.visible) return; if (o.isMesh && !Array.isArray(o.material) && !o.isInstancedMesh) { if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(o); gone.push(o); } o.children.forEach(walk); }; walk(g);
-  for (const [m, L] of by) { const P = [], N = [], U = [], n3 = new T.Matrix3, v = V(0, 0, 0); let cast = false; for (const o of L) { const a = inv.clone().multiply(o.matrixWorld), q = o.geometry, ix = q.index, p = q.attributes.position, n = q.attributes.normal, t = q.attributes.uv, flip = a.determinant() < 0; n3.getNormalMatrix(a); cast ||= o.castShadow; const c = ix ? ix.count : p.count; for (let i = 0; i < c; i++) { const e = flip ? i - i % 3 + [0, 2, 1][i % 3] : i, k = ix ? ix.getX(e) : e; v.fromBufferAttribute(p, k).applyMatrix4(a); P.push(v.x, v.y, v.z); v.fromBufferAttribute(n, k).applyMatrix3(n3).normalize(); N.push(v.x, v.y, v.z); t ? U.push(t.getX(k), t.getY(k)) : U.push(0, 0); } } const o = new T.Mesh(geoOf(P, N, null, U), m); o.castShadow = cast; o.receiveShadow = true; g.add(o); }
-  gone.forEach(o => { if (o.children.some(c => keep.includes(c) || !gone.includes(c))) { o.geometry = new T.BufferGeometry; o.visible = true; } else o.removeFromParent(); }); return g;
 }
 const flat = (w, d, m, x, y, z, ry = 0) => { const o = mesh(new T.PlaneGeometry(w, d).rotateX(-PI / 2), m, x, y, z, false); o.rotation.y = ry; return o; };
 

@@ -12,7 +12,6 @@ const LOAD = {
 const NAMES = { hangar: 'Hangar Five', passport: 'Passport', teach: 'Teach', about: 'About', record: 'Training record', ...Object.fromEntries(STATIONS.map(s => [s.id, s.n])) };
 const panel = $('#panel'), hud = $('#hud'), isStation = id => STATIONS.some(s => s.id === id);
 const BAY = { solder: 'electrical', quality: 'quality', workshop: 'drones', 'drone-test': 'drones' };
-$('#nav').append(...STATIONS.map(s => h('a', { class: 'sta-link', href: '#' + s.id }, s.n)));
 boot($('#stage'));
 let mod = null, going = 0, view = '';
 async function go() {
@@ -24,7 +23,6 @@ async function go() {
   mod?.leave?.(); mod = null; hum.stop(); hud.replaceChildren(); panel.replaceChildren(h('p', { class: 'small' }, 'Opening…'));
   view = document.body.dataset.view = id; document.body.classList.toggle('page', id !== 'hangar' && !isStation(id));
   document.querySelectorAll('header a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('#nav [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   document.body.classList.toggle('theme-night', isDark()); guide();
   try {
     await document.fonts?.load?.('700 80px "Saira Condensed"').catch(() => { });

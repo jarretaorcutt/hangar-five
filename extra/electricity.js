@@ -35,3 +35,13 @@ sheet:{goal:'Build a one-lamp circuit, predict its values, measure them, and fin
  check:['The two voltages add up to the battery voltage, within 0.1 V.','The measured current is within 10 percent of the one you worked out.','The red lead is back in V Ω and the dial is on OFF.','The fault was found by measuring, not by looking.'],
  turnIn:'This sheet with all the blanks filled in, and one sentence: how did the meter lead you to the fault?'}
 }})})();
+/* Something to do on the deeper pages that have no sum and no chart. See rig/do.js. */
+for(const [step,task] of Object.entries({
+ "Meet the circuit":{"order":"Follow the current from the supply","items":["Supply","Breaker","Switch","Lamp"]},
+ "Three jacks, one home":{"sort":"Which jack?","bins":["V Ω","10 A"],"items":[["A very high resistance behind it",0],["Almost no resistance behind it",1],["To look at a live circuit",0],["All the current passes through it",1]]},
+ "Set the dial":{"sort":"The screen shows zero. Is it really dead?","bins":["Dead","You cannot know"],"items":[["The dial stands on AC, the wire is DC",1],["DC volts, and the meter was proved before and after",0],["The meter was not proved on a live source",1],["The probe sits on paint",1]]},
+ "Live, dead, live":{"order":"Prove that it is dead","items":["Test the meter on a live source","Test the parts you will touch","Go back to the live source"]},
+ "Amps are measured in line":{"order":"Put the meter in line","items":["Turn the power off","Open the circuit and connect the meter","Turn the power on and read","Turn it off before you take the meter out"]},
+ "Find the blown fuse":{"sort":"In the circuit or out of it?","bins":["Fuse in the circuit","Fuse taken out"],"items":[["The current can go through the lamp",0],["A blown fuse can look good",0],["Only one path, the strip inside",1],["The answer is yes or no",1]]},
+ "Follow the voltage":{"guess":"Thirty points, one bad. How many readings, if you always halve?","min":1,"max":30,"step":1,"unit":"readings","answer":5,"why":"30, 15, 8, 4, 2, 1. After five readings only one point is left."}
+}))window.Extra['electricity'].stops[step].deep.do=task;

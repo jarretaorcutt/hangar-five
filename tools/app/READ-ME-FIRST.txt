@@ -17,7 +17,7 @@ GOOD TO KNOW
 
 TERMS
   Free to use and to teach with, with the author's name on it. You may not sell it,
-  host it or publish it somewhere else. The full terms are in LICENSE.txt.
+  host it, publish it somewhere else or train an AI system with it. The full terms are in LICENSE.txt.
 
   Cite it:  Orcutt, J. A. (2026). Hangar Five [Computer software].
             https://jarretaorcutt.github.io/hangar-five/

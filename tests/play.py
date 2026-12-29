@@ -28,6 +28,16 @@ STANDS = '''()=>{const c=Rig.current,s=c.sys||{},v=c.rig.view();return JSON.stri
  look:[!!s.opened,!!s.xrayed,!!s.airy],labels:document.querySelectorAll('.rig-tag').length,view:[v.x,v.y,v.z,v.yaw,v.pitch,v.dist].map(n=>+n.toFixed(1))})}'''
 
 
+# Does the small task on a deeper page the way a careful student does.
+SOLVE = '''(d,e)=>{const t=s=>{const x=document.createElement('p');x.innerHTML=s;return x.textContent},hit=(q,s)=>{const b=[...e.querySelectorAll(q)].find(b=>!b.disabled&&b.textContent===t(s));if(!b)throw new Error('no button for '+s);b.click()};
+if(d.sort)for(let k=0;k<d.items.length;k++){const now=e.querySelector('.do-card').textContent,i=d.items.find(i=>t(i[0])===now);e.querySelectorAll('.do-bin')[i[1]].click()}
+if(d.order)for(const s of d.items)hit('.do-pool button',s);
+if(d.match)for(const [a,b] of d.pairs){hit('.do-pairs>div:first-child button',a);hit('.do-pairs>div:last-child button',b)}
+if(d.guess){const r=e.querySelector('input');r.value=d.answer;r.dispatchEvent(new Event('input'));e.querySelector('.do-go').click();if(!/^Right/.test(e.querySelector('.do-said').textContent))throw new Error('the right answer was not taken')}if(!e.matches('.done'))throw new Error('it does not end')}'''
+ONE = f'()=>{{const L=Rig.current.L;({SOLVE})(Extra[L.slug].stops[L.stops[Rig.current.step].title].deep.do,document.querySelector(".deep .deep-do"))}}'
+EVERY = f'()=>{{const h=(t,c,x)=>{{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.innerHTML=x;return e}},bad=[];for(const [t,x] of Object.entries(Extra[Rig.current.L.slug].stops)){{const d=x.deep;if(!d)continue;if(!d.do&&!d.sum&&!d.chart)bad.push(t+": nothing to do on this page");if(d.do)try{{({SOLVE})(d.do,Rig.task(d.do,h))}}catch(e){{bad.push(t+": "+e.message)}}}}return bad}}'
+
+
 def deeper(page, slug, where):
     """Pull the second page out, use it, put it back, and answer one more question."""
     page.evaluate('()=>{window.ANSWERS=[];addEventListener("play:answer",e=>ANSWERS.push(e.detail))}')
@@ -38,12 +48,23 @@ def deeper(page, slug, where):
     assert page.evaluate('document.activeElement.closest(".deep")&&document.querySelector(".play-body").inert'), (*where, 'the focus did not move to the deeper page')
     assert page.locator('.deep h2').inner_text().strip() and page.locator('.deep .say').inner_text().strip(), where
     assert page.evaluate('(e=>e.scrollWidth-e.clientWidth)(document.querySelector(".deep-roll"))') <= 1, (*where, 'the deeper page runs off its side')
-    knob = page.locator('.deep input[type=range]')
+    knob = page.locator('.deep-hand input[type=range]')
     if knob.count():
         said = '[...document.querySelectorAll(".deep-sum,.deep .chart-plot")].map(e=>e.textContent+(e.ariaLabel||"")).join()'
         was = page.evaluate(said)
-        page.evaluate('()=>{const e=document.querySelector(".deep input[type=range]");e.value=+e.value===+e.max?e.min:e.max;e.dispatchEvent(new Event("input",{bubbles:true}))}')
+        page.evaluate('()=>{const e=document.querySelector(".deep-hand input[type=range]");e.value=+e.value===+e.max?e.min:e.max;e.dispatchEvent(new Event("input",{bubbles:true}))}')
         page.wait_for_function(f'was=>{said}!==was', arg=was, timeout=8000)
+    own = page.locator('.deep .own-go')
+    if own.count():   # Every number the reader may change moves the answer, and the lesson's own numbers come back.
+        was = page.locator('.deep .deep-sum').inner_text()
+        own.click()
+        page.evaluate('()=>{const e=document.querySelector(".deep input.own");e.value=e.max;e.dispatchEvent(new Event("input",{bubbles:true}))}')
+        assert page.locator('.deep .deep-sum .eq').inner_text() not in was, (*where, 'own numbers do not reach the sum')
+        own.click()
+        assert page.locator('.deep .deep-sum').inner_text() == was, (*where, 'the numbers of the lesson did not come back')
+    if page.locator('.deep .deep-do').count():
+        page.evaluate(ONE)
+        page.locator('.deep .deep-do.done .do-again').wait_for(timeout=5000)
     assert 'NaN' not in page.evaluate('document.querySelector(".deep").innerHTML'), where
     page.keyboard.press('Escape')
     page.wait_for_function('!document.querySelector(".deep")&&!Rig.current.rig.flying')
@@ -84,6 +105,9 @@ def play(browser, slug):
     assert stats['triangles'] <= MOST_TRIANGLES and stats['meshes'] <= MOST_MESHES, (slug, stats)
     stops = page.evaluate('Rig.current.L.stops.length')
     asked, dug = 0, False
+    if page.evaluate('!!window.Extra?.[Rig.current.L.slug]'):   # each deeper page has something to do, and it can be done
+        idle = page.evaluate(EVERY)
+        assert not idle, (slug, idle)
     for i in range(stops):
         page.wait_for_function(f'Rig.current.step==={i}&&!Rig.current.rig.flying')
         where = (slug, i + 1, page.locator('.play-head h2').inner_text())
@@ -168,6 +192,15 @@ def play(browser, slug):
         page.wait_for_timeout(300)
         assert page.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0, (slug, width)
         tall = page.evaluate('Rig.current.rig.size()')
+        # Scroll the words: the picture stays where it is, as tall as it was.
+        seen = 'JSON.stringify([".play-stage",".play-view"].map(q=>(r=>[Math.round(r.top),Math.round(r.height)])(document.querySelector(q).getBoundingClientRect())))'
+        page.evaluate('scrollTo(0,90)')
+        page.wait_for_timeout(700)
+        near = page.evaluate(seen)
+        page.evaluate('scrollTo(0,document.querySelector(".play").offsetTop+document.querySelector(".play").offsetHeight-document.querySelector(".play-stage").offsetHeight-20)')
+        page.wait_for_timeout(300)
+        assert page.evaluate(seen) == near and page.evaluate('document.querySelector(".play-view").offsetHeight/innerHeight') >= .37, (slug, width, 'the picture does not stay', near, page.evaluate(seen))
+        page.evaluate('scrollTo(0,0)')
         assert tall[1] >= 240 and page.locator('.play-card h2').is_visible(), (slug, width, tall)
         if dug:   # There the deeper page is a sheet from the bottom.
             page.evaluate(f'Rig.current.api.go({dug - 1})')

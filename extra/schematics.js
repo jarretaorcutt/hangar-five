@@ -34,3 +34,20 @@ sheet:{goal:'Draw a schematic of a real lamp circuit, make its wire list, and fi
  check:['Each part has the same name on the drawing and on the hardware.','The list has one row for each wire, with both ends.','The title block has a number, a revision and a name.','The finding says what is shown and what was found.'],
  turnIn:'The drawing, the wire list and the finding, stapled together.'}
 }})})();
+/* Something to do on the deeper pages that have no sum and no chart. See rig/do.js. */
+for(const [step,task] of Object.entries({
+ "Two pictures of one circuit":{"match":"Which drawing answers it?","pairs":[["How does it work?","Schematic"],["Which wire goes where?","Wiring diagram"],["Where is it in the aircraft?","Isometric diagram"]]},
+ "Names from the drawing":{"order":"Build the full name, from big to small","items":["The unit","The assembly","The part"]},
+ "Find it by zone":{"sort":"What does the drawing tell you?","bins":["Trust it","Do not"],"items":[["The zone, B4",0],["The written value",0],["A size you measured with a ruler",1]]},
+ "Follow the current":{"sort":"Joined or not?","bins":["Joined","Not joined"],"items":[["Two lines meet at a dot",0],["Two lines cross without a dot",1],["Two grounds share one line after a dot",0]]},
+ "Read a wire number":{"match":"What does the letter or number say?","pairs":[["L","Lighting"],["H","Heating and ventilating"],["P","DC power"],["Last number","Wire size"]]},
+ "The wire that goes to ground":{"sort":"The ground wire is bad. True or false?","bins":["True","False"],"items":[["The lamp is dark",0],["The voltage is still there",0],["The current finds its way home",1],["The lug may get hot",0]]},
+ "Marks you can find":{"guess":"How far apart may the marks be at most?","min":0,"max":40,"step":1,"unit":"in.","answer":15,"why":"A mark at each end, and no more than 15 inches apart."},
+ "Find the pin":{"sort":"You look at the connector from the back. True or false?","bins":["True","False"],"items":[["They run the other way",0],["They run the same way",1],["The letters on the part are right",0]]},
+ "Mate P1 and J1":{"order":"Mate two halves","items":["Look into both halves","Line up the keys","Push straight","Turn the ring until it stops or clicks"]},
+ "Is this the right revision?":{"order":"How a change reaches your bench","items":["Somebody finds a better way","The drawing gets the next letter","The new drawing is released","The old copies go"]},
+ "List against drawing":{"sort":"Which way finds it?","bins":["List to drawing","Drawing to list"],"items":[["A row with a wrong wire size",0],["A wire that is missing from the list",1]]},
+ "Drawing against hardware":{"guess":"The breaker guide for 20 AWG copper wire","min":0,"max":20,"step":0.5,"unit":"A","answer":7.5,"why":"7½ amps for a breaker, or 5 amps for a fuse. It must open before the wire gets more than its rating."},
+ "Paper and metal do not agree":{"sort":"Can somebody use this finding?","bins":["Useful","Not enough"],"items":[["Zone B4, CB4 is 7½ A, panel has 10 A",0],["The breaker is wrong",1],["Drawing H5-210 rev B, with date and name",0],["Please check the panel",1]]},
+ "Use the drawing to find a fault":{"sort":"Lamp and blower are both dead, 28 V at both. Cross off or suspect?","bins":["Cross it off","Suspect"],"items":[["The bus",0],["The connector",0],["The shared ground",1]]}
+}))window.Extra['schematics'].stops[step].deep.do=task;

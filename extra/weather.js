@@ -54,3 +54,12 @@ stops:{
  more:[{q:'It is 28 °F with a clear blue sky and dry air. What is the ice risk?',a:['High, it is freezing','Low, there is no visible water','The same as in a cloud'],c:1,not:['Cold is one of two things you need. What is the other?','','What is in a cloud that is not here?'],why:'Without visible water nothing can freeze onto the blades. Mind the battery instead: read the maker’s limit for cold.',src:s([W,'20.3, Structural Icing'])}]},
 'The life of a storm':{skill:'wxr-05',src:s([W,'22.3, Thunderstorm Cell Life Cycle; 19.2.1.1, Thunderstorms'],['nws-lightning','distance of strikes']),more:[{q:'The sky above you is blue. You hear thunder from a storm on the horizon. What now?',a:['Go on until it rains','Land and go inside. Lightning can reach you','Fly higher to see it better'],c:1,not:['Can lightning strike where it does not rain?','','What does height do for you near lightning?'],why:'Lightning can strike 10 to 15 miles from the storm. If you hear thunder, you are in reach.',src:s(['nws-lightning','distance of strikes'])}]}
 }}});})();
+/* Something to do on the deeper pages that have no sum and no chart. See rig/do.js. */
+for(const [step,task] of Object.entries({
+ "Read the report":{"guess":"How far must you be able to see?","min":0,"max":10,"step":0.5,"unit":"miles","answer":3,"why":"3 statute miles from where you stand. The airport may be ten miles away, so check with your own eyes."},
+ "How much cloud":{"sort":"CLR from a machine. True or false?","bins":["True","False"],"items":[["No layers at or below 12,000 feet",0],["The whole sky is blue",1],["A cloud off to the side can be missed",0]]},
+ "Read a forecast":{"match":"How sure is it?","pairs":[["TEMPO","Expected, an hour or less each time"],["PROB30","A chance of 30 percent"],["FM","Replaces all that came before"]]},
+ "Wind meets a building":{"sort":"Which side of the ridge?","bins":["Side the wind hits","Side behind"],"items":[["The air climbs smoothly",0],["The air falls and tumbles",1],["A drone is pushed down",1]]},
+ "Two kinds of air":{"sort":"Rough or smooth air?","bins":["Bumps","Smooth"],"items":[["Birds circle without beating wings",0],["Dust turns in a column",0],["A dark parking lot in the afternoon",0],["Cool water in the morning",1]]},
+ "Ice on the blades":{"sort":"Rime or clear ice?","bins":["Rime","Clear ice"],"items":[["Milky and rough",0],["Glassy and hard",1],["Large drops flow back first",1],["Freezing rain makes it",1]]}
+}))window.Extra['weather'].stops[step].deep.do=task;

@@ -80,7 +80,8 @@ ${deep}
 <p>${o.note||'Your shop’s drawing and the maker’s instructions come first. When they ask for something else, follow them.'}</p>
 <p class="by">${CREDIT}. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p>
 </main>
-${['vendor/three','rig/skin','rig/form','rig/post','rig/pace','rig/stage','rig/hands',...(o.chart?['rig/chart']:[]),...o.gear.map(g=>'rig/gear/'+g),'rig/cite','rig/deep','extra/'+slug,'rig/play','course/play/'+slug,'rig/sound'].map(f=>js(f+'.js')).join('\n')}
+${['vendor/three','rig/skin','rig/form','rig/post','rig/pace','rig/stage','rig/hands',...(o.chart?['rig/chart']:[]),...o.gear.map(g=>'rig/gear/'+g),'rig/cite','rig/do','rig/deep','extra/'+slug,'rig/play','course/play/'+slug,'rig/sound'].map(f=>js(f+'.js')).join('\n')}
+<script type="module" src="../js/menu.js"></script>
 </body>
 </html>
 `}
@@ -145,6 +146,7 @@ ${['Exam','Big job','Look around'].map(k=>{const l=MORE.filter(m=>m[3]===k&&fs.e
 <script src="rig/record.js"></script>
 <script src="js/lessons-page.js"></script>
 <script type="module" src="js/all.js"></script>
+<script type="module" src="js/menu.js"></script>
 </body>
 </html>
 `);

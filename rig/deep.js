@@ -17,6 +17,7 @@
                                               rows: words, a reading or a setting by name or a number, its unit, and a name for the number if the sum uses it
                                               eq:   + - * / ^ ( ) and min max sqrt round abs. It works with the numbers as they are shown, so a student who checks it gets the same answer
                                               out:  words, unit, digits after the point (-2 rounds to hundreds)
+       "do"                                  something to do with the hands, on a page without a sum or a chart: see rig/do.js
        "try":{"key":"outdoor","label":"Outdoor air","min":70,"max":115,"step":1,"unit":"°F"}
                                               one slider. The machine, the chart and the sum move together. Left out, a chart of the running system gets the outdoor air. false for none
                                               "key" is a setting of the machine. Type Rig.current.sys.state in the browser's console to see them all
@@ -59,14 +60,22 @@ const moving=Q=>{
  const {h,num,S}=Q;
  function sums(q){
   const box=h('div','tray deep-sum'),rows=h('dl'),eq=q.eq?sum(q.eq):null,line=h('p','eq'),out=h('p','deep-out',`<b></b> <span></span>`),lines=[],heard=[];let last='';box.append(h('h3','',T(q.title)),rows);
-  for(const [name,v,unit,id] of q.rows||[]){const d=h('div'),dd=h('dd','',`<b></b> ${T(unit||'')}`);d.append(h('dt','',T(name)),dd);rows.append(d);lines.push({v,id:id||(typeof v==='string'?v:null),b:dd.firstChild})}
+  for(const [name,v,unit,id] of q.rows||[]){const d=h('div'),dd=h('dd','',`<b></b> ${T(unit||'')}`);d.append(h('dt','',T(name)),dd);rows.append(d);lines.push({v,id:id||(typeof v==='string'?v:null),b:dd.firstChild,name,unit,row:d,digits:(String(v).split('.')[1]||'').length})}
   if(eq){box.append(line,out);out.lastChild.textContent=T(q.out?.[0]||'')}if(q.note)box.append(h('p','fine',T(q.note)));
-  const put=(e,t)=>{if(e.textContent!==t)e.textContent=t},value=(v,n)=>{if(typeof v==='number')return[v,num(v,(String(v).split('.')[1]||'').length)];const r=Q.reading(v,n),x=r&&(typeof r.v==='string'?r.v:Number.isFinite(r.v)?num(r.v,r.digits):'');if(x)return[plain(x),r.text];const s=S()?.state?.[v];return Number.isFinite(s)?[s,num(s,Math.min(2,(String(s).split('.')[1]||'').length))]:[NaN,'–']};   // a setting of the machine is a number as well
+  const put=(e,t)=>{if(e.textContent!==t)e.textContent=t},value=(v,n,digits)=>{if(typeof v==='number')return[v,num(v,digits??(String(v).split('.')[1]||'').length)];const r=Q.reading(v,n),x=r&&(typeof r.v==='string'?r.v:Number.isFinite(r.v)?num(r.v,r.digits):'');if(x)return[plain(x),r.text];const s=S()?.state?.[v];return Number.isFinite(s)?[s,num(s,Math.min(2,(String(s).split('.')[1]||'').length))]:[NaN,'–']};   // a setting of the machine is a number as well
   /** Everything uses the numbers as they are shown. */
-  function update(n){
-   const vals={},say={},take=(k,v)=>{[vals[k],say[k]]=v};for(const l of lines){const v=value(l.v,n);if(l.id)take(l.id,v);put(l.b,v[1])}if(!eq)return;for(const k of eq.names)if(!(k in vals))take(k,value(k,n));
-   const a=eq.run(vals);last=Number.isFinite(a)?num(a,q.out?.[2]??0)+(q.out?.[1]?(/^[°%]/.test(q.out[1])?'':' ')+T(q.out[1]):''):'–';put(line,eq.show(say)+' =');put(out.firstChild,last);for(const e of heard)put(e,last)}
-  update();return{el:box,update,name:eq?T(q.out?.[0]||q.title):'',get said(){return last},hear(e){heard.push(e);e.textContent=last}}}
+  let update=function(n){
+   const vals={},say={},take=(k,v)=>{[vals[k],say[k]]=v};for(const l of lines){const v=value(l.v,n,l.digits);if(l.id)take(l.id,v);put(l.b,v[1])}if(!eq)return;for(const k of eq.names)if(!(k in vals))take(k,value(k,n));
+   const a=eq.run(vals);last=Number.isFinite(a)?num(a,q.out?.[2]??0)+(q.out?.[1]?(/^[°%]/.test(q.out[1])?'':' ')+T(q.out[1]):''):'–';put(line,eq.show(say)+' =');put(out.firstChild,last);for(const e of heard)put(e,last)};
+  // Try your own numbers: a slider under each number that the shop could change. A limit, a rule or a unit stays what it is.
+  const FIXED=/allowed|limit|least|most|minimum|feet in|full (circle|turn)|miles an hour|floor life|harm|wait|millionths|over 68/i,free=eq?lines.filter(l=>typeof l.v==='number'&&l.v>0&&l.id&&eq.names.includes(l.id)&&!FIXED.test(l.name)&&!/ to 1$/.test(' '+(l.unit||''))):[];
+  if(free.length){const own=h('button','own-go',T('Try your own numbers')),knobs=[];own.type='button';own.setAttribute('aria-expanded','false');let on=false;
+   own.onclick=()=>{on=!on;own.textContent=T(on?'Back to the numbers of the lesson':'Try your own numbers');own.setAttribute('aria-expanded',on);if(!on){for(const k of knobs.splice(0)){k.l.v=k.was;k.r.remove()}update(seen);return}
+    for(const l of free){const was=l.v,step=10**-l.digits,big=was>=1000&&!l.digits?10**(Math.floor(Math.log10(was))-1):step,r=h('input','own'),top=/^%/.test(l.unit||'')?Math.min(100,was*2):was*2,low=was/2,fit=v=>Math.round(v/big)*big,say=()=>{r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');r.setAttribute('aria-valuetext',num(+r.value,l.digits)+' '+T(l.unit||''))};
+     r.type='range';r.min=+Math.max(big,fit(low)).toFixed(6);r.max=+fit(top).toFixed(6);r.step=big===step?step:'any';if(+r.max<=+r.min)continue;r.value=was;r.setAttribute('aria-label',T(l.name));say();r.oninput=()=>{l.v=+(+r.value).toFixed(l.digits);say();update(seen)};l.row.append(r);knobs.push({l,was,r})}
+    knobs[0]?.r.focus({preventScroll:true})};box.append(own)}
+  let seen;const first=update;update=n=>{seen=n??seen;first(seen)};
+  update();return{el:box,update:n=>update(n),name:eq?T(q.out?.[0]||q.title):'',get said(){return last},hear(e){heard.push(e);e.textContent=last}}}
 
  /** What a chart may ask the machine: how it runs now, one reading or one setting by name, and that reading if one setting were something else. */
  const tools=d=>({now:()=>S()?.shown||S()?.now,leg:d.mark||[],get high(){return Q.high},val:k=>{const v=plain(Q.reading(k)?.v);return Number.isFinite(v)?v:S()?.state?.[k]},at:(k,v,read)=>{const n=S()?.what?.({[k]:v});return n&&plain(Q.reading(read,n)?.v)}});
@@ -85,7 +94,7 @@ const moving=Q=>{
  function side(d){
   const el=h('div','deep-live'),q=handle(d),total=d.sum?sums(d.sum):null,live=[];let ch=null,hand=null;
   if(d.chart&&Rig.chart){const tray=h('div','tray');try{ch=Rig.chart(tray,d.chart,tools(d))}catch(e){console.error(e)}if(ch){el.append(tray);live.push(ch)}}
-  if(q){hand=slider(q,total);el.append(hand.el)}if(total){el.append(total.el);live.push(total)}
+  if(q){hand=slider(q,total);el.append(hand.el)}if(total){el.append(total.el);live.push(total)}if(d.do&&Rig.task){const t=Rig.task(d.do,h);if(t)el.append(t)}
   return{el,q,ch,hand,total,update(n){for(const l of live)l.update(n)},said:()=>total?.name?`${total.name}: ${total.said}`:ch?.say?.()||''}}
  return{side,tools,handle}};
 
@@ -220,6 +229,7 @@ const deep=function(P){
   const d=P.extra(i)?.deep,bad=[],st=S()?.state;if(!d)return bad;const ask=tools(d),num=k=>typeof k==='number'||Number.isFinite(ask.val(k)),spec=d.chart&&Rig.chart?.given(d.chart),q=handle(d);
   for(const n of [d.mark,Object.keys(d.tags||{}).filter(k=>k!=='*'),d.view?.part,d.only].flat().filter(Boolean))if(!rig.part(n))bad.push(`no part "${n}"`);for(const r of d.sum?.rows||[])if(!num(r[1]))bad.push(`"${r[1]}" gives no number`);
   for(const k of [...Object.keys(d.set||{}),...(d.try?[d.try.key]:[])])if(!st||!(k in st))bad.push(`nothing to set called "${k}"`);
+  if(d.do)bad.push(...(Rig.task?Rig.task.check(d.do):['rig/do.js is not on this page']));
   if(spec){let ch=null;try{ch=Rig.chart(h('div'),d.chart,tools(d))}catch(e){bad.push('the chart fails: '+e.message)}if(!ch)bad.push('the chart cannot be drawn');else{if(/NaN|undefined/.test(ch.el.innerHTML))bad.push('the chart has a hole in it');ch.off()}for(const k of [...Object.values(spec.at||{}),...(spec.dot||[])])if(!num(k))bad.push(`the chart asks for "${k}", which gives no number`)}
   if(S()?.what){   // Ask the machine at both ends. It stays as it is.
    const turns=(key,a,b,reads)=>reads.some(r=>{const x=ask.at(key,a,r),y=ask.at(key,b,r);return Number.isFinite(x)&&Number.isFinite(y)&&x!==y}),own=spec&&['ph','pt','psych'].includes(spec.kind)&&!spec.at&&!spec.points&&!spec.fluid;

@@ -122,7 +122,7 @@ Rig.open=function(host,o={}){
  /* ---------- camera ---------- */
  const at={x:0,y:2,z:0,yaw:-32,pitch:14,dist:12},want={...at},home={...at},pads={left:0,right:0,top:0,bottom:0,roof:0,_l:0,_r:0,_t:0,_b:0};let W=1,H=1,flight=null,busy=0,limits={near:.25,far:60,low:-4,high:86},last=0,spin={yaw:0,pitch:0};
  /** How much farther back the camera has to stand because a panel covers part of the picture. */
- const back=()=>{const fw=Math.max(80,W-pads.left-pads.right),fh=Math.max(80,H-pads.top-pads.bottom);return H/fh*Math.max(1,Math.min(2.2,1.5*fh/fw))};
+ const back=()=>{const fw=Math.max(80,W-pads.left-pads.right),fh=Math.max(80,H-pads.top-pads.bottom);return H/fh*Math.max(1,Math.min(2.2,(W<640?1.85:1.5)*fh/fw))};
  /** The room changed and the view did not. Every distance follows, and slip hides that at first and lets it in softly, together with the pads. */
  let slip=1;function keep(was){const k=back()/was;if(!(k>0)||Math.abs(k-1)<.004)return;for(const v of [at,want,home,flight?.from,flight?.to])if(v)v.dist*=k;slip/=k}
  /** Turn a view into numbers. A part is framed so it fills about `fill` of the free part of the picture. */
