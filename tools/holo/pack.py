@@ -29,7 +29,7 @@ def labels(sl,ps):
     for i in sorted(range(len(ps)),key=lambda i:-np.prod(np.array(ps[i][3])+.03)):
         nm=SAY.get(sl,{}).get(ps[i][1],ps[i][1])
         if not nm or re.search(r'Set$|^-$|[a-z][A-Z]|Vernier line',nm):continue
-        nm=re.sub(r', .*$','',nm);nm=re.sub(r'^(Motor|Speed controller|Cell|Pin|Pad|Cavity|Point|Resistor|Survey drone) ?\d+$',r'\1',nm)
+        nm=re.sub(r', .*$','',nm);nm=re.sub(r'^(Motor|Propeller|Speed controller|Cell|Pin|Pad|Cavity|Point|Resistor|Survey drone) ?\d+$',r'\1',nm)
         if re.match(r'(Left|Right) ',nm):nm=re.sub(r'^(Left|Right) ','',nm)
         nm=nm[0].upper()+nm[1:]
         if nm.lower() in seen:continue

@@ -15,9 +15,9 @@ export const read = name => new Promise((ok, no) => {
 // ---------- shaders ----------
 const NOISE = `float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}`;
 const SKY = `#version 300 es
-precision highp float;out vec4 o;uniform vec2 r,m;uniform float t,s;${NOISE}
+precision highp float;out vec4 o;uniform vec2 r,m;uniform float t,s,lines;${NOISE}
 void main(){vec2 u=gl_FragCoord.xy/r,p=(u-.5)*vec2(r.x/r.y,1.)*1.5+vec2(0.,-s);float q=n(p*1.3+t*.03),f=n(p*1.1+vec2(q*1.4,t*.02))*.65+n(p*2.6+q)*.28;
-vec3 c=mix(vec3(.018,.022,.028),vec3(.075,.092,.112),smoothstep(.25,.85,f));float e=abs(fract(f*15.)-.5),w=smoothstep(.055,.0,e);c+=vec3(.55,.64,.72)*w*.055*smoothstep(.2,.7,f);
+vec3 c=mix(vec3(.018,.022,.028),vec3(.075,.092,.112),smoothstep(.25,.85,f));float e=abs(fract(f*15.)-.5),w=smoothstep(.055,.0,e)*lines;c+=vec3(.55,.64,.72)*w*.055*smoothstep(.2,.7,f);
 vec2 d=(u-m)*vec2(r.x/r.y,1.);c+=vec3(.16,.19,.22)*exp(-dot(d,d)*7.)*(.35+w);c+=(h(gl_FragCoord.xy)-.5)*.016;o=vec4(c,1.);}`;
 // A and B are the model that goes and the one that comes. O: how far a part moves out, and its spin. C: the middle of the part, and the axis.
 export const VS = `#version 300 es
@@ -63,7 +63,7 @@ export function nameTags() {
 }
 
 /** Starts the engine. pictures(id) gives the picture to show where there is no WebGL. */
-export function start(canvas, { picture, onframe } = {}) {
+export function start(canvas, { picture, onframe, first } = {}) {
   const P = { x: innerWidth * .6, y: innerHeight * .35, lx: .6, ly: .35 }, state = new WeakMap(), of = el => state.get(el) || (state.set(el, { yaw: 0, tip: 0, x: 0, drag: 0 }), state.get(el));
   addEventListener('pointermove', e => { P.x = e.clientX; P.y = e.clientY; }, { passive: true });
   // drag to turn, on any stage
@@ -90,10 +90,13 @@ export function start(canvas, { picture, onframe } = {}) {
   // ---------- one picture ----------
   function draw(dt) {
     if (W !== innerWidth || H !== innerHeight || !canvas.width || D !== Math.min(devicePixelRatio || 1, cap)) size();
-    gl.disable(gl.BLEND); gl.useProgram(A.p); for (let i = 0; i < 6; i++) gl.disableVertexAttribArray(i); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(A.at); gl.vertexAttribPointer(A.at, 2, gl.FLOAT, false, 0, 0); gl.uniform2f(A.u.r, canvas.width, canvas.height); gl.uniform2f(A.u.m, P.lx, 1 - P.ly); gl.uniform1f(A.u.t, t); gl.uniform1f(A.u.s, scrollY / H * .22); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(A.at);
+    gl.disable(gl.BLEND); gl.useProgram(A.p); for (let i = 0; i < 6; i++) gl.disableVertexAttribArray(i); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(A.at); gl.vertexAttribPointer(A.at, 2, gl.FLOAT, false, 0, 0); gl.uniform2f(A.u.r, canvas.width, canvas.height); gl.uniform2f(A.u.m, P.lx, 1 - P.ly); gl.uniform1f(A.u.t, t); gl.uniform1f(A.u.lines, intro && !only ? 1 - (intro.near?.() ?? 1) * .9 : 1); gl.uniform1f(A.u.s, scrollY / H * .22); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(A.at);
     let best = null, bd = 1e9; for (const el of only ? [only] : stages) { const r = el.r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - H / 2); if (r.width && r.bottom > -40 && r.top < H + 40 && d < bd) { bd = d; best = el; } }
     for (const el of [...tags.shown]) if (el !== best) tags(el, null);
+    // the opening of the front page: the hologram beside the name waits until the swarm is there
+    const show = intro && !only ? intro.draw({ W, H, D, P, t, dt }) : 1;
     if (!best) return false; const s = of(best), next = model(best.dataset.h).ask();
+    if (first?.contains(best) && show <= 0) { if (next.state === 2 && !warm) { warm = true; gl.useProgram(B.p); gl.uniform1f(B.u.gain, 0); gl.uniform1f(B.u.sz, 1); bind(next.base, 'A', 1); bind(next.base, 'B', 1); gl.drawArrays(gl.POINTS, 0, 64); next.more(); } return true; }
     if (next.state === 2 && next !== cur) { was = cur || next; if (!cur) { born = still ? 1 : 0; mx = 1; } else mx = still ? 1 : 0; cur = next; best.classList.add('lit'); }
     if (!cur) return true;
     mx = Math.min(1, mx + dt / 1.15); born = Math.min(1, born + dt / 1.9); if (mx === 1) was = cur;
@@ -122,5 +125,6 @@ export function start(canvas, { picture, onframe } = {}) {
     const more = onframe?.(P, dt); if (!still || more || dirty-- > 0 || Object.values(models).some(m => m.state === 1)) raf = requestAnimationFrame(loop);
   }
   if (still) for (const e of ['scroll', 'resize', 'pointermove']) addEventListener(e, wake, { passive: true });
+  let intro = null, warm = false; api.gl = () => gl; api.intro = v => { intro = v; };
   api.refresh(); return api;
 }

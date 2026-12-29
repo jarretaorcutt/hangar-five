@@ -20,7 +20,10 @@ export function sentinel() {
     if (deck && !still) { deck.style.setProperty('--ry', ((P.lx - .35) * 14).toFixed(1) + 'deg'); deck.style.setProperty('--x', holo.of($('.stage', win)).x.toFixed(2)); }
     return !win?.open && holos?.busy();
   };
-  const sky = $('#sky'), home = sky.parentNode; holo = start(sky, { picture: pic, onframe }); $$('[data-light]').forEach(e => seen.observe(e)); const creds = $$('.cred'); holos = holograms(creds, { wake: holo.wake, picture: pic });
+  const sky = $('#sky'), home = sky.parentNode; const hero = $('.hero'), sign = $('.sign'); holo = start(sky, { picture: pic, onframe, first: hero });
+  // the opening: the airfield, the aircraft and the swarm that writes the name
+  if (hero && sign && !still && holo.gl() && !navigator.connection?.saveData) { const no = e => { console.warn('opening', e); document.documentElement.classList.remove('air'); holo.intro(null); }; document.documentElement.classList.add('air'); holo.intro({ draw: () => 0 }); Promise.all([import('./opening.js'), document.fonts.load('80px Michroma')]).then(([m]) => { const o = m.opening(holo.gl(), hero, sign); holo.opening = o; holo.intro(o); const b = $('.replay'); if (b) { b.hidden = false; b.onclick = () => o.again(); } }).catch(no); }
+  $$('[data-light]').forEach(e => seen.observe(e)); const creds = $$('.cred'); holos = holograms(creds, { wake: holo.wake, picture: pic });
   // without a mouse, the card nearest the middle of the screen lights up. With the keyboard, the one you are on.
   if (!fine) { const pick = () => { let best = null, d = innerHeight * .3; for (const el of creds) { const r = el.getBoundingClientRect(), q = Math.abs((r.top + r.bottom) / 2 - innerHeight * .52); if (r.height && q < d) { d = q; best = el; } } if (best !== mid) { mid?.classList.remove('hot'); mid = best; mid?.classList.add('hot'); holo.wake(); } }; let w = 0; addEventListener('scroll', () => { clearTimeout(w); w = setTimeout(pick, 110); }, { passive: true }); pick(); }
   document.addEventListener('focusin', e => { const el = e.target.closest?.('.cred'); if (el && e.target.matches(':focus-visible')) { key = el; el.classList.add('hot'); holo.wake(); } }); document.addEventListener('focusout', () => { if (key && key !== mid && key !== hot) key.classList.remove('hot'); key = null; });
