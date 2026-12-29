@@ -34,17 +34,20 @@ Jarret A. Orcutt, instructional designer
 | Solder and wire lab | Make and inspect solder joints, build a wire harness, find the fault with a meter |
 | Quality shop | Read a print, measure a part to a thousandth of an inch, write up a bad part, walk the shop floor |
 
-**The 3D lessons.** Eighteen lessons in three bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
+**The 3D lessons.** Thirty lessons in five bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
 
 | Bay | Lessons |
 |---|---|
 | Drones | Charts and airspace, weather and thin air, rules on a real job, build and bench test, find the fault and fix it, plan a survey and deliver the data |
 | Electrical bench | Electricity and the meter, schematics and wire lists, static and clean handling, through-hole soldering, surface mount and rework, wire harness, test and troubleshoot a box |
 | Quality | Read the print, geometric tolerances, measure to a thousandth, first article inspection, bad parts and root cause |
+| Assembly and structures | Tool control, fasteners and torque, safety wire and cotter pins, drill and rivet, sealant and electrical bonding, carbon fiber layup and repair |
+| Aircraft | How it flies, ground handling and safety, weight and balance, hydraulics and landing gear, turbine engine and borescope, corrosion, inspection and the logbook |
 
 There is also:
 
 - **The Work Order.** Build one flight box from the traveler to the sign-off, with a different defect each time.
+- **Grounded.** One aircraft with ten hidden faults. Students find each one, prove the cause and return the aircraft to service.
 - **Practice exams.** FAA Part 107, the FAA mechanic General subjects, and *Shop ready*. None of them gives a certificate.
 - **Review.** Steps a student missed come back after 1, 3, 7 and 21 days with a new question.
 - **Employer map.** Employers across the United States with the page where each one lists its jobs.
@@ -72,7 +75,7 @@ Then open http://127.0.0.1:8706. The site is plain files, so any web host will a
 - **Part 107 questions** are in `js/questions.js`. The other two exams are in `exam/`.
 - **Employers** are in `js/employers.js`.
 - **The 3D lessons** are in `lessons/`. The engine is in `rig/`, the steps of a lesson in `course/play/`, and its deeper pages, follow-up questions and sources in `extra/`. After you change a lesson, run `node tools/lesson.mjs` to rewrite its page.
-- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/play.py`, `python tests/jobs.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
+- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
 - **The map** shows Northern Nevada. The land is in `js/terrain-data.js`, and the town labels are in `js/pathways.js`.
 
 Pay, job ads and rules were checked December 23, 2026. Check them again before you teach from them.
