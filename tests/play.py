@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8706/'
 ROOT = Path(__file__).resolve().parents[1]
-SLUGS = sys.argv[2:] or sorted(p.stem for p in (ROOT / 'course' / 'play').glob('*.js'))
+SLUGS = sys.argv[2:] or sorted(p.stem for p in (ROOT / 'course' / 'play').glob('*.js')) + ['demo'] * (ROOT / 'demo.html').is_file()
 MOST_TRIANGLES, MOST_MESHES = 450_000, 300
 
 # Whether the part can be reached from this view, and the best spot to tap it.
@@ -78,7 +78,7 @@ def play(browser, slug):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-    page.goto(f'{BASE}lessons/{slug}.html?rigq=-2&rush')
+    page.goto(f'{BASE}{"demo" if slug == "demo" else "lessons/" + slug}.html?rigq=-2&rush')
     page.wait_for_function('window.Rig&&Rig.current&&Rig.current.api', timeout=60_000)
     stats = page.evaluate('Rig.current.rig.stats()')
     assert stats['triangles'] <= MOST_TRIANGLES and stats['meshes'] <= MOST_MESHES, (slug, stats)

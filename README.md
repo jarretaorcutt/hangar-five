@@ -34,10 +34,11 @@ Jarret A. Orcutt, instructional designer
 | Solder and wire lab | Make and inspect solder joints, build a wire harness, find the fault with a meter |
 | Quality shop | Read a print, measure a part to a thousandth of an inch, write up a bad part, walk the shop floor |
 
-**The 3D lessons.** Twelve lessons in two bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
+**The 3D lessons.** Eighteen lessons in three bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
 
 | Bay | Lessons |
 |---|---|
+| Drones | Charts and airspace, weather and thin air, rules on a real job, build and bench test, find the fault and fix it, plan a survey and deliver the data |
 | Electrical bench | Electricity and the meter, schematics and wire lists, static and clean handling, through-hole soldering, surface mount and rework, wire harness, test and troubleshoot a box |
 | Quality | Read the print, geometric tolerances, measure to a thousandth, first article inspection, bad parts and root cause |
 
