@@ -12,7 +12,7 @@ const PI = Math.PI;
 function sky(night) {
   return new T.Mesh(new T.SphereGeometry(300, 32, 20), new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false, fog: false,
-    uniforms: { a: { value: new T.Color(night ? '#10233a' : '#2f86c2') }, b: { value: new T.Color(night ? '#d9805a' : '#dcebf0') }, c: { value: new T.Color(night ? '#5a4a66' : '#a9d0e4') } },
+    uniforms: { a: { value: new T.Color(night ? '#07090b' : '#2f86c2') }, b: { value: new T.Color(night ? '#9fb0bd' : '#dcebf0') }, c: { value: new T.Color(night ? '#33404a' : '#a9d0e4') } },
     vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'varying vec3 p;uniform vec3 a,b,c;void main(){float y=max(p.y,0.);vec3 k=mix(b,c,smoothstep(0.,.16,y));k=mix(k,a,smoothstep(.08,.6,y));gl_FragColor=vec4(k,1.);\n#include <colorspace_fragment>\n}'
   }));
@@ -29,13 +29,13 @@ function snow(z, hgt, seed, color) { const m = ridge(z, hgt, color, seed); retur
 
 async function build() {
   night = isDark();
-  const w = new World({ r: 25, theta: .3, phi: 1.33, target: [0, 3.1, -2], minR: 14, maxR: 32, minPhi: .9, maxPhi: 1.46, thetaRange: [-.75, .85], fov: 42, bg: night ? '#1a2a3d' : '#cfe6f0', sun: night ? 2.0 : 3.6, ambient: night ? .34 : .62, shadow: 22, sunPos: [16, 20, -22], sunColor: night ? '#ffb088' : '#fff1d6', far: 900 });
+  const w = new World({ r: 25, theta: .3, phi: 1.33, target: [0, 3.1, -2], minR: 14, maxR: 32, minPhi: .9, maxPhi: 1.46, thetaRange: [-.75, .85], fov: 42, bg: night ? '#0e1317' : '#cfe6f0', sun: night ? 2.0 : 3.6, ambient: night ? .34 : .62, shadow: 22, sunPos: [16, 20, -22], sunColor: night ? '#dbe8f2' : '#fff1d6', far: 900 });
   w.stiff = 2.6; w.sun.shadow.camera.far = 90;
   const dome = sky(night); w.add(dome);
-  w.add(ridge(-170, 40, night ? '#6d5a6e' : '#a3c3d6', 1.3), ridge(-140, 30, night ? '#52465c' : '#7fa7bd', 4.1), ridge(-110, 19, night ? '#3c364a' : '#6d8a83', 7.7), ridge(-86, 9, night ? '#2e2a37' : '#a8a27c', 2.2));
-  const playa = mesh(new T.PlaneGeometry(500, 170), new T.MeshStandardMaterial({ color: night ? '#6a5a55' : '#e2d2ae', roughness: 1 }), 0, -.06, -100, false); playa.rotation.x = -PI / 2; w.add(playa);
+  w.add(ridge(-170, 40, night ? '#3a4650' : '#a3c3d6', 1.3), ridge(-140, 30, night ? '#2a343c' : '#7fa7bd', 4.1), ridge(-110, 19, night ? '#1c242a' : '#6d8a83', 7.7), ridge(-86, 9, night ? '#12181c' : '#a8a27c', 2.2));
+  const playa = mesh(new T.PlaneGeometry(500, 170), new T.MeshStandardMaterial({ color: night ? '#3b4146' : '#e2d2ae', roughness: 1 }), 0, -.06, -100, false); playa.rotation.x = -PI / 2; w.add(playa);
   // apron and taxi line
-  const ap = mesh(new T.PlaneGeometry(60, 42), new T.MeshStandardMaterial({ color: night ? '#5e5f63' : '#a9aaa6', roughness: .9 }), 0, -.03, -34, false); ap.rotation.x = -PI / 2; w.add(ap);
+  const ap = mesh(new T.PlaneGeometry(60, 42), new T.MeshStandardMaterial({ color: night ? '#4a4f54' : '#a9aaa6', roughness: .9 }), 0, -.03, -34, false); ap.rotation.x = -PI / 2; w.add(ap);
   const ln = mesh(new T.PlaneGeometry(.35, 40), mat('#e8b320', .8), 0, -.01, -33, false); ln.rotation.x = -PI / 2; w.add(ln);
   // floor
   const f = mesh(new T.PlaneGeometry(44, 32), M.concrete(), 0, 0, 2, false); f.rotation.x = -PI / 2; w.add(f);
@@ -43,8 +43,8 @@ async function build() {
   // arched ribs, skin and the door opening
   const R = 19.5, rib = mat(night ? '#8b98a1' : '#eef1f0', .5, .2), arc = (r, z, t) => { const m = mesh(new T.TorusGeometry(r, t, 6, 60, PI), rib, 0, 0, z); m.scale.y = .66; return m; };
   for (let z = -12; z <= 16; z += 4) { w.add(arc(R, z, .16), arc(R - 1.1, z, .1)); for (let i = 1; i < 16; i++) { const a = i / 16 * PI, b = (i + (i % 2 ? .5 : -.5)) / 16 * PI; const p = new T.Vector3(Math.cos(a) * R, Math.sin(a) * R * .66, z), q = new T.Vector3(Math.cos(b) * (R - 1.1), Math.sin(b) * (R - 1.1) * .66, z); const L = p.distanceTo(q), m = cyl(.05, .05, 1, rib); m.scale.y = L; m.position.copy(p).lerp(q, .5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), q.sub(p).normalize()); m.castShadow = false; w.add(m); } }
-  const skin = new T.Mesh(new T.CylinderGeometry(R + .25, R + .25, 30, 60, 1, true, -PI / 2, PI), new T.MeshStandardMaterial({ color: night ? '#3f4d59' : '#dfe8ea', emissive: night ? '#1c2a36' : '#9fb4bd', emissiveIntensity: .55, roughness: .8, metalness: 0, side: T.BackSide })); skin.rotation.x = -PI / 2; skin.scale.z = .66; skin.position.set(0, 0, 2); w.add(skin);
-  for (let i = 0; i < 4; i++) for (const x of [-7, 7]) { const z = -8 + i * 7; w.add(cyl(.02, .02, 2.2, M.black(), x, 11.1, z)); const sh = mesh(new T.ConeGeometry(.7, .5, 28, 1, true), new T.MeshStandardMaterial({ color: '#1a659a', side: T.DoubleSide, roughness: .4 }), x, 9.9, z); w.add(sh, mesh(new T.SphereGeometry(.24, 16, 12), new T.MeshBasicMaterial({ color: '#fff6df' }), x, 9.75, z, false)); if (night) { const L = new T.PointLight('#ffdfae', 60, 24, 1.8); L.position.set(x, 9.2, z); w.add(L); } }
+  const skin = new T.Mesh(new T.CylinderGeometry(R + .25, R + .25, 30, 60, 1, true, -PI / 2, PI), new T.MeshStandardMaterial({ color: night ? '#2c353c' : '#dfe8ea', emissive: night ? '#12181d' : '#9fb4bd', emissiveIntensity: .55, roughness: .8, metalness: 0, side: T.BackSide })); skin.rotation.x = -PI / 2; skin.scale.z = .66; skin.position.set(0, 0, 2); w.add(skin);
+  for (let i = 0; i < 4; i++) for (const x of [-7, 7]) { const z = -8 + i * 7; w.add(cyl(.02, .02, 2.2, M.black(), x, 11.1, z)); const sh = mesh(new T.ConeGeometry(.7, .5, 28, 1, true), new T.MeshStandardMaterial({ color: '#1a659a', side: T.DoubleSide, roughness: .4 }), x, 9.9, z); w.add(sh, mesh(new T.SphereGeometry(.24, 16, 12), new T.MeshBasicMaterial({ color: '#fff6df' }), x, 9.75, z, false)); if (night) { const L = new T.PointLight('#e9f1f7', 60, 24, 1.8); L.position.set(x, 9.2, z); w.add(L); } }
   // door leaves, folded to the sides
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const d = group(slab(3, 9.6, .16, .04, mat(i % 2 ? '#e6eae8' : '#d3dad9', .55, .1)), box(2.4, 1.5, .06, new T.MeshStandardMaterial({ color: '#bfe0ee', roughness: .1, metalness: .3 }), 0, 1.7, .1)); d.position.set(s * (15.7 - i * .5), 4.8 - i * .5, -12.4 - i * .3); w.add(d); }
 
@@ -143,7 +143,7 @@ const wingGeo = (span, chord) => { const s = new T.Shape(); s.moveTo(-chord * .3
 export async function enter({ stage }) {
   const done = s => s.skills.filter(k => state.skills[k]).length / s.skills.length;
   $('#hero').replaceChildren(
-    h('div', { class: 'say' }, h('h1', {}, 'Train for aerospace and drone jobs'), h('p', {}, 'Learn drones, electronics, aircraft work and quality inspection by doing it in 3D. Pick a bench, or try the ', h('a', { href: 'demo.html' }, 'five-minute demo'), '.'), h('div', { class: 'row' }, btn('Take the two-minute tour', () => import('./tour.js').then(m => m.start(STATIONS.map(s => s.id).concat('passport'), true))), h('a', { class: 'btn go', href: 'lessons.html' }, 'See all lessons')), h('p', { class: 'small', style: 'color:inherit' }, CREDIT + '. Free to use. ', h('a', { href: '#about' }, 'Why I built it'))),
+    h('div', { class: 'say' }, h('h1', {}, 'The 3D hangar'), h('p', {}, 'Pick a bench and practice, or try the ', h('a', { href: 'demo.html' }, 'five-minute demo'), '.'), h('div', { class: 'row' }, btn('Take the two-minute tour', () => import('./tour.js').then(m => m.start(STATIONS.map(s => s.id).concat('passport'), true))), h('a', { class: 'btn go', href: 'lessons.html' }, 'See all lessons')), h('p', { class: 'small', style: 'color:inherit' }, CREDIT + '. Free to use. ', h('a', { href: '#about' }, 'Why I built it'))),
     h('div', { class: 'rail' }, stops().map(s => h('a', { href: s.href || '#' + s.id }, h('b', {}, s.n), h('span', {}, s.d), s.skills ? bar(done(s), s.n + ' progress') : null)))
   );
   if (!W || night !== isDark()) { W?.clearLabels(); W = await build(); }

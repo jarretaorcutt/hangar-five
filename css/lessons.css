@@ -8,7 +8,7 @@
 .lessonList li{margin:0;display:flex}
 .lessonList a{flex:1;display:flex;flex-direction:column;gap:6px;padding:14px 16px 13px;border:1px solid var(--line);background:var(--wash);color:var(--ink);text-decoration:none}
 .lessonList a:hover{border-color:var(--sky)}
-.lessonList b{font:700 22px/1.1 var(--disp)}
+.lessonList b{font:650 19.4px/1.2 var(--ui)}
 .lessonList span{font-size:14.5px;line-height:1.45}
 .lessonList small{margin-top:auto;padding-top:4px}
 .lessonList .done{background:var(--okbg)}.lessonList .done small{color:var(--ok);font-weight:700}
@@ -17,7 +17,7 @@
 .exam main{max-width:820px}
 .exam .qtop{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;font-variant-numeric:tabular-nums}
 .exam fieldset{border:0;margin:20px 0 0;padding:0}
-.exam legend{font:700 25px/1.2 var(--disp);padding:0;margin-bottom:14px}
+.exam legend{font:650 22px/1.2 var(--ui);padding:0;margin-bottom:14px}
 .exam .opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;border:1px solid var(--line);cursor:pointer;min-height:48px;line-height:1.45}
 .exam .opt:hover{border-color:var(--sky)}
 .exam .opt input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--skybg)}

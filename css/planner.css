@@ -1,6 +1,6 @@
 /* The shop planner. */
 .doc.planning main{max-width:1640px;padding:16px 20px 60px}
-.doc.planning main h1{font-size:clamp(28px,3vw,40px);margin:0}
+.doc.planning main h1{font-size:clamp(20px,2.3vw,32px);margin:0}
 .planning .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:12px}
 .planning .desk{display:grid;grid-template-columns:250px minmax(0,1fr) 350px;border:2px solid var(--ink);height:max(620px,calc(100dvh - 146px))}
 .planning .desk>section{min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -12,24 +12,24 @@
 #set details{padding:0}#set summary{font-size:18px;padding:10px 0}#add .stack{padding-bottom:10px}#add .btn{border-color:var(--line);text-align:start;display:flex;justify-content:space-between;gap:8px;align-items:center}#add .btn:hover{border-color:var(--sky)}#add .btn b{color:var(--ok)}
 #mid{display:flex;flex-direction:column}
 #plan,#room{position:relative;flex:1 1 0;min-height:0;overflow:hidden}#plan{background:#fff;cursor:default;user-select:none;-webkit-user-select:none}#plan svg{position:absolute;inset:0;width:100%;height:100%;display:block}#plan.over{cursor:grab}#plan.drag{cursor:grabbing}#plan:focus-visible{outline-offset:-3px}
-#room{border-top:2px solid var(--ink);background:#cfdde6}#room .hall-canvas{display:block;width:100%;height:100%}#room .wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:#12202b}#room.open .wait{display:none}
-#room .cam{position:absolute;right:10px;top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}#room .cam .btn{width:44px;padding:0;background:#fff;color:#12202b;border-color:#12202b;font-size:21px}
+#room{border-top:2px solid var(--ink);background:#cfdde6}#room .hall-canvas{display:block;width:100%;height:100%}#room .wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:#11171c}#room.open .wait{display:none}
+#room .cam{position:absolute;right:10px;top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}#room .cam .btn{width:44px;padding:0;background:#fff;color:#11171c;border-color:#11171c;font-size:21px}
 [data-show=plan] #room,[data-show=room] #plan{display:none}[data-show=room] #room{border-top:0}
 #held{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding:8px 12px;border-top:2px solid var(--ink);background:var(--wash)}
-#held p{margin:0;flex:1 0 100%;font-size:15px!important;line-height:1.35!important}#held p b{margin-right:10px;font:700 19px/1.15 var(--disp)}#held .btn{min-width:44px;padding:6px 11px 7px}
+#held p{margin:0;flex:1 0 100%;font-size:15px!important;line-height:1.35!important}#held p b{margin-right:10px;font:650 16.7px/1.2 var(--ui)}#held .btn{min-width:44px;padding:6px 11px 7px}
 .doc.planning main #how{flex:none;margin:0!important;padding:6px 12px 8px;font-size:13.5px;line-height:1.4}
 #side{border-left:2px solid var(--ink);padding:12px 16px 20px;overflow:auto}
 body.doc.planning #side{width:auto;display:block}
-.doc.planning main #side h2{font-size:26px;margin:2px 0 8px}
+.doc.planning main #side h2{font-size:19px;margin:2px 0 8px}
 #checks details{border-top:1px solid var(--line);padding:0}#checks summary{list-style:none;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;padding:9px 0;font:inherit}#checks summary::-webkit-details-marker{display:none}
-#checks summary b{font:600 18px/1.2 var(--disp);display:block}#checks summary span span{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
-#checks .mark{font:700 15px/1 var(--disp);text-align:center;padding:6px 0 7px;border-radius:3px;background:var(--wash);color:var(--soft)}#checks .ok .mark{background:var(--okbg);color:var(--ok)}#checks .no .mark{background:var(--tag);color:#fff}
+#checks summary b{font:600 15.8px/1.2 var(--ui);display:block}#checks summary span span{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
+#checks .mark{font:650 15px/1 var(--ui);text-align:center;padding:6px 0 7px;border-radius:3px;background:var(--wash);color:var(--soft)}#checks .ok .mark{background:var(--okbg);color:var(--ok)}#checks .no .mark{background:var(--tag);color:#fff}
 #checks .in{padding:0 0 12px 62px}.doc.planning main #checks .in p{font-size:15px;line-height:1.5;margin:0 0 7px}.doc.planning main #checks .in p.small{font-size:13.5px}
 .planning .under{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px;margin-top:20px}.planning .under h2{margin-top:8px}.planning .under #url{font-family:var(--mono);font-size:14px}
 .doc.planning main #note .note{margin:0 0 12px;border:0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 #sheet{display:none}
 @media(max-width:1180px){.planning .desk{grid-template-columns:200px minmax(0,1fr) 290px}}
-@media(max-width:900px){.doc.planning main{padding:10px 0 50px}.planning .top{padding:0 14px;margin-bottom:8px}.doc.planning main h1{font-size:25px}.planning .desk{display:flex;flex-direction:column;height:auto;border-width:2px 0}.planning .desk>section{overflow:visible}
+@media(max-width:900px){.doc.planning main{padding:10px 0 50px}.planning .top{padding:0 14px;margin-bottom:8px}.doc.planning main h1{font-size:18px}.planning .desk{display:flex;flex-direction:column;height:auto;border-width:2px 0}.planning .desk>section{overflow:visible}
  #mid{order:1}#side{order:2;border:0;border-top:2px solid var(--ink)}#set{order:3;border:0;border-top:2px solid var(--ink);padding:10px 16px 20px}#plan,#room{flex:none;height:min(52dvh,96vw);min-height:300px}#held{position:sticky;bottom:0;z-index:2}.planning .under{display:block;padding:0 16px}#note{padding:0 14px}.planning main>p.small,.planning main>p.by{margin-inline:16px!important}}
 @media print{@page{size:landscape;margin:10mm}
  html,body.doc.planning{height:auto;overflow:visible;background:#fff}body.planning>*:not(#sheet){display:none!important}#sheet{display:block;color:#000;font:11pt/1.35 var(--body)}

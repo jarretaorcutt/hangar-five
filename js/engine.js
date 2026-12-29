@@ -3,10 +3,7 @@ import * as T from './vendor/three.min.js';
 export { T };
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const isDark = () => {
-  const t = document.documentElement.dataset.theme;
-  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-};
+export const isDark = () => true;   // the site has one look, and it is dark
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;

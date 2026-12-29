@@ -212,7 +212,7 @@ if(typeof module!=='undefined'&&module.exports){module.exports=core;return}
 /* ================================================================ hands, eyes and buttons ================================================================ */
 const CSS=`.walk{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none;cursor:grab;user-select:none;-webkit-user-select:none}.walk.drag{cursor:grabbing}.walk.over{cursor:pointer}
 .walk:focus-visible::after{content:"";position:absolute;inset:0;border:3px solid #cf2027;pointer-events:none}
-.walk-ui{position:absolute;inset:0;pointer-events:none;font:600 17px/1.25 var(--disp);color:#fff}
+.walk-ui{position:absolute;inset:0;pointer-events:none;font:600 16px/1.25 var(--ui);color:#fff}
 .walk-ui button{pointer-events:auto;font:inherit;color:#fff;background:#12202b;border:2px solid #12202b;border-radius:3px;min-height:44px;padding:7px 14px 8px;cursor:pointer}
 .walk-ui button:hover{background:#1a659a}.walk-ui button:focus-visible{outline:3px solid #cf2027;outline-offset:2px}.walk-ui button[aria-disabled=true]{opacity:.55}
 .walk-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #12202b99;transition:transform .15s}.walk-dot.on{transform:scale(2.2);background:#ffc759}

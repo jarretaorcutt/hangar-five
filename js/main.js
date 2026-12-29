@@ -12,13 +12,15 @@ const LOAD = {
 const NAMES = { hangar: 'Hangar Five', passport: 'Passport', teach: 'Teach', about: 'About', record: 'Training record', ...Object.fromEntries(STATIONS.map(s => [s.id, s.n])) };
 const panel = $('#panel'), hud = $('#hud'), isStation = id => STATIONS.some(s => s.id === id);
 const BAY = { solder: 'electrical', quality: 'quality', workshop: 'drones', 'drone-test': 'drones' };
-$('#nav').append(h('a', { href: 'lessons.html' }, 'All lessons'), ...STATIONS.map(s => h('a', { href: '#' + s.id }, s.n)));
+$('#nav').append(...STATIONS.map(s => h('a', { class: 'sta-link', href: '#' + s.id }, s.n)));
 boot($('#stage'));
 let mod = null, going = 0, view = '';
 async function go() {
   // A shared training record travels inside the link: #record=...
   const [raw, ...rest] = location.hash.slice(1).split('='), id = LOAD[raw] ? raw : 'hangar', data = rest.join('=');
   const n = ++going;
+  // The front page is not a station: leave the one that is open.
+  if (document.body.dataset.view === 'home') { mod?.leave?.(); mod = null; hum.stop(); show(null); view = 'home'; hud.replaceChildren(); panel.replaceChildren(); document.body.className = ''; return; }
   mod?.leave?.(); mod = null; hum.stop(); hud.replaceChildren(); panel.replaceChildren(h('p', { class: 'small' }, 'Opening…'));
   view = document.body.dataset.view = id; document.body.classList.toggle('page', id !== 'hangar' && !isStation(id));
   document.querySelectorAll('header a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
