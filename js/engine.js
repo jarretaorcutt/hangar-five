@@ -33,6 +33,8 @@ export function boot(stageEl) {
   return true;
 }
 export const has3d = () => ok;
+/** The renderer, for a world that draws itself: a world with draw(renderer) does the whole picture. */
+export const gl = () => renderer;
 export const size = () => ({ W, H });
 
 function resize() {
@@ -135,7 +137,8 @@ function frame(now) {
   if (!world || document.hidden) return;
   // Drop resolution on slow computers rather than dropping frames.
   if (raw > 34 && raw < 400) slow++; else slow = Math.max(0, slow - .5);
-  if (slow > 45 && dpr > .75) { dpr = Math.max(.75, dpr - .35); slow = 0; resize(); }
+  if (slow > 45 && world.ease?.()) slow = 0;
+  else if (slow > 45 && dpr > .75) { dpr = Math.max(.75, dpr - .35); slow = 0; resize(); }
   for (const t of [...tweens]) {
     t.t += dt * 1000; const k = clamp(t.t / t.ms, 0, 1); t.f(t.curve(k));
     if (k >= 1) { tweens.delete(t); t.done?.(); }
@@ -148,7 +151,7 @@ function frame(now) {
     world.camera.position.set(c.target.x + c.r * Math.sin(c.phi) * Math.sin(c.theta), c.target.y + c.r * Math.cos(c.phi), c.target.z + c.r * Math.sin(c.phi) * Math.cos(c.theta));
     world.camera.lookAt(c.target);
   }
-  renderer.render(world.scene, world.camera);
+  world.draw ? world.draw(renderer) : renderer.render(world.scene, world.camera);
   world.camera.updateMatrixWorld();
   for (const l of world.labels) {
     if (l.at.isObject3D) l.at.getWorldPosition(v); else v.copy(l.at);
@@ -161,7 +164,7 @@ function frame(now) {
 // Where a 3D point is on the page, in screen pixels.
 export function project(at, w = world) { const q = at.isObject3D ? at.getWorldPosition(new T.Vector3()) : new T.Vector3(...(at.isVector3 ? at.toArray() : at)); q.project(w.camera); const b = canvas.getBoundingClientRect(); return [b.left + (q.x + 1) * b.width / 2, b.top + (1 - q.y) * b.height / 2]; }
 // For tests: draw one frame now and return the picture.
-export function snap() { if (world) renderer.render(world.scene, world.camera); return canvas.toDataURL('image/jpeg', .8); }
+export function snap() { if (world) world.draw ? world.draw(renderer) : renderer.render(world.scene, world.camera); return canvas.toDataURL('image/jpeg', .8); }
 
 // ---------- pointer ----------
 let hover = null; const pts = new Map(); let drag = null, pinch = 0;
