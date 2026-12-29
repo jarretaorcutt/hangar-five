@@ -93,6 +93,6 @@ Rig.lesson({
   scene:{read:[]},start:at('waive'),view:look(1.35,3.2,-.5,0,5,8.4),
   pick:{ask:'Tap the rule that can be waived.',want:'rulWSight',hint:'Which one can you replace with another safe method?',hints:{rulWAlc:'What could make a pilot with alcohol in the blood safe?',rulWCert:'What would replace the knowledge of a pilot?',rulWSafe:'What could make a broken drone safe to fly?',rulBoard:'Tap one of the four rules.'},list:['rulWSight','rulWAlc','rulWCert','rulWSafe']},
   async play(c){H.stamp.visible=true;c.rig.shade();await c.fly(look(1.2,3.2,-.5,-8,4,8));c.tell('Section 107.31 is on the list in 107.205. The other three are not.');await c.wait(3000)},
-  why:'<p>The list is in section <b>107.205</b>. Sight, night light, height, people and moving vehicles are on it. Alcohol, the certificate and the condition of the drone are not.</p><p>Ask at least <b>60 days</b> before the job. Until the waiver is in your hand, you fly by the normal rule.</p>'}
+  why:'<p>The list is in section <b>107.205</b>. Sight, night light, height, people and moving vehicles are on it. Alcohol, the certificate and the condition of the drone are not.</p><p>The FAA asks you to apply at least <b>90 days</b> before the job. Until the waiver is in your hand, you fly by the normal rule.</p>'}
  ]});
 })();
