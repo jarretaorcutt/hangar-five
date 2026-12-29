@@ -1,12 +1,35 @@
+<div align="center">
+
 # Hangar Five
 
-**Designed by Jarret A. Orcutt, instructional designer**
+**Free 3D training for aerospace and drone jobs, in your browser**
 
-A free 3D training site for aerospace, defense and drone jobs. Students match a class to a job, practice the real tasks, log their hours, and show an employer what they worked on.
+Designed by Jarret A. Orcutt, instructional designer
 
-**[Open the training](https://jarretaorcutt.github.io/hangar-five)** · [About the project and one-minute video](https://jarretaorcutt.github.io/hangar-five/about.html)
+[![Hangar Five: a swarm of drones writes the name over an airfield](docs/opening.webp)](https://jarretaorcutt.github.io/hangar-five/)
 
-![The front page: a hologram of a twin turboprop that comes apart](docs/hangar.jpg)
+**[Open the training](https://jarretaorcutt.github.io/hangar-five/)** · **[Fly the cursor](https://jarretaorcutt.github.io/hangar-five/fly.html)** · **[Get the app](https://jarretaorcutt.github.io/hangar-five/app.html)** · **[Get the course file](https://jarretaorcutt.github.io/hangar-five/course-file.html)**
+
+</div>
+
+Students match a class to a job, do the real tasks by hand in 3D, log their hours, and show an employer what they worked on. 30 lessons, 680 quiz questions and 30 lab sheets. No account, no ads, no cost.
+
+## Fly the drone test site
+
+[![A drone flies along a canal, up a radio tower and over a hospital](docs/flight.webp)](https://jarretaorcutt.github.io/hangar-five/#drone-test)
+
+Four jobs with the real Part 107 rules: a 300-foot tower, a hospital in Class D airspace, a canal under low clouds, and a helicopter that has the right of way. Your height limit changes as you move, and every broken rule tells you why.
+
+## Four ways to use it
+
+| | |
+|---|---|
+| **In the browser** | [Open the site](https://jarretaorcutt.github.io/hangar-five/). It runs on a phone, a tablet or a computer. |
+| **As an app** | [Save it for offline](https://jarretaorcutt.github.io/hangar-five/app.html) and put it with your other apps. |
+| **As a download** | [One folder](https://github.com/jarretaorcutt/hangar-five/releases/latest) for a classroom with no internet. Nothing gets installed. |
+| **In your own course** | [One file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge. |
+
+[![The cursor is a drone that scans holograms](docs/fly.jpg)](https://jarretaorcutt.github.io/hangar-five/fly.html)
 
 ## Why I built it
 
@@ -52,6 +75,7 @@ There is also:
 - **Workplace walk-throughs.** An aircraft hangar, an electronics factory and a drone flight line, each with a safety hunt.
 - **Shop planner.** Students lay out a repair shop. The page checks exits, aisles, storage and safety gear.
 - **Five-minute demo.** One step from each of five lessons, for a first look.
+- **Fly the cursor.** Your pointer is a drone. Fly it through six holograms and open what is inside.
 - **Practice exams.** FAA Part 107, the FAA mechanic General subjects, and *Shop ready*. None of them gives a certificate.
 - **Review.** Steps a student missed come back after 1, 3, 7 and 21 days with a new question.
 - **Employer map.** Employers across the United States with the page where each one lists its jobs.
@@ -79,7 +103,9 @@ Then open http://127.0.0.1:8706. The site is plain files, so any web host will a
 - **Part 107 questions** are in `js/questions.js`. The other two exams are in `exam/`.
 - **Employers** are in `js/employers.js`.
 - **The 3D lessons** are in `lessons/`. The engine is in `rig/`, the steps of a lesson in `course/play/`, and its deeper pages, follow-up questions and sources in `extra/`. After you change a lesson, run `node tools/lesson.mjs` to rewrite its page.
-- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/front.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py` and `python tests/teach.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
+- **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/front.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py`, `python tests/teach.py`, `python tests/flight.py`, `python tests/fly.py`, `python tests/app.py` and `python tests/course.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
+- **The drone flight** is in `js/flight.js`, its world in `js/flight-world.js`, and its light, haze and glow in `js/flight-look.js`. All of it is made in code.
+- **The app:** `python tools/app.py` writes the list of files to save. With `--zip FOLDER` it also makes the download.
 - **The map** shows Northern Nevada. The land is in `js/terrain-data.js`, and the town labels are in `js/pathways.js`.
 
 Pay, job ads and rules were checked December 23, 2026. Check them again before you teach from them.
@@ -104,10 +130,17 @@ The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar
 
 ## License
 
-Hangar Five is the work of Jarret A. Orcutt. All rights reserved. You may use it, teach with it and print it for your own students, free of charge, with the author's name on it. To publish it, host it, sell it or change it for your own site, you need written permission. The full terms are in [LICENSE](LICENSE).
+Copyright © 2026 Jarret A. Orcutt. All rights reserved. **This is not an open source license.** It is free to use and free to teach with, and the author's name stays on it.
+
+| You may, with the author's name on it | You need written permission to |
+|---|---|
+| Use it, alone or with a class | Publish, host or share the site or its parts |
+| Print it for your own students | Sell it, or put it into something you sell |
+| Install it or keep an offline copy | Change it for your own site |
+| Put the course file into your own school's course system | Remove or change the author's name |
+
+The full terms are in [LICENSE](LICENSE). Fonts, three.js and map data keep their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
 Cite it like this:
 
 > Orcutt, J. A. (2026). *Hangar Five* [Computer software]. https://jarretaorcutt.github.io/hangar-five/
-
-Fonts, three.js and map data keep their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
