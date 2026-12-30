@@ -201,15 +201,19 @@ Rig.open=function(host,o={}){
 
  /* ---------- the plain picture, for a machine with no graphics chip: flat paint and no shadows ---------- */
  const cheap=new Map;let isPlain=false;const lamp=l=>{const v=V(l[2],l[3],l[4]).normalize();return`vec3(${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)})`};let SUN=lamp(look.key),SKY=lamp(look.rim);
- /** The light is worked out at the corners of each face instead of at every dot of the picture. */
- const easy=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying float vL;').replace('#include <begin_vertex>',`#include <begin_vertex>
+ /** The light is worked out at the corners of each face instead of at every dot of the picture. Metal is dark and shows a bright band at eye height and a lit side, as in rig/skin.js. With the light of paint it would look like chalk. */
+ const easy=metal=>q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying float vL;').replace('#include <begin_vertex>',`#include <begin_vertex>
  vec3 pn=normal;
  #ifdef USE_INSTANCING
  pn=mat3(instanceMatrix)*pn;
  #endif
- pn=normalize(mat3(modelMatrix)*pn);vL=.42+.2*pn.y+1.15*max(dot(pn,${SUN}),0.)+.3*max(dot(pn,${SKY}),0.);`);q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying float vL;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=vL;')};
+ pn=normalize(mat3(modelMatrix)*pn);${metal?`vec4 wp=vec4(position,1.);
+ #ifdef USE_INSTANCING
+ wp=instanceMatrix*wp;
+ #endif
+ vec3 R=reflect(normalize((modelMatrix*wp).xyz-cameraPosition),pn);float h=(R.y-.16)/.42;vL=.12+.07*pn.y+.4*exp(-h*h)+.45*smoothstep(.35,1.,dot(R,vec3(-.77,.21,.6)))+.22*max(dot(pn,${SUN}),0.);`:`vL=.42+.2*pn.y+1.15*max(dot(pn,${SUN}),0.)+.3*max(dot(pn,${SKY}),0.);`}`);q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying float vL;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=vL;')};
  const glows=m=>m.emissiveIntensity>.05&&m.emissive.r+m.emissive.g+m.emissive.b>.05;
- function plain(m){let p=m.userData.plain;if(p){p.userData.rich=m;return p}p=cheap.get(m);if(!p){p=new T.MeshBasicMaterial({alphaMap:m.alphaMap,alphaTest:m.alphaTest,transparent:m.transparent,side:m.side,depthWrite:m.depthWrite,vertexColors:m.vertexColors,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits});p.onBeforeCompile=easy;p.customProgramCacheKey=()=>'easy'+SUN+SKY;p.userData.rich=m;cheap.set(m,p)}
+ function plain(m){const metal=m.metalness>.5;let p=m.userData.plain;if(p){p.userData.rich=m;return p}p=cheap.get(m);if(!p){p=new T.MeshBasicMaterial({alphaMap:m.alphaMap,alphaTest:m.alphaTest,transparent:m.transparent,side:m.side,depthWrite:m.depthWrite,vertexColors:m.vertexColors,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits});p.onBeforeCompile=easy(metal);p.customProgramCacheKey=()=>'easy'+metal+SUN+SKY;p.userData.rich=m;cheap.set(m,p)}
   const g=glows(m),map=g&&m.emissiveMap||m.map;if(p.map!==map){p.map=map;p.needsUpdate=true}if(g)p.color.copy(m.emissive).multiplyScalar(Math.min(2,m.emissiveIntensity));else p.color.copy(m.color);p.opacity=m.opacity;return p}
  function repaint(){const on=level<0;if(!on&&!isPlain)return;isPlain=on;key.castShadow=!on;for(const root of [world,set])root?.traverse(m=>{const q=m.material;if(!m.isMesh||Array.isArray(q))return;if(on){if(q.isMeshStandardMaterial||q.userData.plain)m.material=plain(q);else if(q.userData.rich)plain(q.userData.rich)}else if(q.userData.rich)m.material=q.userData.rich})}
 
