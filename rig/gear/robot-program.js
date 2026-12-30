@@ -40,7 +40,7 @@ Rig.RobotProgram=Object.assign(FACTS,{plan,gap,nest,up,PICK,HOMEAT});
 const PAINT=['powder',{color:'#3b464d'}],ALU=['aluminum',{color:'#cfd4d7'}],STEEL=['steel',{color:'#b9c0c4',rough:.32}],DARK=['plastic',{color:'#20282d',rough:.45}],YEL=['powder',{color:'#e9b91d'}],BLACK=['rubber',{color:'#1b1f22'}],GREY=['powder',{color:'#a9b2b5'}];
 const pic=(w,h,f)=>Rig.print(w,h,(g,a,b)=>{g.clearRect(0,0,a,b);f(g,a,b)},{transparent:true});
 const ROWS=10,SW=5.3,RH=.4,HH=.5,SX=5.75,SY=3.3,SZ=-3.6,FLOOR=-256;
-const LAMPS=[['rpReady','PART READY','PLC to robot','#38e27f'],['rpBusy','ROBOT BUSY','robot to PLC','#ffb020'],['rpGrip','GRIP OK','gripper to robot','#49b8ff'],['rpClear','ROBOT CLEAR','robot to PLC','#f2f6ff']];
+const LAMPS=[['rpGrip','GRIP OK','gripper to robot','#49b8ff'],['rpReady','PART READY','PLC to robot','#38e27f'],['rpClear','ROBOT CLEAR','robot to PLC','#f2f6ff'],['rpBusy','ROBOT BUSY','robot to PLC','#ffb020']];
 
 /* ---------- the words of a line ---------- */
 const plus=(o,n)=>o==='n'?` + (${n%3*PITCH}, ${Math.floor(n/3)%2*PITCH})`:'';
