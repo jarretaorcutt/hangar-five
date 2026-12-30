@@ -104,7 +104,7 @@ function open(host,L,first){
  const saved=store.get(KEY)[L.slug]||{},score=L.stops.map(()=>null),ends=[];let at=-1,run=0,task=null,auto=!rig.calm&&store.get(KEY).auto!==false,timer=null,state={},done=saved.done||false;
  const free=()=>!task||task.solved;
  /* ---------- what is remembered ---------- */
- const kind=/^bench/.test(L.slug)?'bench':'lesson',idOf=i=>L.slug+'/'+slug(L.stops[i].title),extra=i=>window.Extra?.[L.slug]?.stops?.[L.stops[i]?.title];let rec=null;
+ const kind=/^bench(?!-layout$)/.test(L.slug)?'bench':'lesson',idOf=i=>L.slug+'/'+slug(L.stops[i].title),extra=i=>window.Extra?.[L.slug]?.stops?.[L.stops[i]?.title];let rec=null;
  const Rec=window.Record,many=L.stops.length,asks=L.stops.map(s=>['pick','order','ask','slide','turn','place'].some(k=>s[k])),stepOf=id=>L.stops.findIndex((s,k)=>idOf(k)===id);
  /** Follow-ups answered so far, for the ticks on their buttons. */
  const dug=new Set,show=l=>{for(const x of l||[]){const i=stepOf(x.id);if(i>=0)score[i]=x.ok;else if(/\/more-\d$/.test(x.id))dug.add(x.id)}};
