@@ -114,7 +114,7 @@ function detail(m,k){
 `:''}}`);
   s.fragmentShader=PF+'\n'+(own?'uniform vec4 kW;\n':'')+(k.wood?'varying vec3 vB;float rigLine,rigAt;\n':'')+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+LOOK+FINS+(k.wood?WOOD:k.wool?WOOL:'')+'\ndiffuseColor.rgb*=rigShade;')
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+rigRough,.045,1.);')
-   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>\nnormal=normalize(normal-normalMatrix*rigOff*(gl_FrontFacing?1.:-1.));${k.wood?`
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>\nnormal=normalize(normal-normalMatrix*rigOff/length(normalMatrix[0])*(gl_FrontFacing?1.:-1.));/* a model drawn in millimeters and shrunk has a large normalMatrix, and its bumps would turn to glitter */${k.wood?`
    {vec3 X=dFdx(vViewPosition),Y=dFdy(vViewPosition),R=cross(Y,normal),S=cross(normal,X);vec3 g=dFdx(rigAt)*R+dFdy(rigAt)*S;normal=normalize(normal+normalize(g*sign(dot(X,R))+1e-9)*rigLine*(1.-smoothstep(.002,.008,fwidth(rigAt))));}`:''}
    if(kD.x>0.){float up=smoothstep(.55,.95,normalize(vN3).y)*kD.x*(.55+.9*texture2D(rigA,vP.xz*.6).b);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.33,.29),up*.5);roughnessFactor=mix(roughnessFactor,.95,up*.7);}`)
    .replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>\n${FILL}`);
