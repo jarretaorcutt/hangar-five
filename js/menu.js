@@ -2,8 +2,8 @@
 // Without this script the plain links in the header stay as they are.
 // Designed by Jarret A. Orcutt, instructional designer.
 const root = new URL('../', import.meta.url), here = location, head = document.querySelector('body>header'), brand = head?.querySelector('.brand');
-const BENCH = [['./#pathways', 'Career map'], ['./#drone-test', 'Drone pilot test'], ['./#workshop', 'Drone workshop'], ['./#solder', 'Solder and wire lab'], ['./#quality', 'Quality shop']];
-const LIST = [['./', 'Front page'], ['lessons.html', 'All lessons'], ['./#hangar', '3D hangar'], ['', 'Practice benches', BENCH], ['lessons.html#big-job', 'Big jobs'], ['review.html', 'Review'], ['./#passport', 'Passport'], ['./#teach', 'Teach'], ['fly.html', 'Fly the cursor'], ['app.html', 'Get the app'], ['about.html', 'About']];
+const BENCH = [['./#drone-test', 'Drone pilot test'], ['./#workshop', 'Drone workshop'], ['./#solder', 'Solder and wire lab'], ['./#quality', 'Quality shop']];
+const LIST = [['./', 'Front page'], ['lessons.html', 'All lessons'], ['./#drone-test=mock', 'Part 107 practice test'], ['drone-course.html', '16-week drone course'], ['./#pathways', 'Career map'], ['aerospace-jobs.html', 'Pay in every state'], ['./#hangar', '3D hangar'], ['', 'Practice benches', BENCH], ['lessons.html#big-job', 'Big jobs'], ['review.html', 'Review'], ['./#passport', 'Passport'], ['./#teach', 'Teach'], ['fly.html', 'Fly the cursor'], ['app.html', 'Get the app'], ['about.html', 'About'], ['accessibility.html', 'Accessibility']];
 const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, v] of Object.entries(p)) e.setAttribute(a, v); e.append(...k); return e; };
 const at = u => { const a = new URL(u, root), clean = p => p.replace(/index\.html$/, ''); return clean(a.pathname) === clean(here.pathname) && a.hash === here.hash; };
 

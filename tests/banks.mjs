@@ -9,7 +9,7 @@ const BANKS=[
  {file:'exam/shop-ready.js',id:'shop-ready',min:100,max:110,pick:40,minutes:60,pass:80,areas:7}];
 const LESSONS=new Set(('charts weather flight-rules drone-build drone-faults survey electricity schematics static soldering '+
  'surface-mount harness box-test tool-control torque safety-wire rivets sealant composites blueprint tolerances measuring '+
- 'first-article nonconformance how-it-flies ground-handling weight-balance hydraulics turbine corrosion').split(' '));
+ 'first-article nonconformance airport-ops firmware remote-id thermal drone-business how-it-flies ground-handling weight-balance hydraulics turbine corrosion').split(' '));
 const LONGEST=0.45;     // the right answer may be the longest in at most this share
 const SPREAD=[0.28,0.39]; // share of right answers at each of the three places
 const SPARE=2;          // each area holds at least this many times the questions it gives

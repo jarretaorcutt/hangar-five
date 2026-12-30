@@ -25,7 +25,7 @@ const gap = ([x, y], rings) => Math.min(...rings.flatMap(r => r.map((a, i) => {
 const COAST = 10; // map units, about 3 miles, because the outline is simplified at the shore
 
 if (Object.keys(land).length !== 51) problems.push(`the map has ${Object.keys(land).length} outlines, not 51`);
-if (EMPLOYERS.length < 90) problems.push(`only ${EMPLOYERS.length} employers`);
+if (EMPLOYERS.length < 150) problems.push(`only ${EMPLOYERS.length} employers`);
 const ids = new Set(), places = new Set();
 for (const e of EMPLOYERS) {
   for (const k of ['id', 'name', 'city', 'state', 'kind', 'what', 'careers', 'source', 'checked']) if (typeof e[k] !== 'string' || !e[k].trim()) bad(e, `${k} is missing`);
@@ -43,8 +43,8 @@ for (const e of EMPLOYERS) {
   else if (land[e.state]) { const at = project(e.lat, e.lon, e.state); if (!inside(at, land[e.state]) && gap(at, land[e.state]) > COAST) bad(e, `the point is outside ${e.state}`); }
 }
 const states = new Set(EMPLOYERS.map(e => e.state));
-if (states.size < 35) problems.push(`only ${states.size} states`);
-for (const t in TRADES) if (!EMPLOYERS.some(e => e.trades.includes(t))) problems.push(`nobody for ${t}`);
+if (states.size < 50) problems.push(`only ${states.size} states`);
+for (const t in TRADES) if (EMPLOYERS.filter(e => e.trades.includes(t)).length < 25) problems.push(`fewer than 25 places for ${t}`);
 // The page says the numbers in words, so they must follow the list.
 for (const [, n, s] of html.matchAll(/(\d+) places in (\d+) states/g)) if (+n !== EMPLOYERS.length || +s !== states.size) problems.push(`the page says ${n} places in ${s} states`);
 for (const [, n] of html.matchAll(/map of (\d+) U\.S\./g)) if (+n !== EMPLOYERS.length) problems.push(`the page says ${n} employers`);

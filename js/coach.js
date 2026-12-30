@@ -95,8 +95,8 @@ function results() {
 // ---------- class plan ----------
 export const COHORT = [
   ['Rules', 'Read rules 107.12 to 107.51 together, out loud. Rules are almost half of the test.', 'Practice: Rules, 60 questions', 'Fly “Inspect the tower” clean', 'Each person teaches one rule back in 60 seconds.'],
-  ['Airspace and charts', 'Trace Class B, C, D, E and G on a printed Reno chart.', 'Charts: 10 right', 'Fly “Survey the hospital roof” clean', 'Pairs pick a real address and decide if approval is needed.'],
-  ['Weather', 'Decode the live KRNO report every morning.', 'Weather: 10 right', 'Fly “Check the canal under low clouds” clean', 'Go or no-go: the class votes, then defends it.'],
+  ['Airspace and charts', 'Trace Class B, C, D, E and G on a printed chart of your area.', 'Charts: 10 right', 'Fly “Survey the hospital roof” clean', 'Pairs pick a real address and decide if approval is needed.'],
+  ['Weather', 'Decode the live report from your nearest airport every morning.', 'Weather: 10 right', 'Fly “Check the canal under low clouds” clean', 'Go or no-go: the class votes, then defends it.'],
   ['Weight, power and batteries', 'Weigh a real drone with and without a payload.', 'Practice: Loading, until none are missed', 'Workshop sessions 1 to 4', 'Predict how hover time changes with load, then test it.'],
   ['Operations and crew', 'Write a one-page preflight checklist and a crew briefing.', 'Practice: Operations, 40 questions', 'Fly “Give way to a helicopter” clean', 'Run an emergency drill: lost link, flyaway, medical helicopter.'],
   ['Test week', 'Fix weak topics. Bring photo ID details and test bookings.', 'Two mock tests, 85 percent or better', 'Real hover practice with a certificated pilot', 'Book the FAA test before class ends.']
@@ -116,6 +116,7 @@ function draw() {
   RUN[tab](); panel.scrollTop = y;
 }
 function go(k) { tab = k; click(); draw(); panel.scrollTop = 0; }
-export async function enter(o) { panel = o.panel; hud = o.hud; draw(); }
+/** #drone-test=mock opens the practice test at once. Any tab name works. */
+export async function enter(o) { panel = o.panel; hud = o.hud; if (Object.hasOwn(RUN, o.data)) tab = o.data; draw(); }
 export function leave() { clearInterval(clock); if (F) F.on = false; }
 export const _t = { go, get q() { return lastQ; }, get f() { return F; }, get c() { return C; }, mission: m => { mission = m; go('fly'); } };

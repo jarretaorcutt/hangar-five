@@ -50,6 +50,10 @@ label.pickRow{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 
 .sheet .boxes{list-style:none;padding:0}.sheet .boxes li{display:grid;grid-template-columns:15px 1fr;gap:9px}.sheet .boxes li::before{content:"";width:13px;height:13px;border:1.5px solid #11171c;margin-top:4px}
 .sheet footer{margin-top:16px;padding-top:7px;border-top:1px solid #11171c;font-size:12.5px;line-height:1.4}
 
+/* skills-check.html: checks and the flight log */
+.sheet .checks{width:100%;border-collapse:collapse;margin:10px 0;color:#11171c;background:none}.sheet .checks :is(th,td){border:1px solid #11171c;padding:8px 10px;text-align:left;font-size:14.5px;color:#11171c;background:none}.sheet .checks :is(th,td):not(:first-child){text-align:center;width:4.2em}
+.sheet.log{overflow-x:auto}.sheet.log .checks :is(th,td):not(:first-child){width:auto}.sheet.log .checks th{font-size:12px;vertical-align:bottom}.sheet.log .checks td{height:42px}
+
 /* The same look as on paper (see @media print below), on a copy that nobody sees. js/sheets.js measures it, so that a long sheet gets smaller letters and stays on one page. */
 .doc main .paper{position:absolute;left:-9999px;top:0;width:7.5in;padding:0;border:0;margin:0;visibility:hidden}
 .doc main .paper :is(p,li,span){font-size:var(--fs,10pt);line-height:1.36}
@@ -95,3 +99,4 @@ label.pickRow{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 
  .doc main .sheet .sheetTop{display:flex}
  .doc main .sheet ol>li{margin:4.5pt 0}
 }
+@page log{size:letter landscape;margin:.5in}@media print{.sheet.log{page:log;overflow:visible}.sheet.log .checks td{height:34px}}

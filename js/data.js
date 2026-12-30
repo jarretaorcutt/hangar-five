@@ -2,7 +2,7 @@
 export const CHECKED = 'December 23, 2026';
 
 export const SRC = {
-  bls: ['U.S. Bureau of Labor Statistics, Reno metro wages, May 2025', 'https://www.bls.gov/oes/tables.htm'],
+  bls: ['U.S. Bureau of Labor Statistics, wages by job and state, May 2025', 'https://www.bls.gov/oes/tables.htm'],
   acs: ['FAA test standards for remote pilots', 'https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf'],
   psi: ['PSI, what is on the drone test: shares since September 29, 2025', 'https://media.psiexams.com/faa/UAG_Information_Bulletin.pdf'],
   atca: ['FAA testing advisory, November 2026', 'https://www.faa.gov/training_testing/testing/November_2026_Special_Edition_ATCA.pdf'],
@@ -16,46 +16,38 @@ export const SRC = {
 // ---------- credentials ----------
 export const CREDS = {
   p107: { n: 'FAA Part 107 remote pilot certificate', w: 'Lets you fly a drone for pay. One test of 60 questions. You need to be 16 or older.', s: 'drone-test' },
-  jstd: { n: 'IPC J-STD-001 soldering', w: 'The soldering standard electronics shops hire by. Some local technician ads list it as a plus.', s: 'solder' },
+  jstd: { n: 'IPC J-STD-001 soldering', w: 'The soldering standard electronics shops hire by. Some technician ads list it as a plus.', s: 'solder' },
   a620: { n: 'IPC/WHMA-A-620 cable and wire harness', w: 'The standard for building and checking wire harnesses.', s: 'solder' },
-  osha: { n: 'OSHA 10-Hour', w: 'Basic job safety. The local entry technician ad lists it as preferred.', s: null },
+  osha: { n: 'OSHA 10-Hour', w: 'Basic job safety. Some entry technician ads list it as preferred.', s: null },
   nims: { n: 'NIMS machining credentials', w: 'Shows you can measure, set up and run machine tools safely.', s: 'quality' },
   cqi: { n: 'ASQ quality inspector or technician', w: 'Shows you can inspect parts, read prints and keep records.', s: 'quality' },
   gdt: { n: 'GD&T training (ASME Y14.5)', w: 'Reading the symbols on a drawing that control shape and position.', s: 'quality' },
   aws: { n: 'AWS welder certification', w: 'A tested weld in a set process and position. Aerospace welding has its own code, D17.1.', s: null },
-  ap: { n: 'FAA airframe and powerplant (A&P)', w: 'The federal license to repair aircraft. It takes an approved school or documented work experience, plus tests.', s: null },
-  comp: { n: 'Composite repair training', w: 'Carbon fiber layup and repair. Abaris Training teaches it in Sparks.', s: 'workshop' },
+  ap: { n: 'FAA airframe and powerplant (A&P)', w: 'The federal license to repair aircraft. It takes an approved school or documented work experience, plus tests. The work route is 18 months for one rating or 30 months for both.', s: null },
+  comp: { n: 'Composite repair training', w: 'Carbon fiber layup and repair. Pick a course where your own hands do the work.', s: 'workshop' },
   cad: { n: 'SOLIDWORKS CSWA or similar', w: 'Shows you can model a part and make its drawing.', s: 'quality' },
   sec: { n: 'CompTIA A+ or Security+', w: 'A+ for support jobs. Security+ is asked for on many defense computer jobs.', s: null },
-  lean: { n: 'Lean or Six Sigma basics', w: 'Finding waste and fixing the cause of errors. Listed as a plus in local test and assembly ads.', s: 'quality' }
+  lean: { n: 'Lean or Six Sigma basics', w: 'Finding waste and fixing the cause of errors. Some test and assembly ads list it as a plus.', s: 'quality' }
 };
 
-// ---------- jobs: Reno metro median hourly pay and number of jobs, BLS May 2025 ----------
+// ---------- jobs. Pay and number of jobs for each state are in wages.js ----------
+// find says how a job is matched to the list in employers.js: trades are the labels there, and say are words in the kinds of jobs.
+// loose: the employers' pages did not name this job, so the match is only the kind of place (kinds).
 export const JOBS = {
-  assembler: { n: 'Electronics assembler', also: 'Production technician', pay: 17.84, jobs: 660, need: 'Diploma or GED. Entry ads ask for 0 to 1 year of experience.', does: 'Build circuit cards, boxes and cables from drawings. Solder, crimp, check and sign off the work.', creds: ['jstd', 'a620', 'osha'], emp: ['snc', 'click', 'drone'], st: ['solder', 'workshop'], up: 'testtech' },
-  testtech: { n: 'Electronics test technician', also: 'Electronics engineering technician', pay: 35.20, jobs: 180, need: 'An associate degree and a year of experience, or about three years of experience instead.', does: 'Run tests, read the results, find the bad part and write it up.', creds: ['jstd', 'a620', 'lean'], emp: ['snc', 'drone'], st: ['solder', 'workshop'], up: 'mechatronics' },
-  cnc: { n: 'CNC machine operator', also: 'CNC tool operator', pay: 24.58, jobs: 110, need: 'A certificate or on-the-job training.', does: 'Load, run and check parts on computer-run mills and lathes.', creds: ['nims', 'gdt'], emp: ['ces', 'click'], st: ['quality'], up: 'machinist' },
-  machinist: { n: 'Machinist', also: 'Precision machinist', pay: 27.97, jobs: 280, need: 'A degree, certificate or apprenticeship, plus time on machines.', does: 'Set up and make parts from a print, and hold sizes to thousandths of an inch.', creds: ['nims', 'gdt'], emp: ['ces', 'click', 'snc'], st: ['quality'], up: 'quality' },
-  quality: { n: 'Quality inspector', also: 'Quality technician', pay: 23.86, jobs: 1280, need: 'Shop experience and careful records. Technician level often wants an associate degree or three years.', does: 'Measure parts, compare them to the print, accept or reject, and write the report.', creds: ['cqi', 'gdt', 'lean'], emp: ['snc', 'ces', 'click'], st: ['quality', 'solder'], up: 'testtech' },
-  welder: { n: 'Welder and fabricator', also: 'Welder, cutter, solderer', pay: 28.27, jobs: 390, need: 'A certificate and a passed weld test.', does: 'Join metal parts and ground equipment to a written procedure.', creds: ['aws', 'osha'], emp: ['snc', 'amentum'], st: ['quality', 'solder'], up: 'aircraft' },
-  aircraft: { n: 'Aircraft mechanic', also: 'Aircraft service technician', pay: 38.21, jobs: 270, need: 'Usually an FAA airframe and powerplant license or military experience.', does: 'Inspect, service and repair aircraft, and sign the logbook.', creds: ['ap', 'comp', 'osha'], emp: ['amentum', 'guard', 'snc'], st: ['workshop', 'quality'], up: null },
-  mechatronics: { n: 'Automation technician', also: 'Electro-mechanical technician', pay: 39.80, jobs: 80, need: 'An associate degree or solid hands-on experience.', does: 'Keep robots, sensors and motor drives running and find the fault fast.', creds: ['osha', 'jstd', 'lean'], emp: ['snc', 'click'], st: ['workshop', 'solder'], up: null },
-  maint: { n: 'Industrial machinery mechanic', also: 'Maintenance technician', pay: 37.41, jobs: 1090, need: 'A certificate or trade experience.', does: 'Fix the machines that make the parts: hydraulics, bearings, motors and controls.', creds: ['osha', 'lean'], emp: ['click', 'amentum', 'ces'], st: ['workshop', 'solder'], up: 'mechatronics' },
-  drafter: { n: 'Mechanical drafter', also: 'CAD designer', pay: 30.38, jobs: 70, need: 'A certificate or associate degree and a portfolio.', does: 'Turn ideas into 3D models and drawings the shop can build from.', creds: ['cad', 'gdt'], emp: ['snc', 'click', 'drone'], st: ['quality'], up: null },
-  planner: { n: 'Production planner', also: 'Planning and expediting clerk', pay: 27.05, jobs: 610, need: 'Diploma or GED and good spreadsheet skills.', does: 'Line up the parts, people and dates so a build ships on time.', creds: ['lean', 'osha'], emp: ['snc', 'click', 'ces'], st: ['quality'], up: null },
-  shipping: { n: 'Shipping and receiving', also: 'Stockroom and material handler', pay: 22.14, jobs: 3410, need: 'Diploma or GED.', does: 'Receive parts, check the paperwork, and keep lots separate and traceable.', creds: ['osha', 'lean'], emp: ['snc', 'click', 'amentum'], st: ['quality'], up: 'planner' },
-  it: { n: 'IT support technician', also: 'Computer user support', pay: 26.60, jobs: 1190, need: 'A certificate or certification, plus people skills.', does: 'Keep the computers, networks and accounts working and secure.', creds: ['sec'], emp: ['snc'], st: ['drone-test'], up: null },
-  pilot: { n: 'Drone pilot', also: 'Remote pilot, field data technician', pay: null, jobs: null, need: 'A Part 107 certificate and proof you can plan a safe job.', does: 'Fly mapping, inspection and public safety jobs, then turn in clean data.', creds: ['p107'], emp: ['drone'], st: ['drone-test', 'workshop'], up: null }
-};
-
-// ---------- employers ----------
-export const EMP = {
-  snc: { n: 'Sierra Nevada Corporation', city: 'Sparks', at: [-119.70, 39.55], what: 'Defense and aerospace electronics and aircraft. Its headquarters is in Sparks.', now: 'On December 23, 2026 its job page showed Production Technician I, Test Technician II and Quality Technician Specialist II in Sparks.', url: 'https://www.sncorp.com/careers/' },
-  drone: { n: 'Drone America', city: 'Reno', at: [-119.87, 39.66], what: 'Designs, builds and flies medium and large drones. Started in Reno in 2009.', now: 'Check its site for openings.', url: 'https://droneamerica.com/' },
-  ces: { n: 'CES Machine', city: 'Reno', at: [-119.90, 39.60], what: 'Makes small, precise turned parts for aerospace, defense and medical customers. It lists AS9100 certification.', now: 'Call and ask about trainee and operator jobs.', url: 'https://cesmachine.com/' },
-  click: { n: 'Click Bond', city: 'Carson City', at: [-119.75, 39.18], what: 'Makes bonded fasteners used on aircraft, ships and spacecraft.', now: 'On December 23, 2026 its careers page said production technician positions were open in Carson City.', url: 'https://www.clickbond.com/careers' },
-  amentum: { n: 'Amentum', city: 'Fallon and Hawthorne', at: [-118.72, 39.42], what: 'A contractor. It lists aircraft maintenance jobs at the Navy air station in Fallon and munitions handler jobs at the Army depot in Hawthorne.', now: 'Many Fallon jobs ask for three years of experience and a clearance.', url: 'https://www.amentumcareers.com/' },
-  guard: { n: 'Nevada Air National Guard', city: 'Reno', at: [-119.77, 39.50], what: 'Flies C-130 cargo aircraft from Reno.', now: 'Most of its technician jobs need Guard membership. It is also a paid way to learn aircraft work.', url: 'https://www.goang.com/' }
+  assembler: { n: 'Electronics assembler', also: 'Production technician', need: 'Diploma or GED. Some first jobs train you. Some ads ask for up to 1 year of experience.', does: 'Build circuit cards, boxes and cables from drawings. Solder, crimp, check and sign off the work.', creds: ['jstd', 'a620', 'osha'], find: { trades: ['electrical'], say: 'assembl|production tech|solder|harness' }, st: ['solder', 'workshop'], up: 'testtech' },
+  testtech: { n: 'Electronics test technician', also: 'Electronics engineering technician', need: 'An associate degree and a year of experience, or about three years of experience instead.', does: 'Run tests, read the results, find the bad part and write it up.', creds: ['jstd', 'a620', 'lean'], find: { trades: ['electrical'], say: 'test tech|electronics tech|engineering tech|avionics' }, st: ['solder', 'workshop'], up: 'mechatronics' },
+  cnc: { n: 'CNC machine operator', also: 'CNC tool operator', need: 'A certificate or on-the-job training.', does: 'Load, run and check parts on computer-run mills and lathes.', creds: ['nims', 'gdt'], find: { trades: ['quality'], say: 'machine operator|cnc|machinist' }, st: ['quality'], up: 'machinist' },
+  machinist: { n: 'Machinist', also: 'Precision machinist', need: 'A degree, certificate or apprenticeship, plus time on machines.', does: 'Set up and make parts from a print, and hold sizes to thousandths of an inch.', creds: ['nims', 'gdt'], find: { trades: ['quality'], say: 'machinist|cnc|machine operator' }, st: ['quality'], up: 'quality' },
+  quality: { n: 'Quality inspector', also: 'Quality technician', need: 'Shop experience and careful records. Technician level often wants an associate degree or three years.', does: 'Measure parts, compare them to the print, accept or reject, and write the report.', creds: ['cqi', 'gdt', 'lean'], find: { trades: ['quality'], say: 'inspect|quality|testing tech' }, st: ['quality', 'solder'], up: 'testtech' },
+  welder: { n: 'Welder and fabricator', also: 'Welder, cutter, solderer', need: 'A certificate and a passed weld test.', does: 'Join metal parts and ground equipment to a written procedure.', creds: ['aws', 'osha'], find: { trades: ['structures'], say: 'weld|sheet metal|fabricat' }, st: ['quality', 'solder'], up: 'aircraft' },
+  aircraft: { n: 'Aircraft mechanic', also: 'Aircraft service technician', need: 'Usually an FAA airframe and powerplant license or military experience.', does: 'Inspect, service and repair aircraft, and sign the logbook.', creds: ['ap', 'comp', 'osha'], find: { trades: ['aircraft'], say: 'mechanic|maintenance|aircraft tech|airframe' }, st: ['workshop', 'quality'], up: null },
+  mechatronics: { n: 'Automation technician', also: 'Electro-mechanical technician', need: 'An associate degree or solid hands-on experience.', does: 'Keep robots, sensors and motor drives running and find the fault fast.', creds: ['osha', 'jstd', 'lean'], find: { loose: true, kinds: ['maker', 'supplier', 'space'] }, st: ['workshop', 'solder'], up: null },
+  maint: { n: 'Industrial machinery mechanic', also: 'Maintenance technician', need: 'A certificate or trade experience.', does: 'Fix the machines that make the parts: hydraulics, bearings, motors and controls.', creds: ['osha', 'lean'], find: { loose: true, kinds: ['maker', 'supplier', 'space'] }, st: ['workshop', 'solder'], up: 'mechatronics' },
+  drafter: { n: 'Mechanical drafter', also: 'CAD designer', need: 'A certificate or associate degree and a portfolio.', does: 'Turn ideas into 3D models and drawings the shop can build from.', creds: ['cad', 'gdt'], find: { loose: true, kinds: ['maker', 'supplier', 'space', 'drones'] }, st: ['quality'], up: null },
+  planner: { n: 'Production planner', also: 'Planning and expediting clerk', need: 'Diploma or GED and good spreadsheet skills.', does: 'Line up the parts, people and dates so a build ships on time.', creds: ['lean', 'osha'], find: { loose: true, kinds: ['maker', 'supplier', 'space', 'drones'] }, st: ['quality'], up: null },
+  shipping: { n: 'Shipping and receiving', also: 'Stockroom and material handler', need: 'Diploma or GED.', does: 'Receive parts, check the paperwork, and keep lots separate and traceable.', creds: ['osha', 'lean'], find: { loose: true, kinds: ['maker', 'supplier', 'space', 'drones', 'repair'] }, st: ['quality'], up: 'planner' },
+  it: { n: 'IT support technician', also: 'Computer user support', need: 'A certificate or certification, plus people skills.', does: 'Keep the computers, networks and accounts working and secure.', creds: ['sec'], find: { loose: true, kinds: ['maker', 'supplier', 'space', 'airline'] }, st: ['drone-test'], up: null },
+  pilot: { n: 'Drone pilot', also: 'Remote pilot, field data technician', need: 'A Part 107 certificate and proof you can plan a safe job.', does: 'Fly mapping, inspection and public safety jobs, then turn in clean data.', creds: ['p107'], find: { trades: ['drones'], say: 'pilot|flight|operator|flies' }, st: ['drone-test', 'workshop'], up: null }
 };
 
 // ---------- classes, and what each one is called on the job ----------
@@ -97,10 +89,10 @@ export const STATIONS = [
   { id: 'quality', n: 'Quality shop', d: 'Read a print, measure a part to a thousandth, and make the call.', skills: ['q-print', 'q-measure', 'q-ncr', 'q-floor'] }
 ];
 export const SKILLS = {
-  path: { n: 'Mapped a class to a job', r: 'Matched coursework to local aerospace job requirements and set a credential plan', real: 'Take the plan to an advisor and pick the next class together.' },
+  path: { n: 'Mapped a class to a job', r: 'Matched coursework to aerospace job requirements and set a credential plan', real: 'Take the plan to an advisor and pick the next class together.' },
   'p-fly': { n: 'Flew four rule missions', r: 'Practiced drone mission planning under FAA Part 107 limits for altitude, clouds, airspace and right of way (simulator)', real: 'Fly a real drone with a certificated pilot beside you.' },
-  'p-chart': { n: 'Read ten unseen charts', r: 'Read airspace, obstacles and radio frequencies from sectional chart excerpts', real: 'Open the current FAA chart for Reno and do it again.' },
-  'p-wx': { n: 'Made ten weather calls', r: 'Decoded aviation weather reports to make go or no-go decisions', real: 'Decode today’s KRNO report.' },
+  'p-chart': { n: 'Read ten unseen charts', r: 'Read airspace, obstacles and radio frequencies from sectional chart excerpts', real: 'Open the current FAA chart for your area and do it again.' },
+  'p-wx': { n: 'Made ten weather calls', r: 'Decoded aviation weather reports to make go or no-go decisions', real: 'Decode today’s report from the airport nearest you.' },
   'p-mock': { n: 'Passed the practice test', r: 'Passed a 60-question practice exam for the FAA remote pilot certificate', real: 'Book the real test. Then this line becomes “FAA certificated remote pilot.”' },
   b1: { n: 'Built the frame', r: 'Assembled a drone airframe in order, with a cross-pattern bolt sequence (simulator)', real: 'Do session 1 with a real kit.' },
   b2: { n: 'Fitted motors and power', r: 'Placed motors by spin direction and connected speed controllers and power (simulator)', real: 'Do session 2 with a real kit.' },
@@ -120,7 +112,7 @@ export const SKILLS = {
 
 // ---------- the live job ad, in plain words ----------
 export const AD = {
-  t: 'Production Technician I, Sierra Nevada Corporation, Sparks', on: 'Posted December 1, 2026. It may close at any time.',
+  t: 'Production Technician I, Sierra Nevada Corporation, Sparks, Nevada', on: 'Posted December 1, 2026. It may close at any time.',
   url: 'https://snc.wd1.myworkdayjobs.com/SNC_External_Career_Site/job/Sparks-NV/Production-Technician-I_R0031446',
   must: [['Diploma or GED', null], ['0 to 1 year as a technician, or something close', null], ['Can follow schematics, diagrams and blueprints', ['q-print', 's-harness']], ['Has been around manufacturing, production or a warehouse', ['q-floor']], ['Knows how manufacturing works', ['q-floor', 'q-ncr']]],
   plus: [['Basic soldering or electronics assembly certificate', ['s-joint', 's-inspect']], ['Has built electronic or mechanical assemblies', ['b2', 'b3', 's-harness']], ['OSHA 10-Hour', null], ['Lean manufacturing basics', ['q-ncr']]],

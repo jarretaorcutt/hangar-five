@@ -45,12 +45,12 @@ const fly = async (f, stop, max = 30000) => { // a simple autopilot for the dron
 };
 export const TOURS = {
   pathways: async () => [
-    ['This map connects the class you take now to real jobs near Reno.', async () => { await g.wait(900); }, 1],
+    ['This map connects the class you take now to real jobs in your state.', async () => { await g.wait(900); }, 1],
     ['Start with your class. This is machining.', async () => { await g.pick('#cls', 'machining'); }, 1],
     ['The routes light up. Each tower is a job, and a taller tower means higher pay.', async () => { const w = current(); if (has3d()) { w.look({ r: 15, theta: -.35, phi: 1.12, target: [-1, .8, 4] }); await g.wait(1500); await g.point3([0, 2.4, 6.4]); } }, 1],
     ['This part turns class words into job-ad words. Copy them into an application.', async () => { await g.point(() => S('.tr .b')); }, 1],
     ['Pick a job to see the pay, what it takes and who hires for it.', async () => { await g.press(() => document.querySelectorAll('.jobs button')[1]); if (has3d()) current().look({ r: 21, theta: 0, phi: .98, target: [0, .5, 1.5] }); await g.wait(500); await g.show(() => S('.facts'), .2); }, 1],
-    ['These are the credentials that help, and the local employers to call.', async () => { await g.point(() => [...document.querySelectorAll('#jobbox h4')][0], .15); await g.wait(1100); await g.point(() => S('[id^=emp-]'), .3); }],
+    ['These are the credentials that help, and the employers to call.', async () => { await g.point(() => [...document.querySelectorAll('#jobbox h4')][0], .15); await g.wait(1100); await g.point(() => S('[id^=emp-]'), .3); }],
     ['Do you have a record? Read this part before you count yourself out.', async () => { await g.point(() => [...document.querySelectorAll('#panel h3')].find(x => x.textContent.startsWith('Records')), .2); }],
     ['Save the path. It goes to your passport, and you have a plan.', async () => { await g.press('Save this path'); }]
   ],

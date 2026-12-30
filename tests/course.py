@@ -21,7 +21,7 @@ listed = [f.get('href') for e in res.values() for f in e.iterfind('c:file', CP)]
 rooted = m.findall('.//c:organization/c:item', CP); ok(len(rooted) == 1, 'more than one root'); boxes = rooted[0].findall('c:item', CP); ok(len(boxes) == 7 and not any(b.get('identifierref') for b in boxes), f'{len(boxes)} parts, wanted 7')
 title = lambda e: e.findtext('c:title', namespaces=CP); used = [i.get('identifierref') for i in rooted[0].iter('{%s}item' % CP['c']) if i.get('identifierref')]
 ok(set(used) == set(res), f'not in the outline: {set(res) - set(used)}  not in the file: {set(used) - set(res)}'); ok(len(used) == len(set(used)), 'something is in the outline twice')
-lessons = [i for b in boxes for i in b.findall('c:item', CP) if not i.get('identifierref')]; ok(len(lessons) == 30, f'{len(lessons)} lessons')
+lessons = [i for b in boxes for i in b.findall('c:item', CP) if not i.get('identifierref')]; ok(len(lessons) == 35, f'{len(lessons)} lessons')
 for l in lessons: ok([i.get('identifierref')[0] for i in l.findall('c:item', CP)] == list('plqs'), f'{title(l)}: wanted page, 3D lesson, quiz, lab sheet')
 hidden = [k for k, e in res.items() if e.findtext('.//lom:intendedEndUserRole/lom:value', namespaces=CP) == 'Instructor']; ok(hidden == ['p_guide'], f'only the teacher guide is for teachers, not {hidden}')
 
@@ -33,7 +33,7 @@ for n in (n for n in names if n.endswith('.html')):
     ok(not re.search(r'undefined|null|NaN|\[object|[—–]|&amp;(amp|lt|deg)', re.sub(r'<style>.*?</style>', '', t, flags=re.S)), f'{n}: a word that should not be there')
     for a in d.xpath('//a'): ok(a.get('target') == '_blank' and (not a.get('href').startswith(SITE) or there(a.get('href'))), f'{n}: link {a.get("href")}')
     for i in d.xpath('//img'): ok('web/' + i.get('src') in names and i.get('alt'), f'{n}: picture {i.get("src")}')
-links = [etree.fromstring(z.read(n)) for n in names if n.startswith('l_')]; ok(len(links) == 31 and all(there(l.find('{*}url').get('href')) for l in links), 'a link to a lesson that is not there')
+links = [etree.fromstring(z.read(n)) for n in names if n.startswith('l_')]; ok(len(links) == 36 and all(there(l.find('{*}url').get('href')) for l in links), 'a link to a lesson that is not there')
 
 # questions: read them as Moodle does, and compare them with the questions on the site
 SRC = r'''import fs from 'node:fs';import vm from 'node:vm';const at=f=>import('file:///'+process.cwd().replace(/\\/g,'/')+'/'+f);const w={console};w.window=w;vm.createContext(w);const O=[];
@@ -41,7 +41,7 @@ for(const f of fs.readdirSync('extra')){vm.runInContext(fs.readFileSync('extra/'
 for(const q of (await at('js/questions.js')).Q)O.push([q[1],q[2][0],q[2],['',...q[5]],q[3],'x_part107']);for(const [f,n] of [['general','x_general'],['shop-ready','x_shop']])for(const q of (await at(`exam/${f}.js`)).Q)O.push([q.q,q.o[q.c],q.o,q.not,q.why,n]);console.log(JSON.stringify(O))'''
 plain = lambda t: ' '.join(html.fromstring('<p>' + t + '</p>').text_content().split()) if t.strip() else ''
 esc = lambda t: re.sub(r'&(?!\w+;)', '&amp;', t); site = {(o[5], plain(esc(o[0]))): o for o in json.loads(subprocess.run(['node', '--input-type=module', '-e', SRC], cwd=ROOT, capture_output=True, text=True, encoding='utf8', check=True).stdout)}
-total, seen, place = 0, {}, [0, 0, 0]; quizzes = [n for n in names if n[0] in 'qx']; ok(len(quizzes) == 37, f'{len(quizzes)} quizzes')
+total, seen, place = 0, {}, [0, 0, 0]; quizzes = [n for n in names if n[0] in 'qx']; ok(len(quizzes) == 42, f'{len(quizzes)} quizzes')
 for n in quizzes:
     d = etree.fromstring(z.read(n)); X = lambda e, p: e.xpath(p, namespaces=QT); items = X(d, '/q:questestinterop/q:assessment/q:section/q:item'); name = n.split('/')[0]; test = re.sub(r'_[abc]$', '', name) if name[0] == 'x' else name
     ok(len(items) == (10 if name[0] == 'q' else 40 if test == 'x_shop' else 60), f'{name}: {len(items)} questions')
@@ -55,5 +55,5 @@ for n in quizzes:
         place[[i for i, _ in ans].index(right[0])] += 1
 ok(min(place) / total > .27, f'the right answer is in one place too often: {place}')
 # what the page about the file says
-page = (ROOT / 'course-file.html').read_text('utf8') if (ROOT / 'course-file.html').is_file() else ''; ok(f'{total} questions' in page and '30 lessons' in page and '7 practice tests' in page, f'course-file.html does not say 30 lessons, 7 practice tests, {total} questions'); ok(FILE.stat().st_size < 3e6, 'the file is too big')
-print('\n'.join(bad[:40]) or f'The course file: 30 lessons, {len(quizzes)} quizzes, {total} questions (right answer first, second, third: {place}), {len(names)} files. All checks passed.'); sys.exit(1 if bad else 0)
+page = (ROOT / 'course-file.html').read_text('utf8') if (ROOT / 'course-file.html').is_file() else ''; ok(f'{total} questions' in page and '35 lessons' in page and '7 practice tests' in page, f'course-file.html does not say 35 lessons, 7 practice tests, {total} questions'); ok(FILE.stat().st_size < 3e6, 'the file is too big')
+print('\n'.join(bad[:40]) or f'The course file: 35 lessons, {len(quizzes)} quizzes, {total} questions (right answer first, second, third: {place}), {len(names)} files. All checks passed.'); sys.exit(1 if bad else 0)

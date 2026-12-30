@@ -1,0 +1,13 @@
+/* The pay page. Designed by Jarret A. Orcutt. */
+.doc.pay main .pick{display:grid;grid-template-columns:auto minmax(200px,320px) minmax(0,1fr);gap:6px 16px;align-items:center;margin:20px 0 14px}
+.doc.pay main .pick label{margin:0}
+.doc.pay main .pick p{margin:0;font-size:16px;color:var(--soft)}
+.pay .also{display:block;font-size:14px;color:var(--soft)}
+.pay [hidden]{display:none!important}
+.pay td.here{font-weight:700}
+.pay th.here{color:var(--sky)}
+.pay #rank tr.me td{background:var(--wash)}
+.pay #rank td a{display:inline-block;padding:4px 0}
+.doc.pay main #all{margin-top:14px}
+.doc.pay:not(.ready) main .pick,.doc.pay:not(.ready) main .rank{display:none}
+@media (max-width:760px){.doc.pay main .pick{grid-template-columns:minmax(0,1fr)}}

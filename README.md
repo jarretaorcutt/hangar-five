@@ -12,7 +12,7 @@ Designed by Jarret A. Orcutt, instructional designer
 
 </div>
 
-Students match a class to a job, do the real tasks by hand in 3D, log their hours, and show an employer what they worked on. 30 lessons, 680 quiz questions and 30 lab sheets. No account, no ads, no cost.
+Students match a class to a job, do the real tasks by hand in 3D, log their hours, and show an employer what they worked on. 35 lessons, 730 quiz questions and 35 lab sheets. No account, no ads, no cost.
 
 ## Fly the drone test site
 
@@ -106,7 +106,7 @@ Then open http://127.0.0.1:8706. The site is plain files, so any web host will a
 - **Tests:** `python tools/serve.py`, then `python tests/release.py`, `python tests/front.py`, `python tests/hangar.py`, `python tests/play.py`, `python tests/jobs.py`, `python tests/grounded.py`, `python tests/shift.py`, `python tests/places.py`, `python tests/planner.py`, `python tests/teach.py`, `python tests/flight.py`, `python tests/fly.py`, `python tests/app.py` and `python tests/course.py`. The question banks have `node tests/questions.mjs`, `node tests/banks.mjs` and `node tests/employers.mjs`.
 - **The drone flight** is in `js/flight.js`, its world in `js/flight-world.js`, and its light, haze and glow in `js/flight-look.js`. All of it is made in code.
 - **The app:** `python tools/app.py` writes the list of files to save. With `--zip FOLDER` it also makes the download.
-- **The map** shows Northern Nevada. The land is in `js/terrain-data.js`, and the town labels are in `js/pathways.js`.
+- **The career map** shows the United States from `js/us-map.js`, with pay from `js/wages.js`. The land in the hangar is in `js/terrain-data.js`.
 
 Pay, job ads and rules were checked December 23, 2026. Check them again before you teach from them.
 
@@ -126,7 +126,7 @@ To design a practice exercise for a different field, see Jarret’s [guide to bu
 
 ## Put it in your own course system
 
-The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge 1.1: 30 lessons, 680 quiz questions with a reason for every wrong choice, 30 lab sheets, 7 practice tests and a teacher guide. `node tools/course.mjs` writes it, and `python tests/course.py` checks it.
+The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge 1.1: 30 lessons, 730 quiz questions with a reason for every wrong choice, 30 lab sheets, 7 practice tests and a teacher guide. `node tools/course.mjs` writes it, and `python tests/course.py` checks it.
 
 ## License
 
