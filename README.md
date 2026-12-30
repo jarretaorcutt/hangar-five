@@ -51,17 +51,17 @@ Jarret A. Orcutt, instructional designer
 
 | Station | What students do |
 |---|---|
-| Career map | Pick a class and see the jobs, local pay, employers and credentials it leads to |
+| Career map | Pick a class and see the jobs, the pay in your state, employers and credentials it leads to |
 | Drone pilot test | Fly the FAA Part 107 rules in 3D, read new charts and weather reports, take a 60-question practice test |
 | Drone workshop | Build a drone in six sessions, bench test it, hover it, then find out why a broken one won't fly |
 | Solder and wire lab | Make and inspect solder joints, build a wire harness, find the fault with a meter |
 | Quality shop | Read a print, measure a part to a thousandth of an inch, write up a bad part, walk the shop floor |
 
-**The 3D lessons.** Thirty lessons in five bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
+**The 3D lessons.** Thirty-five lessons in five bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
 
 | Bay | Lessons |
 |---|---|
-| Drones | Charts and airspace, weather and thin air, rules on a real job, build and bench test, find the fault and fix it, plan a survey and deliver the data |
+| Drones | Charts and airspace, weather and thin air, rules on a real job, airports and radio, build and bench test, firmware and failsafe, Remote ID, find the fault and fix it, plan a survey and deliver the data, thermal inspection, quotes and insurance |
 | Electrical bench | Electricity and the meter, schematics and wire lists, static and clean handling, through-hole soldering, surface mount and rework, wire harness, test and troubleshoot a box |
 | Quality | Read the print, geometric tolerances, measure to a thousandth, first article inspection, bad parts and root cause |
 | Assembly and structures | Tool control, fasteners and torque, safety wire and cotter pins, drill and rivet, sealant and electrical bonding, carbon fiber layup and repair |
@@ -83,6 +83,7 @@ There is also:
 - **Walkthroughs.** Press "Show me how" at any station and the site runs itself. The home page has a two-minute tour.
 - **Passport.** Badges, résumé lines and an hours log. Practice time counts by itself, and students add their hands-on hours.
 - **Training record.** One page a student can send to an employer. It says plainly that the student kept it and no one has verified it.
+- **16-week drone course.** One [course file](https://jarretaorcutt.github.io/hangar-five/drone-course.html) with 14 lessons, skills checks, a flight log and two Part 107 tests with charts.
 - **Teach page.** Lesson plans, a kit list, safety rules, a six-week class plan and a big-screen quiz.
 
 It works on a phone, with a keyboard, and on computers that can't show 3D.
@@ -126,7 +127,7 @@ To design a practice exercise for a different field, see Jarret’s [guide to bu
 
 ## Put it in your own course system
 
-The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge 1.1: 30 lessons, 730 quiz questions with a reason for every wrong choice, 30 lab sheets, 7 practice tests and a teacher guide. `node tools/course.mjs` writes it, and `python tests/course.py` checks it.
+The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge 1.1: 35 lessons, 730 quiz questions with a reason for every wrong choice, 35 lab sheets, 7 practice tests and a teacher guide. `node tools/course.mjs` writes it, and `python tests/course.py` checks it.
 
 ## License
 
