@@ -33,7 +33,7 @@ label.pickRow{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 
 .note.yes{color:inherit!important;font-weight:400!important}
 .meterLine{display:inline-flex;gap:12px;align-items:center;white-space:nowrap}.meterLine i{display:block;width:90px;height:8px;background:var(--line)}.meterLine i b{display:block;height:100%;background:var(--ok)}
 .student{border-top:3px solid var(--ink);margin-top:44px;scroll-margin-top:16px}.student h2{margin-top:14px!important;overflow-wrap:anywhere}
-.stack td:first-child{width:46%}
+.stack td:first-child{width:46%}.stack.weeks td:first-child{width:3.5em}
 
 /* lab-sheets.html: a sheet is paper, so it is white on both the light and the dark page */
 .sheetList{columns:2 260px;list-style:none;padding:0!important}.sheetList a{display:inline-block;padding:7px 0}.sheetList [aria-current]{font-weight:700;color:var(--ink)}
@@ -76,7 +76,7 @@ label.pickRow{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 
 @media(max-width:600px){
  .doc .tools a{padding:0 6px;font-size:16.5px}
  .doc main .work li{grid-template-columns:minmax(0,1fr)}.work small{grid-column:1;grid-row:auto;text-align:start;max-width:none}
- .sheetTwo{grid-template-columns:1fr}.sheet .who{grid-template-columns:1fr}.sheetTop{display:block}.sheetTime{white-space:normal}.stack td:first-child{width:auto;font-weight:700;padding-left:0}.stack td:first-child::before{display:none}
+ .sheetTwo{grid-template-columns:1fr}.sheet .who{grid-template-columns:1fr}.sheetTop{display:block}.sheetTime{white-space:normal}.stack td:first-child,.stack.weeks td:first-child{width:auto;font-weight:700;padding-left:0}.stack td:first-child::before{display:none}
 }
 @page{size:letter;margin:.5in}
 @media print{

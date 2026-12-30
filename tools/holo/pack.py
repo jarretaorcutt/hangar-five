@@ -54,7 +54,7 @@ def octa(n):
     X=np.where(w,(1-np.abs(y))*np.where(x>=0,1,-1),x);Y=np.where(w,(1-np.abs(x))*np.where(y>=0,1,-1),y);return np.stack([X,Y],1)
 tot=[0,0,0]
 for f in sorted(glob.glob(os.path.join(sys.argv[1],'*.json'))):
-    sl=os.path.basename(f)[:-5];r=json.load(open(f));P=np.frombuffer(base64.b64decode(r['d']),'<i2').reshape(-1,7).astype(float);ps=r['parts'];pi=part_of(sl,ps)
+    sl=os.path.basename(f)[:-5];r=json.load(open(f));P=np.frombuffer(base64.b64decode(r['d']),'<i2').reshape(-1,7).astype(float);ps=r['parts'];assert len(ps)<=64,f'{sl}: {len(ps)} parts, js/holo.js draws 64. Leave out the * in grab.py';pi=part_of(sl,ps)
     # sizes are kept to the middle, so every model fills its frame the same
     ya,ti=VIEW.get(sl,(.25,max(.25,min(.6,r['cam'][1]))));ya=round(ya-r['cam'][0],3);pid0=P[:,6].astype(np.uint8)&127;of=[x[0] for x in pi];F=fit(P[::9,:3]/32000,pid0[::9],of,ya,ti,0)+fit(P[::9,:3]/32000,pid0[::9],of,ya,ti,1)
     for k,(a,b) in enumerate(((0,A),(A,len(P)),(0,CARD))):

@@ -285,7 +285,7 @@ function site(file, title, words, main, body = 'doc') {
   if (had === t) return; if (process.argv.includes('--check')) { console.log('OUT OF DATE', file, '  run: node tools/course.mjs'); old++; return; } fs.writeFileSync(at, t); console.log('wrote', file);
 }
 /** On a phone each row turns into a small list with the names of the columns. */
-const cards = (head, l) => `<table class="stack"><thead><tr>${head.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${l.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c || 'None'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const cards = (head, l) => `<table class="stack weeks"><thead><tr>${head.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${l.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c || 'None'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const local = h => h.replaceAll(SITE, './').replaceAll(' target="_blank" rel="noopener"', ''), stack = h => `<div class="scroll">${h}</div>`, END = `<p class="by">${CREDIT}. <a href="https://github.com/jarretaorcutt/hangar-five/blob/main/LICENSE">Terms of use</a>.</p>`;
 site('drone-course.html', 'Free 16-week drone course for teachers | Hangar Five', `A free 16-week drone course: ${inCourse.length} 3D lessons, lab sheets, skills checks, a flight log and two Part 107 tests with charts, in one file for Canvas and Moodle.`, `<main id="main" class="wide">
 <h1>A 16-week drone course</h1>

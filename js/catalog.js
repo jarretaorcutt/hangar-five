@@ -103,6 +103,38 @@ export const BAYS = [
     }
    },
    {
+    "id": "airport-ops",
+    "t": "Airports, radio and crew decisions",
+    "goal": "Plan and fly one drone job beside a small airport without a tower: read the runway, stay out of the pattern, listen, lead the crew and know when to stop.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Read the wind cone",
+     "Number the runway",
+     "Follow the traffic pattern",
+     "Choose the job site",
+     "Tune the radio",
+     "Find the airplane you hear",
+     "Say it letter by letter",
+     "Read the notices",
+     "Understand the callout",
+     "Search the sky in small pieces",
+     "Answer the bad thought",
+     "Go or no-go",
+     "Add the load",
+     "An airplane nobody heard"
+    ],
+    "tasks": 14,
+    "skills": {
+     "apt-01": "Read runway numbers and a wind cone and say which way airplanes land",
+     "apt-02": "Name the legs of the traffic pattern and choose a job site away from them",
+     "apt-03": "Listen on the CTAF and find an airplane from its call",
+     "apt-04": "Read a NOTAM and decide if it changes the job",
+     "apt-05": "Search the sky and give a clear callout",
+     "apt-06": "Stop a flight for a bad thought, a tired pilot or a broken limit",
+     "apt-07": "Work out what an extra load does to flight time"
+    }
+   },
+   {
     "id": "drone-build",
     "t": "Build and bench test a drone",
     "goal": "Build a quadcopter, prove its wiring, motors and balance on the bench with the props off, and store its battery safely.",
@@ -132,6 +164,70 @@ export const BAYS = [
      "bld-05": "Mount and level a flight controller",
      "bld-06": "Prove motor order, motor direction and propeller fit",
      "bld-07": "Balance a drone and look after its lithium battery"
+    }
+   },
+   {
+    "id": "firmware",
+    "t": "Firmware, radio and failsafe",
+    "goal": "Load the right firmware, bind and check the radio, and prove that the drone does the right thing when the signal or the battery fails.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Before the cable",
+     "Save it before you change it",
+     "The file for this board",
+     "What a saved file cannot promise",
+     "A place for the compass",
+     "A receiver that can bind",
+     "Move a stick, watch the bar",
+     "A flight mode on every click",
+     "The switch that arms",
+     "What silence sounds like",
+     "Turn the radio off and prove it",
+     "Leave enough to come home",
+     "Thirty paces",
+     "Write down what is in it"
+    ],
+    "tasks": 14,
+    "skills": {
+     "fwr-01": "Make a drone safe for bench work and save its settings",
+     "fwr-02": "Choose and load the firmware for the exact board",
+     "fwr-03": "Calibrate the sensors in the right place",
+     "fwr-04": "Bind a receiver and check every channel",
+     "fwr-05": "Put flight modes and arming on the right switches",
+     "fwr-06": "Set the failsafes and prove them",
+     "fwr-07": "Test the radio range and record the setup"
+    }
+   },
+   {
+    "id": "remote-id",
+    "t": "Install and prove Remote ID",
+    "goal": "Choose, mount, power, register and test a Remote ID module, and know what to do when it does not work.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Who needs it",
+     "Built in or added on",
+     "Is this one on the list?",
+     "A place on the drone",
+     "Stand the antenna up",
+     "Five volts, not sixteen",
+     "Do they disturb each other?",
+     "The number on the form",
+     "It keeps searching",
+     "As far as you can see",
+     "No light at all",
+     "One module, two drones",
+     "A field without Remote ID",
+     "Once, or every time?"
+    ],
+    "tasks": 14,
+    "skills": {
+     "rid-01": "Decide whether a drone needs Remote ID and which kind",
+     "rid-02": "Check a module against the FAA list by model and serial number",
+     "rid-03": "Mount a module and its antenna in the right place",
+     "rid-04": "Power a module and test for interference",
+     "rid-05": "Register the serial number and move a module between drones",
+     "rid-06": "Prove that the module works before takeoff and find out why it does not",
+     "rid-07": "Fly within the limits of a module or of a recognized area"
     }
    },
    {
@@ -196,6 +292,70 @@ export const BAYS = [
      "srv-05": "Plan battery swaps and check the photos on site",
      "srv-06": "Read an error report and find the bad point",
      "srv-07": "Protect privacy and deliver a complete package"
+    }
+   },
+   {
+    "id": "thermal",
+    "t": "Thermal inspection",
+    "goal": "Take a thermal picture from a drone that shows real heat, tell a fault from a false spot on a roof, a solar array and a power pole, and report only what you measured.",
+    "time": "About 20 minutes",
+    "steps": [
+     "What does the camera see?",
+     "Shiny metal lies",
+     "Set the emissivity",
+     "How close is close enough?",
+     "Look straight at the glass",
+     "Wait for the sun",
+     "The spot that moves",
+     "Set the scale",
+     "Compare like with like",
+     "Match the normal photo",
+     "Come back at night",
+     "Wet roof or warm vent?",
+     "Three clamps, one load",
+     "Write what you know"
+    ],
+    "tasks": 14,
+    "skills": {
+     "thr-01": "Explain what a thermal camera measures and what it cannot see",
+     "thr-02": "Set emissivity and spot false readings from shiny surfaces",
+     "thr-03": "Choose height, angle and time for a thermal flight",
+     "thr-05": "Compare like parts and tell a fault from a normal warm part",
+     "thr-04": "Set the span and level of a thermal picture",
+     "thr-07": "Write a thermal finding with pictures, numbers and limits",
+     "thr-06": "Find a wet roof area and know what proves it"
+    }
+   },
+   {
+    "id": "drone-business",
+    "t": "Quote it, insure it, sign it",
+    "goal": "Take one drone job from the phone call to the paid invoice: scope, checks, cost, price, quote, insurance, agreement, change, bill and taxes.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Answer the phone",
+     "Check before you price",
+     "Whose roof is it?",
+     "Count all the hours",
+     "What one hour in the air costs",
+     "A price that keeps you flying",
+     "A quote with nothing missing",
+     "Which policy pays for the car?",
+     "Read the certificate",
+     "The wind did not sign",
+     "Who owns the pictures?",
+     "One more roof, please",
+     "Send a bill that gets paid",
+     "Money that is not yours"
+    ],
+    "tasks": 14,
+    "skills": {
+     "biz-01": "Write the scope of a drone job from a phone call",
+     "biz-02": "Check that a job is legal, safe and allowed before naming a price",
+     "biz-03": "Work out the cost of a job from hours, travel, gear and yearly bills",
+     "biz-04": "Set a price and write a complete quote",
+     "biz-05": "Tell liability from hull insurance and read a certificate",
+     "biz-06": "Name the lines that a service agreement needs, and handle a change of scope",
+     "biz-07": "Send a complete invoice, keep records and set tax money aside"
     }
    }
   ]
