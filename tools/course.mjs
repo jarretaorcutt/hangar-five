@@ -64,7 +64,13 @@ const TALK = { drones: 'Pick one flight job near you: a roof, a tower, a farm or
   electrical: 'Tell about a time when something electrical did not work. What did you check first? What would you check first now?',
   structures: 'You find a fault in your own work, and nobody else saw it. What do you do, and what does it cost if you say nothing?',
   quality: 'A part is a tiny bit out of tolerance, and the order is late. What do you say to the person who wants to ship it?',
-  aircraft: 'Somebody asks you to sign for work that you did not see. What do you answer?' };
+  aircraft: 'Somebody asks you to sign for work that you did not see. What do you answer?',
+  controls: 'A machine stopped and the line is waiting. Say what you check first, second and third, and why in that order.',
+  machining: 'The first part is good and the tenth part is too big. What changed? Say how you would find out.',
+  robotics: 'A robot takes over a job that a person did by hand. Which new jobs does that make, and which one would you want?',
+  plant: 'A coworker reaches past a guard to clear a jam and it works. What do you say, and when do you say it?',
+  safety: 'Your boss is in a hurry and tells you to skip the lockout this one time. What do you say, word for word?',
+  'site-safety': 'Tell about a building site you have seen. What could have hurt somebody there, and who could have fixed it before work started?' };
 
 // ---------- pages ----------
 const STYLE = 'body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b2127;background:#fff;max-width:46rem;margin:0 auto;padding:1.25rem}h1{font-size:1.7rem;line-height:1.2}h2{font-size:1.2rem;margin-top:1.8rem}img{max-width:100%;height:auto;border-radius:6px}a{color:#0b5fa5}li{margin:.3rem 0}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aab4be;padding:.45rem .6rem;text-align:left;vertical-align:top}';
