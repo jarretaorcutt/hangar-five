@@ -56,7 +56,7 @@ function line({src,skill,where,at,says}={}){
 
 function list(src){
  const ul=el('ul','cite-list');
- for(const [s,at] of known(src)){const li=el('li',s.kind||''),by=[s.by,s.edition,!String(s.edition||'').includes(s.year)&&s.year,!s.url&&s.isbn&&'ISBN '+s.isbn].filter(Boolean).join(', '),kind=s.label?s.label[0].toUpperCase()+s.label.slice(1):KIND[s.kind];
+ for(const [s,at] of known(src)){const li=el('li',s.kind||''),by=[s.by,s.edition,!`${s.by} ${s.edition}`.includes(s.year)&&s.year,!s.url&&s.isbn&&'ISBN '+s.isbn].filter(Boolean).join(', '),kind=s.label?s.label[0].toUpperCase()+s.label.slice(1):KIND[s.kind];
   li.append(s.url?out(s.url,s.title):el('cite','',s.title));if(at)li.append(...whole(', '+T(at)));li.append('. ');if(by)li.append(el('span','by',by+'. '));if(kind)li.append(el('span','kind',T(kind)));ul.append(li)}
  return ul.children.length?ul:null}
 
