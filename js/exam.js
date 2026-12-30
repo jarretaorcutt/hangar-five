@@ -11,7 +11,15 @@ export const fixed = (i) => { const [a, q, o, why, src, no] = Q[i]; return mk(a,
 // ---------- charts ----------
 const BLUE = '#1d4f91', MAG = '#a02a6c', NAMES = ['Dry Creek', 'Sage Valley', 'Mustang', 'Antelope', 'Granite Point', 'Juniper Flat', 'Silver Wash', 'Coyote Springs', 'Alkali Lake', 'Pinyon', 'Red Butte', 'Willow Bend'];
 const ft = n => n.toLocaleString('en-US');
-export function makeChart(kind = pickOne(['D', 'C', 'E', 'G', 'D', 'C'])) {
+/** The parts of a chart that a student must read, as boxes: x, y, width, height. None may cover another. */
+const clear = c => {
+  const { cx, cy, sx, sy, ox, oy, R, kind } = c, f = sx > cx ? -1 : 1, b = [[cx - 92, cy + 18, 184, 54], [cx - 15, cy - 15, 30, 30], [sx - 14, sy - 14, 102, 28], [ox - 12, oy - 28, 72, 42], [(cx > 320 ? 70 : 560) - 36, (cy > 230 ? 90 : 400) - 44, 78, 50]];
+  if (kind === 'C') for (const k of [.62, 1.42]) b.push([cx + f * R * k - 20, cy - R * .5 - 22, 40, 46]);
+  if (kind === 'D') b.push([cx - R * .72 - 17, cy - R * .42 - 17, 34, 30]);
+  return b.every((p, i) => b.every((q, j) => j <= i || p[0] + p[2] <= q[0] || q[0] + q[2] <= p[0] || p[1] + p[3] <= q[1] || q[1] + q[3] <= p[1]));
+};
+export function makeChart(kind) { let c; for (let i = 0; i < 300; i++) { c = drawChart(kind); if (clear(c)) break; } return c; }
+function drawChart(kind = pickOne(['D', 'C', 'E', 'G', 'D', 'C'])) {
   const W = 640, H = 470, nm = kind === 'C' ? 19 : 27, cx = int(230, 400), cy = int(190, 280), [name, n2, town] = shuffle(NAMES);
   const elev = int(38, 52) * 100 + int(0, 9) * 10, top = Math.round((elev + 2500) / 100), cTop = Math.round((elev + 4000) / 100), floor = Math.round((elev + 1300) / 100);
   const tower = kind === 'D' || kind === 'C', col = tower ? BLUE : MAG, ct = `${int(118, 126)}.${pickOne(['1', '25', '4', '55', '7', '85', '9'])}`, ctaf = `12${int(2, 3)}.${pickOne(['0', '05', '075', '7', '725', '8', '95'])}`;
@@ -36,7 +44,7 @@ export function makeChart(kind = pickOne(['D', 'C', 'E', 'G', 'D', 'C'])) {
   const frac = (x, y, a, b) => `<g transform="translate(${x} ${y})" font-size="21" font-weight="700" fill="${MAG}" text-anchor="middle"><rect x="-19" y="-21" width="38" height="44" fill="#ffffff90"/><text y="-3">${a}</text><path d="M-15 1h30" stroke="${MAG}" stroke-width="2.5"/><text y="20">${b}</text></g>`;
   if (kind === 'C') { s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${MAG}" stroke-width="4.5"/><circle cx="${cx}" cy="${cy}" r="${R2}" fill="none" stroke="${MAG}" stroke-width="4.5"/>`; const flip = sx > cx ? -1 : 1; s += frac(cx + flip * R * .62, cy - R * .5, cTop, 'SFC') + frac(cx + flip * R * 1.42, cy - R * .5, cTop, floor); }
   const rot = int(0, 17) * 10; s += `<g transform="translate(${cx} ${cy})"><circle r="14" fill="${col}"/><path d="M0 -10V10" stroke="#fff" stroke-width="4" transform="rotate(${rot})"/>${tower ? '' : ''}</g>`;
-  const ty = cy > 250 ? cy - 66 : cy + 34; s += `<g font-size="17" font-weight="700" fill="${col}" text-anchor="middle" stroke="#e9ecc4" stroke-width="4" paint-order="stroke"><text x="${cx}" y="${ty}">${name.toUpperCase()}</text><text x="${cx}" y="${ty + 17}">${tower ? `CT ${ct} ★ <tspan>${ctaf} Ⓒ</tspan>` : `${ctaf} Ⓒ`}</text><text x="${cx}" y="${ty + 34}">${elev} ${tower ? 'L' : '*L'} ${int(38, 98)}</text></g>`;
+  const ty = cy + 34; s += `<g font-size="17" font-weight="700" fill="${col}" text-anchor="middle" stroke="#e9ecc4" stroke-width="4" paint-order="stroke"><text x="${cx}" y="${ty}">${name.toUpperCase()}</text><text x="${cx}" y="${ty + 17}">${tower ? `CT ${ct} ★ <tspan>${ctaf} Ⓒ</tspan>` : `${ctaf} Ⓒ`}</text><text x="${cx}" y="${ty + 34}">${elev} ${tower ? 'L' : '*L'} ${int(38, 98)}</text></g>`;
   s += `<g transform="translate(${ox} ${oy})" fill="${BLUE}" stroke="none"><path d="${oh >= 1000 ? 'M0 -26L-8 0h4L0 -14 4 0h4z M-9 -20l5 5M9 -20l-5 5' : 'M0 -16L-8 0h4L0 -8 4 0h4z'}" stroke="${BLUE}" stroke-width="1"/><circle r="2.4" cy="0"/><g font-size="17" font-weight="700" stroke="#e9ecc4" stroke-width="4" paint-order="stroke"><text x="13" y="-6">${om}</text><text x="13" y="10" font-weight="500">(${oh})</text></g></g>`;
   const mx = cx > 320 ? 70 : 560, my = cy > 230 ? 90 : 400; s += `<text x="${mx}" y="${my}" font-size="52" font-weight="700" fill="${BLUE}" opacity=".75" text-anchor="middle">${Math.floor(mef / 10)}<tspan font-size="32" dy="-16">${mef % 10}</tspan></text>`;
   s += `<g transform="translate(${sx} ${sy})"><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#fff" stroke-width="10"/><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#d3101a" stroke-width="5.5"/><g font-size="19" font-weight="700" fill="#d3101a" stroke="#fff" stroke-width="5" paint-order="stroke"><text x="16" y="6">Job site</text></g></g></svg>`;

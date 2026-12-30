@@ -1,164 +1,45 @@
 {
  "a": [
   {
-   "q": "About what latitude is Red Butte airport?",
+   "q": "The ground at the job site is about 3,810 feet above sea level. You will fly 300 feet above it. Do you need approval?",
    "o": [
-    "39°24′ north",
-    "39°19′ north",
-    "39°33′ north"
+    "Yes. All of Class C starts at the ground.",
+    "No. The outer ring starts at 5,100 feet above sea level, and you stay below it.",
+    "No. Class C never applies to drones."
    ],
    "not": [
-    "That is about 9 minutes away from the airport. Count one minute for each small tick.",
-    "That is about 14 minutes away from the airport. Count one minute for each small tick.",
-    ""
+    "Only the inner ring, marked SFC, starts at the ground. The job site is in the outer ring.",
+    "",
+    "Class C does apply to drones. Here you are below it, and that is the only reason you need no approval."
    ],
-   "c": 2,
-   "why": "Latitude grows as you go north, which is up. Each small tick on the vertical line is one minute.",
-   "src": "Aeronautical Chart Users’ Guide",
+   "c": 1,
+   "why": "Read the bottom number, 51. That is 5,100 feet above sea level. You would be at about 4,110, which is under the shelf.",
+   "src": "107.41",
    "pic": "a1.webp"
   },
   {
-   "q": "Which frequency do pilots use to talk to each other at Coyote Springs?",
+   "q": "The ground at the job site is about 4,850 feet above sea level. You will fly 300 feet above it. Do you need approval?",
    "o": [
-    "122.2",
-    "122.8",
-    "111.5"
-   ],
-   "not": [
-    "That number is not printed by this airport. Look for the one with the circled C.",
-    "",
-    "That number is not printed by this airport. Look for the one with the circled C."
-   ],
-   "c": 1,
-   "why": "The circled C marks the common traffic advisory frequency, or CTAF.",
-   "src": "AIM 4-1-9",
-   "pic": "a2.webp"
-  },
-  {
-   "q": "What is the top of the tall obstacle, above sea level?",
-   "o": [
-    "6,616 feet",
-    "6,800 feet",
-    "5,843 feet"
-   ],
-   "not": [
-    "You added the two numbers. The top number already includes the height of the ground.",
-    "That comes from the large blue number. It covers the whole block of the chart, not this obstacle.",
-    ""
-   ],
-   "c": 2,
-   "why": "The number on top, 5843, is above sea level. The one in parentheses, 773, is above the ground.",
-   "src": "Aeronautical Chart Users’ Guide",
-   "pic": "a3.webp"
-  },
-  {
-   "q": "The ground at the job site is about 4,310 feet above sea level. You will fly 300 feet above it. Do you need approval?",
-   "o": [
+    "No. The outer ring starts at 6,200 feet above sea level, and you stay below it.",
     "No. Class C never applies to drones.",
-    "No. The outer ring starts at 5,600 feet above sea level, and you stay below it.",
-    "Yes. The outer ring starts at 400 feet above the ground."
+    "Yes. All of Class C starts at the ground."
    ],
    "not": [
+    "",
     "Class C does apply to drones. Here you are below it, and that is the only reason you need no approval.",
-    "",
-    "The ring’s own number gives the bottom: 56, or 5,600 feet above sea level. 400 feet is your height limit."
+    "Only the inner ring, marked SFC, starts at the ground. The job site is in the outer ring."
    ],
-   "c": 1,
-   "why": "Read the bottom number, 56. That is 5,600 feet above sea level. You would be at about 4,610, which is under the shelf.",
+   "c": 0,
+   "why": "Read the bottom number, 62. That is 6,200 feet above sea level. You would be at about 5,150, which is under the shelf.",
    "src": "107.41",
-   "pic": "a4.webp"
-  },
-  {
-   "q": "You will fly at 200 feet above the job site. What airspace is it in, and do you need approval?",
-   "o": [
-    "Class D. Yes, get approval first.",
-    "Class D. No approval below 400 feet.",
-    "Class G. No approval needed."
-   ],
-   "not": [
-    "",
-    "The class is right. But it starts at the ground, so 200 feet is already inside it.",
-    "The job site is inside the airport’s ring, and that airspace starts at the ground. Class G is outside it."
-   ],
-   "c": 0,
-   "why": "The dashed blue circle is Class D. It starts at the ground.",
-   "src": "107.41",
-   "pic": "a5.webp"
-  },
-  {
-   "q": "The tower at Alkali Lake is closed for the night. Which frequency do pilots use to talk to each other?",
-   "o": [
-    "122.95",
-    "122.2",
-    "125.25"
-   ],
-   "not": [
-    "",
-    "That number is not printed by this airport. Look for the one with the circled C.",
-    "That number follows CT. It is the tower’s frequency, and the tower is closed."
-   ],
-   "c": 0,
-   "why": "The circled C marks the common traffic advisory frequency, or CTAF.",
-   "src": "AIM 4-1-9",
-   "pic": "a6.webp"
-  },
-  {
-   "q": "What is the top of the tall obstacle, above sea level?",
-   "o": [
-    "6,152 feet",
-    "7,024 feet",
-    "7,100 feet"
-   ],
-   "not": [
-    "",
-    "You added the two numbers. The top number already includes the height of the ground.",
-    "That comes from the large blue number. It covers the whole block of the chart, not this obstacle."
-   ],
-   "c": 0,
-   "why": "The number on top, 6152, is above sea level. The one in parentheses, 872, is above the ground.",
-   "src": "Aeronautical Chart Users’ Guide",
-   "pic": "a7.webp"
-  },
-  {
-   "q": "You inspect the tall obstacle from 200 feet away. What is the highest you may fly above the ground?",
-   "o": [
-    "5,397 feet",
-    "1,567 feet",
-    "400 feet"
-   ],
-   "not": [
-    "You used the height above sea level. The question asks for height above the ground.",
-    "",
-    "400 feet is the limit away from structures. Within 400 feet of one, you may go 400 feet above its top."
-   ],
-   "c": 1,
-   "why": "The structure is 1167 feet tall. Within 400 feet of it you may go 400 feet above its top: 1167 + 400 = 1,567. Then check the airspace.",
-   "src": "107.51",
-   "pic": "a8.webp"
-  },
-  {
-   "q": "You inspect the tall obstacle from 200 feet away. What is the highest you may fly above the ground?",
-   "o": [
-    "859 feet",
-    "459 feet",
-    "400 feet"
-   ],
-   "not": [
-    "",
-    "That is the top of the obstacle. The rule lets you go 400 feet above it.",
-    "400 feet is the limit away from structures. Within 400 feet of one, you may go 400 feet above its top."
-   ],
-   "c": 0,
-   "why": "The structure is 459 feet tall. Within 400 feet of it you may go 400 feet above its top: 459 + 400 = 859. Then check the airspace.",
-   "src": "107.51",
-   "pic": "a9.webp"
+   "pic": "a2.webp"
   },
   {
    "q": "You will fly at 200 feet above the job site. Do you need approval from air traffic control?",
    "o": [
     "Yes. The magenta shading means approval is needed at any height.",
     "No. It is Class G at that height.",
-    "Yes. It is Class D."
+    "Yes. It is Class E that starts at the ground."
    ],
    "not": [
     "The shading means Class E starts 700 feet above the ground. You stay below it.",
@@ -168,6 +49,125 @@
    "c": 1,
    "why": "The soft magenta band means Class E starts at 700 feet above the ground. Below that, outside the dashed line, is Class G. Still watch for low aircraft.",
    "src": "107.41",
+   "pic": "a3.webp"
+  },
+  {
+   "q": "You will fly at 200 feet above the job site. What airspace is it in, and do you need approval?",
+   "o": [
+    "Class D. Yes, get approval first.",
+    "Class C. Yes, get approval first.",
+    "Class G. No approval needed."
+   ],
+   "not": [
+    "",
+    "You do need approval, but Class C has solid magenta rings. This ring is dashed blue.",
+    "The job site is inside the airport’s ring, and that airspace starts at the ground. Class G is outside it."
+   ],
+   "c": 0,
+   "why": "The dashed blue circle is Class D. It starts at the ground.",
+   "src": "107.41",
+   "pic": "a4.webp"
+  },
+  {
+   "q": "You will fly at 200 feet above the job site. What airspace is it in, and do you need approval?",
+   "o": [
+    "Class C. No approval below 400 feet.",
+    "Class C. Yes, get approval first.",
+    "Class G. No approval needed."
+   ],
+   "not": [
+    "The class is right. But it starts at the ground, so 200 feet is already inside it.",
+    "",
+    "The job site is inside the airport’s ring, and that airspace starts at the ground. Class G is outside it."
+   ],
+   "c": 1,
+   "why": "The inner solid magenta ring is marked SFC, so Class C starts at the ground there.",
+   "src": "107.41",
+   "pic": "a5.webp"
+  },
+  {
+   "q": "The tower at Alkali Lake is closed for the night. Which frequency do pilots use to talk to each other?",
+   "o": [
+    "111.6",
+    "122.2",
+    "123.075"
+   ],
+   "not": [
+    "That number is not printed by this airport. Look for the one with the circled C.",
+    "That number is not printed by this airport. Look for the one with the circled C.",
+    ""
+   ],
+   "c": 2,
+   "why": "The circled C marks the common traffic advisory frequency, or CTAF.",
+   "src": "AIM 4-1-9",
+   "pic": "a6.webp"
+  },
+  {
+   "q": "What is the top of the tall obstacle, above sea level?",
+   "o": [
+    "414 feet",
+    "7,100 feet",
+    "5,624 feet"
+   ],
+   "not": [
+    "That is the number in parentheses. It is the height above the ground.",
+    "That comes from the large blue number. It covers the whole block of the chart, not this obstacle.",
+    ""
+   ],
+   "c": 2,
+   "why": "The number on top, 5624, is above sea level. The one in parentheses, 414, is above the ground.",
+   "src": "Aeronautical Chart Users’ Guide",
+   "pic": "a7.webp"
+  },
+  {
+   "q": "What does the large blue number 6 with a small 0 mean?",
+   "o": [
+    "Class D ends at 6,000 feet",
+    "The runway is 6,000 feet long",
+    "The highest things in this block of the chart are below about 6,000 feet above sea level"
+   ],
+   "not": [
+    "The top of Class D is a small number inside a dashed blue box.",
+    "The runway length is in the small print under the airport’s name.",
+    ""
+   ],
+   "c": 2,
+   "why": "This is the maximum elevation figure. It helps pilots of crewed aircraft clear the land and towers.",
+   "src": "Aeronautical Chart Users’ Guide",
+   "pic": "a8.webp"
+  },
+  {
+   "q": "You will fly at 200 feet above the job site. Do you need approval from air traffic control?",
+   "o": [
+    "No. It is Class G at that height.",
+    "Yes. The magenta shading means approval is needed at any height.",
+    "Yes. It is Class E that starts at the ground."
+   ],
+   "not": [
+    "",
+    "The shading means Class E starts 700 feet above the ground. You stay below it.",
+    "That airspace ends at the dashed line. The job site is outside it."
+   ],
+   "c": 0,
+   "why": "The soft magenta band means Class E starts at 700 feet above the ground. Below that, outside the dashed line, is Class G. Still watch for low aircraft.",
+   "src": "107.41",
+   "pic": "a9.webp"
+  },
+  {
+   "q": "Which frequency do pilots use to talk to each other at Pinyon?",
+   "o": [
+    "122.2",
+    "122.725",
+    "121.5"
+   ],
+   "not": [
+    "That number is not printed by this airport. Look for the one with the circled C.",
+    "",
+    "121.5 is for emergencies. It is not printed by this airport."
+   ],
+   "c": 1,
+   "why": "The circled C marks the common traffic advisory frequency, or CTAF.",
+   "src": "AIM 4-1-9",
    "pic": "a10.webp"
   }
  ],
@@ -190,154 +190,154 @@
    "pic": "b1.webp"
   },
   {
-   "q": "You inspect the tall obstacle from 200 feet away. What is the highest you may fly above the ground?",
+   "q": "The ground at the job site is about 4,240 feet above sea level. You will fly 300 feet above it. Do you need approval?",
    "o": [
-    "5,984 feet",
-    "624 feet",
-    "1,024 feet"
+    "No. Class C never applies to drones.",
+    "Yes. The outer ring starts at 400 feet above the ground.",
+    "No. The outer ring starts at 5,500 feet above sea level, and you stay below it."
    ],
    "not": [
-    "You used the height above sea level. The question asks for height above the ground.",
-    "That is the top of the obstacle. The rule lets you go 400 feet above it.",
+    "Class C does apply to drones. Here you are below it, and that is the only reason you need no approval.",
+    "The ring’s own number gives the bottom: 55, or 5,500 feet above sea level. 400 feet is your height limit.",
     ""
    ],
    "c": 2,
-   "why": "The structure is 624 feet tall. Within 400 feet of it you may go 400 feet above its top: 624 + 400 = 1,024. Then check the airspace.",
-   "src": "107.51",
+   "why": "Read the bottom number, 55. That is 5,500 feet above sea level. You would be at about 4,540, which is under the shelf.",
+   "src": "107.41",
    "pic": "b2.webp"
   },
   {
-   "q": "What does the large blue number 6 with a small 0 mean?",
+   "q": "You will fly at 200 feet above the job site. What airspace is it in, and do you need approval?",
    "o": [
-    "The runway is 6,000 feet long",
-    "Drones may fly up to 600 feet",
-    "The highest things in this block of the chart are below about 6,000 feet above sea level"
+    "Class G. No approval needed.",
+    "Class E that starts at the ground. Yes, get approval first.",
+    "Class E that starts at the ground. No approval below 400 feet."
    ],
    "not": [
-    "The runway length is in the small print under the airport’s name.",
-    "No chart number raises your limit. It is 400 feet above the ground, away from structures.",
-    ""
+    "The job site is inside the airport’s ring, and that airspace starts at the ground. Class G is outside it.",
+    "",
+    "The class is right. But it starts at the ground, so 200 feet is already inside it."
    ],
-   "c": 2,
-   "why": "This is the maximum elevation figure. It helps pilots of crewed aircraft clear the land and towers.",
-   "src": "Aeronautical Chart Users’ Guide",
+   "c": 1,
+   "why": "The dashed magenta circle is Class E down to the ground at an airport. It needs approval, too.",
+   "src": "107.41",
    "pic": "b3.webp"
   },
   {
-   "q": "The ground at the job site is about 4,020 feet above sea level. You will fly 300 feet above it. Do you need approval?",
+   "q": "You inspect the tall obstacle from 200 feet away. What is the highest you may fly above the ground?",
    "o": [
-    "Yes. The outer ring starts at 400 feet above the ground.",
-    "No. The outer ring starts at 5,300 feet above sea level, and you stay below it.",
-    "No. Class C never applies to drones."
+    "1,091 feet",
+    "691 feet",
+    "5,301 feet"
    ],
    "not": [
-    "The ring’s own number gives the bottom: 53, or 5,300 feet above sea level. 400 feet is your height limit.",
     "",
-    "Class C does apply to drones. Here you are below it, and that is the only reason you need no approval."
+    "That is the top of the obstacle. The rule lets you go 400 feet above it.",
+    "You used the height above sea level. The question asks for height above the ground."
    ],
-   "c": 1,
-   "why": "Read the bottom number, 53. That is 5,300 feet above sea level. You would be at about 4,320, which is under the shelf.",
-   "src": "107.41",
+   "c": 0,
+   "why": "The structure is 691 feet tall. Within 400 feet of it you may go 400 feet above its top: 691 + 400 = 1,091. Then check the airspace.",
+   "src": "107.51",
    "pic": "b4.webp"
+  },
+  {
+   "q": "About what latitude is Mustang airport?",
+   "o": [
+    "39°31′ north",
+    "39°17′ north",
+    "39°22′ north"
+   ],
+   "not": [
+    "",
+    "That is about 14 minutes away from the airport. Count one minute for each small tick.",
+    "That is about 9 minutes away from the airport. Count one minute for each small tick."
+   ],
+   "c": 0,
+   "why": "Latitude grows as you go north, which is up. Each small tick on the vertical line is one minute.",
+   "src": "Aeronautical Chart Users’ Guide",
+   "pic": "b5.webp"
   },
   {
    "q": "You will fly at 200 feet above the job site. What airspace is it in, and do you need approval?",
    "o": [
     "Class D. Yes, get approval first.",
-    "Class C. Yes, get approval first.",
-    "Class D. No approval below 400 feet."
+    "Class E that starts at the ground. Yes, get approval first.",
+    "Class E that starts at the ground. No approval below 400 feet."
    ],
    "not": [
+    "You do need approval, but Class D has a dashed blue ring. This ring is dashed magenta.",
     "",
-    "You do need approval, but Class C has solid magenta rings. This ring is dashed blue.",
     "The class is right. But it starts at the ground, so 200 feet is already inside it."
    ],
-   "c": 0,
-   "why": "The dashed blue circle is Class D. It starts at the ground.",
-   "src": "107.41",
-   "pic": "b5.webp"
-  },
-  {
-   "q": "You will fly at 200 feet above the job site. Do you need approval from air traffic control?",
-   "o": [
-    "No. It is Class G at that height.",
-    "Yes. It is Class E that starts at the ground.",
-    "Yes. The magenta shading means approval is needed at any height."
-   ],
-   "not": [
-    "",
-    "That would need a dashed magenta line around the airport. There is none here.",
-    "The shading means Class E starts 700 feet above the ground. You stay below it."
-   ],
-   "c": 0,
-   "why": "The soft magenta band means Class E starts at 700 feet above the ground. Below that, outside the dashed line, is Class G. Still watch for low aircraft.",
+   "c": 1,
+   "why": "The dashed magenta circle is Class E down to the ground at an airport. It needs approval, too.",
    "src": "107.41",
    "pic": "b6.webp"
   },
   {
-   "q": "What does the large blue number 6 with a small 1 mean?",
+   "q": "You will fly at 200 feet above the job site. Do you need approval from air traffic control?",
    "o": [
-    "The runway is 6,100 feet long",
-    "The highest things in this block of the chart are below about 6,100 feet above sea level",
-    "Drones may fly up to 610 feet"
+    "Yes. The magenta shading means approval is needed at any height.",
+    "No. It is Class G at that height.",
+    "Yes. It is Class E that starts at the ground."
    ],
    "not": [
-    "The runway length is in the small print under the airport’s name.",
+    "The shading means Class E starts 700 feet above the ground. You stay below it.",
     "",
-    "No chart number raises your limit. It is 400 feet above the ground, away from structures."
+    "That would need a dashed magenta line around the airport. There is none here."
    ],
    "c": 1,
-   "why": "This is the maximum elevation figure. It helps pilots of crewed aircraft clear the land and towers.",
-   "src": "Aeronautical Chart Users’ Guide",
+   "why": "The soft magenta band means Class E starts at 700 feet above the ground. Below that, outside the dashed line, is Class G. Still watch for low aircraft.",
+   "src": "107.41",
    "pic": "b7.webp"
   },
   {
-   "q": "You inspect the tall obstacle from 200 feet away. What is the highest you may fly above the ground?",
+   "q": "What is the top of the tall obstacle, above sea level?",
    "o": [
-    "881 feet",
-    "5,851 feet",
-    "400 feet"
+    "5,739 feet",
+    "6,948 feet",
+    "6,400 feet"
    ],
    "not": [
     "",
-    "You used the height above sea level. The question asks for height above the ground.",
-    "400 feet is the limit away from structures. Within 400 feet of one, you may go 400 feet above its top."
+    "You added the two numbers. The top number already includes the height of the ground.",
+    "That comes from the large blue number. It covers the whole block of the chart, not this obstacle."
    ],
    "c": 0,
-   "why": "The structure is 481 feet tall. Within 400 feet of it you may go 400 feet above its top: 481 + 400 = 881. Then check the airspace.",
-   "src": "107.51",
+   "why": "The number on top, 5739, is above sea level. The one in parentheses, 1209, is above the ground.",
+   "src": "Aeronautical Chart Users’ Guide",
    "pic": "b8.webp"
   },
   {
-   "q": "You will fly at 200 feet above the job site. What airspace is it in, and do you need approval?",
+   "q": "What does the large blue number 6 with a small 7 mean?",
    "o": [
-    "Class C. Yes, get approval first.",
-    "Class D. Yes, get approval first.",
-    "Class D. No approval below 400 feet."
+    "The highest things in this block of the chart are below about 6,700 feet above sea level",
+    "The runway is 6,700 feet long",
+    "Drones may fly up to 670 feet"
    ],
    "not": [
-    "You do need approval, but Class C has solid magenta rings. This ring is dashed blue.",
     "",
-    "The class is right. But it starts at the ground, so 200 feet is already inside it."
+    "The runway length is in the small print under the airport’s name.",
+    "No chart number raises your limit. It is 400 feet above the ground, away from structures."
    ],
-   "c": 1,
-   "why": "The dashed blue circle is Class D. It starts at the ground.",
-   "src": "107.41",
+   "c": 0,
+   "why": "This is the maximum elevation figure. It helps pilots of crewed aircraft clear the land and towers.",
+   "src": "Aeronautical Chart Users’ Guide",
    "pic": "b9.webp"
   },
   {
-   "q": "The tower at Silver Wash is closed for the night. Which frequency do pilots use to talk to each other?",
+   "q": "The tower at Coyote Springs is closed for the night. Which frequency do pilots use to talk to each other?",
    "o": [
-    "122.25",
-    "122.7",
-    "122.2"
+    "111.8",
+    "120.7",
+    "123.8"
    ],
    "not": [
+    "That number is not printed by this airport. Look for the one with the circled C.",
     "That number follows CT. It is the tower’s frequency, and the tower is closed.",
-    "",
-    "That number is not printed by this airport. Look for the one with the circled C."
+    ""
    ],
-   "c": 1,
+   "c": 2,
    "why": "The circled C marks the common traffic advisory frequency, or CTAF.",
    "src": "AIM 4-1-9",
    "pic": "b10.webp"
