@@ -35,10 +35,16 @@ export class Flight {
     this.wxLab?.forEach(l => l.remove()); this.wxLab = []; const top = wx ? Math.min(400, Math.max(0, wx.base - 500)) / F : 16; w.clouds.visible = !!wx; w.weather(wx ? wx.vis : null);
     if (wx) { const k = Math.max(1, wx.base / 420); w.clouds.scale.setScalar(k); w.clouds.position.y = wx.base / F - 70 * k;
       this.wxLab.push(w.label(new T.Vector3(TOWER[0], 32, TOWER[1]), 'Tower, 300 feet', { cls: 'red' })); if (wx.show) this.wxLab.push(w.label(w.d, wx.vis < 3 ? 'Stay on the ground' : top > .5 ? `Highest you may go: ${Math.round(top * F)} feet` : 'Stay on the ground', { cls: 'sky', dy: 2 })); }
-    let a = .4, y = .4; const go = wx ? (wx.show && wx.vis >= 3 ? top : .4) : 16;
-    this.idleTick = dt => { a += dt * (reduced ? 0 : .035); y += (Math.max(.45, go) - y) * Math.min(1, dt * 1.1); const d = w.d; d.position.set(6, y + Math.sin(a * 24) * .06, 32); d.rotation.set(0, -.3, 0); d.userData.spin(dt, y > .6 || go > 1 ? 40 : 0); w.ring.position.set(6, .12, 32); const R = wx ? 62 : 25; w.camera.position.set(14 + Math.sin(a) * R, wx ? 9 : y + 5, 24 + Math.cos(a) * R); w.camera.lookAt(wx ? 13 : 9, wx ? 20 : y - 1, wx ? 22 : 29); w.light(14, 22); };
+    this.calm = !wx; let a = this.ra ?? .4, y = this.ry ?? .4; const go = wx ? (wx.show && wx.vis >= 3 ? top : .4) : 16;
+    this.idleTick = dt => { a += dt * (reduced ? 0 : .035); y += (Math.max(.45, go) - y) * Math.min(1, dt * 1.1); this.ra = a; this.ry = y; const d = w.d; d.position.set(6, y + Math.sin(a * 24) * .06, 32); d.rotation.set(0, -.3, 0); d.userData.spin(dt, y > .6 || go > 1 ? 40 : 0); w.ring.position.set(6, .12, 32); const R = wx ? 62 : 25; w.camera.position.set(14 + Math.sin(a) * R, wx ? 9 : y + 5, 24 + Math.cos(a) * R); w.camera.lookAt(wx ? 13 : 9, wx ? 20 : y - 1, wx ? 22 : 29); w.light(14, 22); };
   }
-  fair() { const w = this.w; this.idleTick = null; this.wxLab?.forEach(l => l.remove()); this.wxLab = []; w.clouds.position.y = 0; w.clouds.scale.setScalar(1); w.weather(null); }
+  // After the last photo: the drone levels out and holds its place, and the camera goes slowly around it.
+  rest() {
+    const w = this.w, d = w.d, at = this.p.clone(), c = w.camera.position, dx = c.x - at.x, dz = c.z - at.z, y0 = at.y + .15; let a = Math.atan2(dx, dz), R = Math.hypot(dx, dz), up = c.y - at.y, t = 0; const s = Math.sin(this.yaw), k = Math.cos(this.yaw), eye = new T.Vector3(at.x - s * 5, at.y + .2, at.z - k * 5);
+    this.idleTick = dt => { t += dt; const e = Math.min(1, dt * 1.2); a += dt * (reduced ? 0 : .12 * Math.min(1, t / 2)); R += (8.5 - R) * e; up += (3 - up) * e; eye.lerp(at, e); d.rotation.x *= 1 - e; d.rotation.z *= 1 - e; d.position.y = y0 + Math.sin(t * 1.3) * .06; d.userData.spin(dt, 40);
+      w.camera.position.set(at.x + Math.sin(a) * R, Math.max(1, at.y + up), at.z + Math.cos(a) * R); w.camera.lookAt(eye); };
+  }
+  fair() { const w = this.w; this.calm = false; this.idleTick = null; this.wxLab?.forEach(l => l.remove()); this.wxLab = []; w.clouds.position.y = 0; w.clouds.scale.setScalar(1); w.weather(null); }
   approve() { this.approved = true; good(); }
   limit() {
     const p = this.p, m = this.m; let L = 400; const dT = Math.hypot(p.x - TOWER[0], p.z - TOWER[1]) * F; if (dT < 400) L = 700; const dH = Math.max(0, Math.hypot(p.x - HOSP[0], p.z - HOSP[1]) * F - 60); if (dH < 400) L = Math.max(L, 480);
@@ -73,6 +79,6 @@ export class Flight {
       if (this.heliT < 0 && this.ph >= 2) { this.heliT = 0; w.heli.visible = true; this.onNote(this.vio, 'Helicopter coming from the north at 250 feet. Give way now.'); beep(520, 400, 'square', .04); }
       if (this.heliT >= 0 && w.heli.visible) { this.heliT += dt; const k = this.heliT / 13; w.heli.position.set(lerp(110, 146, k), lerp(26, 15, Math.sin(clamp(k, 0, 1) * PI)), lerp(-110, 190, k)); w.heli.rotation.y = Math.atan2(36, 300); w.heli.rotation.x = .1; const near = w.heli.position.distanceTo(p) * F; if (near < 420 && alt > 50) this.flag('heli', `You were ${Math.round(near)} feet from the helicopter and still up high. Get low and move away sooner.`); if (k > 1) { w.heli.visible = false; this.passed = true; } }
     }
-    if (this.ph === w.tg.length && !this.done && !(m.id === 'heli' && w.heli.visible)) { this.done = true; this.on = false; hum.stop(); this.onEnd(m, this.vio, Math.round(this.time)); }
+    if (this.ph === w.tg.length && !this.done && !(m.id === 'heli' && w.heli.visible)) { this.done = true; this.on = false; hum.stop(); this.hPh.b.textContent = `${this.ph}/${w.tg.length}`; this.rest(); this.onEnd(m, this.vio, Math.round(this.time)); }
   }
 }

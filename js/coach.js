@@ -1,5 +1,5 @@
 // Part 107 coach: fly the rules, charts, weather, practice, mock test, class plan.
-import { show, has3d, good, bad, click, shuffle } from './engine.js';
+import { show, current, has3d, good, bad, click, shuffle } from './engine.js';
 import { h, p, btn, link, more, table, bar, state, save, earn, toast, copy, CREDIT } from './ui.js';
 import { chartQ, metarQ, practiceQ, mockTest } from './exam.js';
 import { Q, AREAS } from './questions.js';
@@ -57,7 +57,7 @@ function chart() {
 function wx() {
   const n = h('p', { class: 'small' }), slot = h('div'); const count = () => n.textContent = `${Math.min(S().wx || 0, 10)} of 10 calls right for your passport.`; count();
   add(p('Read the report the way pilots get it. Then make the call. The sky in the scene matches the report.'), n, slot);
-  const sky = (q, s) => { if (has3d()) { flight().scene({ ...q.wx, show: s }); show(F.w); } };
+  const sky = (q, s) => { if (has3d()) { flight().scene({ ...q.wx, show: s }); if (current() !== F.w) show(F.w); } };
   const next = () => { const q = metarQ(); sky(q, false); slot.replaceChildren(ask(q, (ok, nx) => { if (ok && bump('wx') === 10) earn('p-wx', 'Ten weather calls right'); count(); sky(q, true); nx.append(btn('Next report', next, 'go')); })); };
   next(); add(more('How to read a report', table(['Part', 'Example', 'Means'], [['Station', 'KRNO', 'Reno'], ['Time', '051755Z', 'Day 5, 17:55 Zulu'], ['Wind', '24012G20KT', 'From 240 degrees at 12 knots, gusts to 20'], ['Visibility', '10SM', '10 statute miles'], ['Sky', 'BKN035', 'Broken clouds 3,500 feet above the ground'], ['Temperature', '08/M02', '8 degrees, dew point 2 below zero, in Celsius'], ['Pressure', 'A3012', '30.12 inches of mercury']])));
 }
@@ -85,7 +85,7 @@ function mockTab() {
     more('See all questions', h('div', { style: 'display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:8px 0' }, mock.qs.map((_, i) => h('button', { type: 'button', 'aria-label': `Question ${i + 1}${mock.a[i] != null ? ', answered' : ''}${mock.flag[i] ? ', marked' : ''}`, style: `min-height:36px;padding:0;border:2px solid ${mock.flag[i] ? 'var(--tag)' : 'var(--line)'};background:${mock.a[i] != null ? 'var(--wash)' : 'none'};font-weight:${i === mock.i ? 700 : 400}`, onclick: () => move(i) }, i + 1)))),
     h('div', { class: 'row' }, btn(left() ? `Finish with ${left()} blank` : 'Finish and score', finish, left() ? '' : 'go')));
 }
-function finish() { clearInterval(clock); mock.done = true; mock.ok = mock.qs.map((q, i) => mock.a[i] != null && !!q.opts[mock.a[i]].ok); const pc = mock.pc = Math.round(mock.ok.filter(Boolean).length / 60 * 100); mock.qs.forEach((q, i) => { if (q.id && !mock.ok[i]) state.missed[q.id] = (state.missed[q.id] || 0) + 1; }); S().best = Math.max(S().best || 0, pc); save(); pc >= 70 ? (good(), earn('p-mock', `${pc}% on a 60-question practice test`)) : bad(); if (tab === 'mock') draw(); }
+function finish() { clearInterval(clock); mock.done = true; mock.ok = mock.qs.map((q, i) => mock.a[i] != null && !!q.opts[mock.a[i]].ok); const pc = mock.pc = Math.round(mock.ok.filter(Boolean).length / 60 * 100); mock.qs.forEach((q, i) => { if (q.id && !mock.ok[i]) state.missed[q.id] = (state.missed[q.id] || 0) + 1; }); S().best = Math.max(S().best || 0, pc); save(); pc >= 70 ? (good(), earn('p-mock', `${pc}% on a 60-question practice test`)) : bad(); if (tab === 'mock') { draw(); panel.scrollTop = 0; } }
 function results() {
   const r = mock.ok.filter(Boolean).length; add(h('p', { class: 'num' }, `${mock.pc}%`), p(`${r} of 60 right. ${mock.pc >= 70 ? 'That would pass.' : `You need 42. You were ${42 - r} short.`} ${mock.pc >= 70 && mock.pc < 85 ? 'Aim for 85 or better before you pay for the real one.' : ''}`),
     table(['Topic', 'Right'], Object.entries(AREAS).map(([k, [n]]) => { const ix = mock.qs.map((q, i) => i).filter(i => mock.qs[i].a === k); return [n, `${ix.filter(i => mock.ok[i]).length} of ${ix.length}`]; })),
@@ -108,10 +108,11 @@ function cohort() {
     h('div', { class: 'note' }, h('b', {}, 'Watch the January dates'), p('No one can book or take an FAA knowledge test on January 23, 24 or 25, 2027. A new booking system opens January 26. Tests already booked will carry over.'), link(SRC.atca[0], SRC.atca[1])),
     h('p', {}, link(SRC.faa[0], SRC.faa[1])), h('div', { class: 'row' }, btn('Copy the plan', () => copy(`Hangar Five. ${CREDIT}.\n\n` + COHORT.map((c, i) => `Week ${i + 1}: ${c[0]}\n- In class: ${c[1]}\n- On the site: ${c[2]}\n- Hands-on: ${c[3]}\n- Group: ${c[4]}`).join('\n\n'))), h('a', { href: '#teach' }, 'More teaching plans')), h('p', { class: 'small' }, `Test facts checked ${CHECKED}.`));
 }
-const scenery = () => { if (has3d()) { flight().fair(); F.scene(); show(F.w); } };
+/** The quiet site behind the text. It keeps going from one question to the next and never starts over. */
+const scenery = () => { if (!has3d() || (F?.calm && current() === F.w)) return; flight().fair(); F.scene(); if (current() !== F.w) show(F.w); };
 const RUN = { fly, chart, wx, practice, mock: mockTab, cohort };
 function draw() {
-  clearInterval(clock); if (F) { F.on = false; F.idleTick = null; } hud.replaceChildren(); body = h('div', {}); const y = panel.scrollTop;
+  clearInterval(clock); if (F) F.on = false; hud.replaceChildren(); body = h('div', {}); const y = panel.scrollTop;
   panel.replaceChildren(h('h2', {}, 'Drone pilot test'), p('The FAA Part 107 certificate lets you fly for pay. This coach gets you ready for the test.'), h('div', { class: 'tabs', role: 'tablist' }, TABS.map(([k, n]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), onclick: () => go(k) }, n))), body);
   RUN[tab](); panel.scrollTop = y;
 }

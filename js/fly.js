@@ -10,10 +10,14 @@ const legs = $$('.leg[data-part]'), score = $('.score'), pin = $('.pin'), end = 
 const opening = new Map();
 function scan(leg) {
   if (leg.classList.contains('got')) return; leg.classList.add('got'); got++; const s = holo.of($('.stage', leg)); if (still) { s.x = .85; holo.wake(); } else opening.set(s, 0);
-  score.dataset.n = got; score.textContent = got < legs.length ? `${got} of ${legs.length} scanned` : 'All scanned. Your swarm is complete.'; const b = $('[data-scan]', leg), mine = document.activeElement === b; b.textContent = 'Scanned'; if (mine) $('a', leg).focus({ preventScroll: true }); b.disabled = true;
+  score.dataset.n = got; const all = got === legs.length, go = all ? 'See your swarm' : 'Next hologram'; score.textContent = all ? `All ${got} scanned. ${go}` : `${got} of ${legs.length} scanned. ${go}`; for (const l of legs) if (l.classList.contains('got')) $('[data-scan]', l).textContent = go;
   if (wing) { wing.join(); wing.burst(48); } if (got === legs.length) end.classList.add('full');
 }
-for (const leg of legs) $('[data-scan]', leg).onclick = () => { if (wing && !still) { const r = $('.stage', leg).getBoundingClientRect(); wing.to(r.left + r.width / 2, r.top + r.height / 2, 1.2); setTimeout(() => scan(leg), 650); } else scan(leg); };
+// After a scan the same button, and the count at the bottom, lead to the next hologram that is still waiting.
+function onward(i) { const l = [...legs.slice(i + 1), ...legs.slice(0, i + 1)].find(x => !x.classList.contains('got')) || end; l.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }
+const here = () => legs.reduce((b, l, i) => { const d = Math.abs(l.getBoundingClientRect().top); return d < b[1] ? [i, d] : b; }, [0, 1e9])[0];
+score.onclick = () => onward(here()); new IntersectionObserver(L => score.classList.toggle('home', L.at(-1).isIntersecting), { threshold: .4 }).observe(end);
+for (const [i, leg] of legs.entries()) $('[data-scan]', leg).onclick = () => { if (leg.classList.contains('got')) return onward(i); if (wing && !still) { const r = $('.stage', leg).getBoundingClientRect(); wing.to(r.left + r.width / 2, r.top + r.height / 2, 1.2); setTimeout(() => scan(leg), 650); } else scan(leg); };
 
 // ---------- the drone ----------
 let wing = null;
