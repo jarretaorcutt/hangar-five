@@ -1,0 +1,5 @@
+/* The lesson page inside the phone: the lesson itself and nothing of the website around it. */
+.in-phone body>header,.in-phone body>footer,.in-phone .read-on,.in-phone .skip,.in-phone .crumbs{display:none!important}
+.in-phone:not(.reading) .lesson main>*:not(.play){display:none!important}
+.in-phone.text-only .play{display:none!important}
+.in-phone .was-link{color:inherit;text-decoration:none;cursor:default}
