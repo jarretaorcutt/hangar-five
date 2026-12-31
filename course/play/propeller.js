@@ -95,7 +95,7 @@ Rig.lesson({
   scene:{read:[]},start:at('balance',{n:0}),view:look(1.6,3.6,0,0,6,10.8),
   slide:{ask:'Add washers until the propeller stays level.',label:'Washers',min:0,max:7,step:1,from:0,digits:0,unit:'',best:4,on:v=>H.weights(v),goal:v=>v===4?true:v===0?'':v<4?'The same side is still up. Is it light or heavy?':'Now that side hangs down. What did you add too much of?'},
   async play(c){H.weights(4);c.tell('Level, and it stays. Now stand it up and check again.');await c.wait(1500);await c.go(2600,t=>H.tilt(90*ease(t)));c.tell('Straight up, and it stays there too.');await c.wait(1900);await c.go(1700,t=>H.tilt(90-90*ease(t)))},
-  why:'<p>A balanced propeller <b>stays in any position</b> you put it in. Check a two-blade propeller level and straight up, then swap the blades and check straight up again. This is <b>static balance</b>.</p><p>Weights go only where the maker says, and only as many as the maker allows. Write the work in the propeller logbook.</p>'},
+  why:'<p>A balanced propeller <b>stays in any position</b> you put it in. Check a two-blade propeller straight up, then level, then straight up again with the blades swapped. This is <b>static balance</b>.</p><p>Weights go only where the maker says, and only as many as the maker allows. Write the work in the propeller logbook.</p>'},
 
  {title:'It hit the ground',say:'<p>A wheel dropped into a ditch, and the propeller struck the ground. The engine stopped in less than one turn. That is called <b>sudden stoppage</b>.</p><p>The owner says: "Put on a new propeller. The engine runs fine."</p>',
   scene:{read:[]},start:at('engine',{bent:true,angle:20}),view:look(1.0,4.3,-.9,58,7,13.6),
