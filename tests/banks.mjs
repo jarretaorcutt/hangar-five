@@ -6,6 +6,8 @@ import path from 'node:path';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BANKS=[
  {file:'exam/general.js',id:'general',min:200,max:215,pick:60,minutes:120,pass:70,areas:12},
+ {file:'exam/powerplant.js',id:'powerplant',min:200,max:230,pick:100,minutes:120,pass:70,areas:13},
+ {file:'exam/airframe.js',id:'airframe',min:200,max:300,pick:100,minutes:120,pass:70,areas:15},
  {file:'exam/shop-ready.js',id:'shop-ready',min:100,max:110,pick:40,minutes:60,pass:80,areas:7},
  {file:'exam/osha-10-construction.js',id:'osha-10-construction',min:50,max:120,pick:20,minutes:30,pass:70,areas:8},
  {file:'exam/osha-10-general-industry.js',id:'osha-10-general-industry',min:40,max:90,pick:20,minutes:30,pass:70,areas:6},
@@ -47,7 +49,7 @@ for(const b of BANKS){
 
  for(const [id,s] of Object.entries(SOURCES)){
   for(const k of ['title','short','by'])bad(filled(s[k]),`source ${id}: ${k} is empty`);
-  if('year' in s||!b.id.startsWith('osha'))bad(Number.isInteger(s.year)&&s.year>1950&&s.year<=new Date().getFullYear(),`source ${id}: year ${s.year}`);
+  if('year' in s||!/^osha|^airframe|^powerplant/.test(b.id))bad(Number.isInteger(s.year)&&s.year>1950&&s.year<=new Date().getFullYear(),`source ${id}: year ${s.year}`);
   bad(/^https:\/\/\S+$/.test(s.url||''),`source ${id}: url`);
  }
 
