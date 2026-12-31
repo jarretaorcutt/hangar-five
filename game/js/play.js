@@ -115,7 +115,7 @@
 
   /* ---------- the runner ---------- */
   function play(i) {
-    var me = ++run; here = null; walking = false; if (GAME_PHONES.up) return; $('#title').hidden = true; $('#hud').hidden = false; document.body.classList.add('playing');
+    var me = ++run; here = null; walking = false; if (GAME_PHONES.up) return; S.clean(); $('#title').hidden = true; $('#hud').hidden = false; document.body.classList.add('playing');
     while (i < beats.length && beats[i].on && beats[i].on !== R().way) i++;
     if (i >= beats.length) return; var b = beats[i]; R().at = i; G.put(); clock(); $('#scene-name').textContent = b.scene.title; GAME.beat = b; GAME.at = i;
     var kind = Object.keys(DO).filter(function (k) { return b[k] !== undefined && b[k] !== false && (k !== 'ask' || Array.isArray(b.a)) && (k !== 'turn' || b.turn === true); }), k = kind.indexOf('do') >= 0 ? 'do' : kind.indexOf('hunt') >= 0 ? 'hunt' : kind.indexOf('badge') >= 0 ? 'badge' : kind.indexOf('entry') >= 0 ? 'entry' : kind.indexOf('turn') >= 0 ? 'turn' : kind[0];
@@ -132,7 +132,7 @@
   function fill(e, kids) { e.replaceChildren.apply(e, kids.filter(Boolean)); }
   function start(i) { play(i); }
   function menu() {
-    var m = $('#menu'), open = m.hidden; if (!open) { m.hidden = true; m.replaceChildren(); return; } var s = G.set, back = document.activeElement;
+    var m = $('#options'), open = m.hidden; if (!open) { m.hidden = true; m.replaceChildren(); return; } var s = G.set, back = document.activeElement;
     function tog(t, note, list, key, f) { return h('div', { class: 'g-pick', role: 'group', 'aria-label': t }, h('h3', {}, t), note ? h('p', { class: 'small' }, note) : null, h('div', { class: 'g-row' }, list.map(function (o) { return btn(o[1], function (e) { s[key] = o[0]; G.put(); [].forEach.call(e.target.parentNode.children, function (c) { c.setAttribute('aria-pressed', String(c === e.target)); }); if (f) f(); }, 'small', { 'aria-pressed': String(s[key] === o[0]), 'data-set': key + '-' + o[0] }); }))); }
     function close() { m.hidden = true; m.replaceChildren(); if (back && back.isConnected) UI.focus(back); }
     var erase = btn('Erase my progress', function () { if (!erase.sure) { erase.sure = true; erase.textContent = 'Press again to erase everything'; return; } run++; G.erase(); location.reload(); }, 'warn', { 'data-erase': '' });
@@ -151,11 +151,11 @@
     box.replaceChildren(h('div', { class: 'g-sheet' }, h('h2', {}, 'This device cannot show the 3D picture'), h('p', {}, 'The game needs a part of the browser called WebGL2, and this browser does not have it. A newer browser on this device can fix that.'), h('p', {}, 'You can still learn the same work. Here are the three lessons of level one as text.'), h('div', { class: 'g-row' }, Object.keys(L.lessons).map(function (s) { return btn(L.lessons[s], function () { page.replaceChildren(h('iframe', { title: 'Written lesson: ' + L.lessons[s], src: 'lesson.html?l=' + s + '&read' + (w.GAME_OLD ? '&old' : '') })); }, 'go', { 'data-read': s }); }))), page);
   }
   w.GAME = { beats: beats, play: play, at: 0, beat: null, title: title, get run() { return R(); }, stage: S };
-  w.GAME_WALKING = function () { return walking && $('#menu').hidden && !GAME_PHONES.up; };
-  w.GAME_MENU = menu; w.GAME_BACK = function () { if (!$('#menu').hidden) menu(); else if (GAME_PHONES.up) GAME_PHONES.back(); };
+  w.GAME_WALKING = function () { return walking && $('#options').hidden && !GAME_PHONES.up; };
+  w.GAME_MENU = menu; w.GAME_BACK = function () { if (!$('#options').hidden) menu(); else if (GAME_PHONES.up) GAME_PHONES.back(); };
   $('#phone-btn').addEventListener('click', pocket); $('#menu-btn').addEventListener('click', menu);
   S.foot = function () { w.GAME_SOUND('tick'); };
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#menu').hidden) menu(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#options').hidden) menu(); });
   addEventListener('pointerdown', function once() { removeEventListener('pointerdown', once); sound(); });
   letters(); document.documentElement.classList.toggle('simple', S.simple);
   if (!GAME_3D()) no3d(); else title(); w.GAME_READY = true;

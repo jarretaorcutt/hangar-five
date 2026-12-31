@@ -35,7 +35,7 @@
     card: function (b, parts) {
       var c = $('#card'); c.hidden = false; document.body.classList.add('has-card');
       var note = h('p', { class: 'g-note', role: 'status', hidden: true }), body = h('div', { class: 'g-do' }, parts || []);
-      c.replaceChildren(h('h2', { tabindex: '-1' }, b.title), h('p', {}, UI.name(b.text || '')), b.ask ? h('p', { class: 'g-ask' }, b.ask) : null, body, note);
+      c.replaceChildren(h('h2', { tabindex: '-1' }, b.title), h('p', {}, UI.name(b.text || '')), b.ask ? h('p', { class: 'g-ask' }, b.ask) : '', body, note);
       return {
         body: body, wrong: function (t) { note.hidden = false; note.className = 'g-note no'; note.textContent = t; w.GAME_SOUND('bad'); },
         /** Done right. Resolves when the player goes on. */

@@ -452,8 +452,9 @@ class Player:
         self.page.goto(BASE + 'game/for-reviewers.html')
         self.page.wait_for_function('window.GAME_REVIEW')
         text = self.page.locator('main').inner_text().replace('\u2019', "'")
+        plain = lambda w: w.replace('\u2019', "'").replace('{name}', 'Sam').replace('{guess}', '(the number the player set)')
         words = self.page.evaluate('''()=>{const l=[],go=v=>{if(typeof v==='string'){if(/ /.test(v)&&v.length>12)l.push(v)}else if(v&&typeof v==='object')Object.values(v).forEach(go)};go(GAME_LEVEL.scenes);return l}''')
-        lost = [w for w in words if w.replace('\u2019', "'") not in text]
+        lost = [w for w in words if plain(w) not in text]
         assert not lost, ('not on the page for reviewers', lost[:5])
         broken = self.page.evaluate('[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)')
         assert not broken, broken

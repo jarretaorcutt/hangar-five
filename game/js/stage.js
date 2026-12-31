@@ -23,7 +23,7 @@
       S.rig = rig; S.closed = false; Rig.current = { rig: rig }; S.hands = Rig.hands(rig); S.gears = {}; if (S.simple && !/[?&]rigq=/.test(location.search)) rig.level = -1;
       rig.on('frame', function (dt) { if (S.mode === 'walk' && S.walk) { var busy = S.walk.tick(dt || .001); if (busy) rig.wake(220); else pose(S.walk.eye); } });
       rig.on('lost', function () { UI.toast('The picture stopped. It comes back in a moment.'); });
-      return Promise.resolve();
+      return window.GAME_OLD ? new Promise(function (ok) { setTimeout(ok, 320); }) : Promise.resolve();   // an old browser measures the room a little later
     },
     /** Take the whole picture away and give the memory back. */
     close: function () {
@@ -48,7 +48,7 @@
       rig.wake(600);
     },
     /** Does Marlow stand close enough to look at? */
-    near: function (at, lead) { var a = S.hangar.spots[at].stand, b = S.hangar.lead(lead); return b && Math.hypot(a[0] - b[0], a[1] - b[2]) < 30; },
+    near: function (at, lead) { var a = S.hangar.spots[at].stand, b = S.hangar.lead(lead); return b && Math.hypot(a[0] - b[0], a[1] - b[2]) < 16; },
     /** Look at Marlow, or at a point. */
     face: function (p) { if (S.walk && p) S.walk.put({ x: S.walk.body.x, z: S.walk.body.z, look: p }); },
 
