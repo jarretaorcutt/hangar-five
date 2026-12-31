@@ -61,8 +61,9 @@
     [-18, 18].forEach(function (x) { flat(x, 0, .3, 54); }); [-26, 27].forEach(function (z) { flat(0, z, 36, .3); });
 
     /* ---------- the aircraft ---------- */
-    var pl = k.at(0, 0, 0, PI); G.airplane(pl, { cowl: false, color: WHITE, band: ['paint', { color: '#3a464f', coat: [.7, .12] }] }); engine(pl.at(0, 4.25, -9.1));
-    [-1, 1].forEach(function (s) { pl.print(3.5, 1.02, s * (H.FUSE.f ? H.FUSE.f(5.6, 2) + .06 : 1.1), 4.72, 5.6, [0, s * PI / 2 + (s > 0 ? .115 : -.115), 0], function (g, W, HH) { g.fillStyle = '#dfe5e8'; g.fillRect(0, 0, W, HH); H.write(g, 'H5-03', W / 2, HH / 2, HH * .84, '#12181d', { max: W * .94 }); }, { key: 'reg2' }); });
+    var pl = k.at(0, 0, 0, PI), print = pl.print; pl.print = function () { };   // the sign of the engine's airplane says something else and leans the wrong way
+    G.airplane(pl, { cowl: false, color: WHITE, band: ['paint', { color: '#3a464f', coat: [.7, .12] }] }); pl.print = print; engine(pl.at(0, 4.25, -9.1));
+    [-1, 1].forEach(function (s) { pl.print(3.5, 1.02, s * (H.FUSE.f ? H.FUSE.f(5.6, 2) + .035 : 1.1), 4.72, 5.6, [0, s * PI / 2 + (s > 0 ? -.115 : .115), 0], function (g, W, HH) { g.fillStyle = '#dfe5e8'; g.fillRect(0, 0, W, HH); H.write(g, 'H5-03', W / 2, HH / 2, HH * .84, '#12181d', { max: W * .94 }); }, { key: 'reg2' }); });
     near(0, 1, 3.8, 24, 6); near(0, 11.4, 2.6, 4, 6); near(-4.2, 1.8, 1, 1.7, 2); near(4.2, 1.8, 1, 1.7, 2); near(0, -11, 11, 4, 5);
     /* panel 12: an open hole under the left wing, and the steps to it. With the nose this way the left wing is on your right. */
     var hole = new THREE.Mesh(hold(new THREE.PlaneGeometry(2.6, 1.3)), hold(new THREE.MeshBasicMaterial({ color: '#04070a' }))); hole.rotation.x = PI / 2; hole.position.set(9.6, 6.62, 2.4); root.add(hole);

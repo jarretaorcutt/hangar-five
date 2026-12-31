@@ -18,7 +18,7 @@
     },
     badge: function (b, i) { return show(function () { hangar(placeAt(i), []); }, S.mode !== 'walk').then(function () { return badge(b); }); },
     walk: function (b, i) {
-      var p = placeAt(i); return show(function () { hangar(p, [{ id: 'goal', spot: b.walk, name: b.goal, verb: b.verb, use: function () { here && here(); } }]); S.hangar.goal(b.walk); }, S.mode !== 'walk').then(function () {
+      var p = placeAt(i); return show(function () { hangar(p, [{ id: 'goal', spot: b.walk, name: b.goal, verb: b.verb, use: function () { here && here(); } }]); S.hangar.goal(b.walk); var to = S.hangar.spots[b.walk].stand; S.face([to[0], 4.6, to[1]]); }, S.mode !== 'walk').then(function () {
         return new Promise(function (ok) { here = function () { here = null; setTimeout(ok, 350); }; go(b.goal, function () { S.walk.use('goal'); }, 'Take me there'); });
       }).then(function () { walking = false; S.hangar.goal(null); S.at = b.walk; });
     },
@@ -119,7 +119,7 @@
     while (i < beats.length && beats[i].on && beats[i].on !== R().way) i++;
     if (i >= beats.length) return; var b = beats[i]; R().at = i; G.put(); clock(); $('#scene-name').textContent = b.scene.title; GAME.beat = b; GAME.at = i;
     var kind = Object.keys(DO).filter(function (k) { return b[k] !== undefined && b[k] !== false && (k !== 'ask' || Array.isArray(b.a)) && (k !== 'turn' || b.turn === true); }), k = kind.indexOf('do') >= 0 ? 'do' : kind.indexOf('hunt') >= 0 ? 'hunt' : kind.indexOf('badge') >= 0 ? 'badge' : kind.indexOf('entry') >= 0 ? 'entry' : kind.indexOf('turn') >= 0 ? 'turn' : kind[0];
-    DO[k](b, i).then(function () { if (me !== run) return; R().clock += b.min || 0; R().at = i + 1; G.put(); play(i + 1); }).catch(function (e) { if (e === STOP) return; if (e && e.message === 'no3d') return no3d(); console.error(e); UI.toast('Something went wrong. Press Menu and then Start this part again.'); });
+    DO[k](b, i).then(function () { if (me !== run) return; R().clock += 2 * (b.min || 0); R().at = i + 1; G.put(); play(i + 1); }).catch(function (e) { if (e === STOP) return; if (e && e.message === 'no3d') return no3d(); console.error(e); UI.toast('Something went wrong. Press Menu and then Start this part again.'); });
   }
   /** The phone from the button at the top. The game stands still and comes back to the same spot. */
   function pocket() { if (GAME_PHONES.up) return; var i = GAME.at, spot; run++; if (S.mode === 'walk' && S.walk) spot = { x: S.walk.body.x, z: S.walk.body.z, yaw: S.walk.body.yaw, pitch: S.walk.body.pitch }; S.clean(); UI.clear(); GAME_PHONES.open().then(function () { if (spot && !S.spot) S.spot = spot; play(i); }); }

@@ -14,7 +14,7 @@
      entry  write the paper
      sign   the lead checks and signs
      pay    the end of the day
-   on  is for a beat that only one way leads to: honest or fake.   min  minutes on the clock.   at  where the player stands.   lead  where Marlow stands.
+   on  is for a beat that only one way leads to: honest or fake.   min  how long it takes: 1 is two minutes on the clock of the game.   at  where the player stands.   lead  where Marlow stands.
    {name} is the name on the badge.
    Designed by Jarret A. Orcutt, instructional designer. */
 (function (w) {
