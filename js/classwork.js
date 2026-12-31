@@ -5,7 +5,7 @@ import { BAYS } from './catalog.js';
 
 export const LESSONS = BAYS.flatMap(b => b.lessons.map(l => ({ ...l, key: l.id, bay: b.n, href: `lessons/${l.id}.html` })));
 /** An exam shows up once its bank is there. The Part 107 test is older than the banks: it keeps one number, the best score. */
-const BANKS = ['shop-ready', 'general'];
+const BANKS = ['shop-ready', 'general', 'osha-10-construction', 'osha-10-general-industry', 'osha-30-construction', 'osha-30-general-industry'];
 export const EXAMS = [{ key: 'x.part107', id: 'part107', t: 'FAA Part 107 practice test', goal: '60 questions. Open the tab Mock test.', bay: 'Exams', href: './#drone-test', areas: {} }];
 await Promise.all(BANKS.map(async id => {
   try { const { EXAM: e } = await import(`../exam/${id}.js`); EXAMS.push({ key: 'x.' + id, id, t: e.title, goal: `${e.pick} questions, ${e.minutes} minutes.`, bay: 'Exams', href: `exam.html?id=${id}`, areas: Object.fromEntries(Object.entries(e.areas).map(([k, a]) => [k, a[0]])) }); } catch { /* not built yet */ }

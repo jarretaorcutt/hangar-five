@@ -1,11 +1,13 @@
 // The exam page: practice with a reason after each answer, or a timed test that tells you at the end. exam.html?id=general
 // The banks are exam/<id>.js. Work is kept in this browser: finished tries in rig/record.js, an open test under hangar-five-exam-<id>.
-const IDS=['shop-ready','general'],id=IDS.find(x=>x===new URLSearchParams(location.search).get('id'))||IDS[0],main=document.getElementById('main'),KEY='hangar-five-exam-'+id;
-const {EXAM,Q,SOURCES}=await import(`../exam/${id}.js`),{BAYS}=await import('./catalog.js'),lessons=Object.fromEntries(BAYS.flatMap(b=>b.lessons.map(l=>[l.id,l.t]))),R=window.Record;
+const IDS=['shop-ready','general','osha-10-construction','osha-10-general-industry','osha-30-construction','osha-30-general-industry'],id=IDS.find(x=>x===new URLSearchParams(location.search).get('id'))||IDS[0],main=document.getElementById('main'),KEY='hangar-five-exam-'+id;
+const {EXAM,Q,SOURCES}=await import(`../exam/${id}.js`),{BAYS}=await import('./catalog.js'),lessons=Object.fromEntries(BAYS.flatMap(b=>b.lessons.map(l=>[l.id,l.t]))),R=window.Record;if(id.startsWith('osha'))document.body.dataset.holo='forklift';
 const h=(tag,o={},...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(o))k.startsWith('on')?e[k]=v:v===true?e.setAttribute(k,''):v!==false&&v!==undefined&&e.setAttribute(k,v);e.append(...kids.flat().filter(x=>x!==null&&x!==undefined&&x!==false));return e};
 const btn=(t,f,c='btn')=>h('button',{type:'button',class:c,onclick:f},t),keep=v=>{try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch{}},open=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},key=i=>Q[i].a+'-'+i;
 /** Questions they missed before come first in practice, then the ones they have not seen. */
+/** The three places in a new order. "Both of them" or "none" comes last. */
+const places=i=>{const o=mix([0,1,2]),end=k=>/^(both|all|none|neither)\b/i.test(Q[i].o[k]);return o.sort((a,b)=>end(a)-end(b))};
 const seen=()=>{const m={};try{for(const t of (R?.tries({kind:'exam',ref:id})||[]).slice().sort((a,b)=>a.n-b.n))for(const x of t.items||[])m[x.id]=x.ok}catch{}return m};
 const draw=(only,practice)=>{const m=practice?seen():{};return Object.entries(EXAM.areas).filter(([a])=>!only||a===only).flatMap(([a,[,n]])=>{const all=mix(Q.map((q,i)=>i).filter(i=>Q[i].a===a)).sort((x,y)=>rank(m,x)-rank(m,y));return all.slice(0,only?Math.min(20,all.length):n)})},rank=(m,i)=>m[key(i)]===false?0:m[key(i)]===undefined?1:2;
 let timer=0,rec=null;
@@ -15,7 +17,7 @@ const back=()=>{const p=new URLSearchParams(location.search);return /^[\w.-]+\.h
 
 function start(){
  const was=open(),best=R?.best?.('exam',id);document.title=`${EXAM.title}: practice exam | Hangar Five`;
- put(h('h1',{tabindex:-1},EXAM.title),h('p',{class:'lead'},EXAM.intro),h('p',{},`This is practice. It does not give you a certificate, and it is not an FAA test.`),
+ put(h('h1',{tabindex:-1},EXAM.title),h('p',{class:'lead'},EXAM.intro),h('p',{},`This is practice. It does not give you a certificate, and it is not ${id.startsWith('osha')?'an OSHA':'an FAA'} test.`),
   best&&best.score!==undefined?h('p',{},`Your best test here: ${best.score} percent.`):null,
   h('div',{class:'row'},was?.pick?.length?btn('Continue your test',()=>test(was),'btn go'):null,btn(was?.pick?.length?'Start a new test':'Take the test',()=>test({pick:mix(draw()),ans:{},flag:{},left:EXAM.minutes*60}),was?.pick?.length?'btn':'btn go'),btn('Practice with reasons',()=>practice(draw(null,true)))),
   h('p',{class:'small'},`The test has ${EXAM.pick} questions and ${EXAM.minutes} minutes. ${EXAM.pass} percent passes. The bank has ${Q.length} questions.`),
@@ -27,14 +29,14 @@ const reason=(q,k)=>h('div',{class:'tell',role:'status'},k===q.c?h('p',{},h('b',
 
 function practice(list){
  list=mix(list);let at=0,right=0;rec=R?.begin({kind:'exam',ref:id,title:EXAM.title+', practice',of:list.length,part:true});
- const show=()=>{const i=list[at],order=mix([0,1,2]),bar=h('div',{class:'qtop'},h('b',{},`Practice ${at+1} of ${list.length}`),h('span',{},EXAM.areas[Q[i].a][0]),h('span',{},`${right} right`)),slot=h('div'),box=h('div');
+ const show=()=>{const i=list[at],order=places(i),bar=h('div',{class:'qtop'},h('b',{},`Practice ${at+1} of ${list.length}`),h('span',{},EXAM.areas[Q[i].a][0]),h('span',{},`${right} right`)),slot=h('div'),box=h('div');
   const chosen=k=>{const ok=k===Q[i].c;right+=ok;rec?.answer({id:key(i),skill:id+'-'+Q[i].a,ok,tries:1,pick:k});box.replaceChildren(card(i,order,k,()=>{},true));slot.replaceChildren(reason(Q[i],k),h('div',{class:'row'},btn(at+1<list.length?'Next question':'Finish',()=>{at++;at<list.length?show():over()},'btn go')));slot.querySelector('button').focus({preventScroll:true});slot.scrollIntoView({block:'nearest'})};
   let pick;const check=btn('Check',()=>pick===undefined?0:chosen(pick),'btn go');check.disabled=true;box.append(card(i,order,undefined,k=>{pick=k;check.disabled=false}));slot.append(h('div',{class:'row'},check));put(bar,box,slot,h('p',{},btn('Stop practicing',over,'btn')))};
  const over=()=>{rec?.end({left:true});put(h('h1',{tabindex:-1},'Practice done'),h('p',{class:'lead'},`${right} right. Questions you missed come back first next time.`),h('div',{class:'row'},btn('Practice again',()=>practice(draw(null,true)),'btn go'),btn('Back to the exam',start)))};
  show()}
 
 function test(s){
- s.order=s.order||s.pick.map(()=>mix([0,1,2]));s.at=s.at||0;const clock=h('b',{'aria-label':'Time left'}),paint=()=>{const m=Math.max(0,s.left);clock.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
+ s.order=s.order||s.pick.map(places);s.at=s.at||0;const clock=h('b',{'aria-label':'Time left'}),paint=()=>{const m=Math.max(0,s.left);clock.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
  const run=()=>{let end=Date.now()+s.left*1000;timer=setInterval(()=>{s.left=Math.round((end-Date.now())/1000);paint();if(s.left%5===0)keep(s);if(s.left<=0)grade(s)},1000)};
  const show=()=>{const i=s.pick[s.at],n=s.pick.length,left=n-Object.keys(s.ans).length;
   put(h('div',{class:'qtop'},h('span',{},`Question ${s.at+1} of ${n}`),h('span',{},`${left} open`),clock),card(i,s.order[s.at],s.ans[s.at],k=>{s.ans[s.at]=k;keep(s);const d=main.querySelectorAll('.dots button')[s.at];d.classList.add('has')}),

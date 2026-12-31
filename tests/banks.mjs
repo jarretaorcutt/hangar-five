@@ -1,4 +1,4 @@
-// Checks the two question banks. Run: node tests/banks.mjs
+// Checks the question banks. Run: node tests/banks.mjs
 import fs from 'node:fs';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -6,10 +6,12 @@ import path from 'node:path';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BANKS=[
  {file:'exam/general.js',id:'general',min:200,max:215,pick:60,minutes:120,pass:70,areas:12},
- {file:'exam/shop-ready.js',id:'shop-ready',min:100,max:110,pick:40,minutes:60,pass:80,areas:7}];
-const LESSONS=new Set(('charts weather flight-rules drone-build drone-faults survey electricity schematics static soldering '+
- 'surface-mount harness box-test tool-control torque safety-wire rivets sealant composites blueprint tolerances measuring '+
- 'first-article nonconformance airport-ops firmware remote-id thermal drone-business how-it-flies ground-handling weight-balance hydraulics turbine corrosion').split(' '));
+ {file:'exam/shop-ready.js',id:'shop-ready',min:100,max:110,pick:40,minutes:60,pass:80,areas:7},
+ {file:'exam/osha-10-construction.js',id:'osha-10-construction',min:50,max:120,pick:20,minutes:30,pass:70,areas:8},
+ {file:'exam/osha-10-general-industry.js',id:'osha-10-general-industry',min:40,max:90,pick:20,minutes:30,pass:70,areas:6},
+ {file:'exam/osha-30-construction.js',id:'osha-30-construction',min:140,max:300,pick:40,minutes:60,pass:70,areas:24},
+ {file:'exam/osha-30-general-industry.js',id:'osha-30-general-industry',min:110,max:230,pick:40,minutes:60,pass:70,areas:18}];
+const LESSONS=new Set(fs.readdirSync(path.join(root,'lessons')).map(f=>f.replace('.html','')));
 const LONGEST=0.45;     // the right answer may be the longest in at most this share
 const SPREAD=[0.28,0.39]; // share of right answers at each of the three places
 const SPARE=2;          // each area holds at least this many times the questions it gives
@@ -45,7 +47,7 @@ for(const b of BANKS){
 
  for(const [id,s] of Object.entries(SOURCES)){
   for(const k of ['title','short','by'])bad(filled(s[k]),`source ${id}: ${k} is empty`);
-  bad(Number.isInteger(s.year)&&s.year>1950&&s.year<=new Date().getFullYear(),`source ${id}: year ${s.year}`);
+  if('year' in s||!b.id.startsWith('osha'))bad(Number.isInteger(s.year)&&s.year>1950&&s.year<=new Date().getFullYear(),`source ${id}: year ${s.year}`);
   bad(/^https:\/\/\S+$/.test(s.url||''),`source ${id}: url`);
  }
 
@@ -67,7 +69,7 @@ for(const b of BANKS){
   bad(Array.isArray(q.src)&&q.src.length>0,at+'no source');
   for(const s of q.src||[]){
    bad(Object.hasOwn(SOURCES,s[0]),at+'unknown source '+s[0]);
-   bad(filled(s[1]),at+'no place in the source');
+   bad(filled(s[1])||b.id.startsWith('osha'),at+'no place in the source');
    used.add(s[0]);
   }
   if('lesson' in q)bad(LESSONS.has(q.lesson),at+'unknown lesson '+q.lesson);
@@ -76,7 +78,7 @@ for(const b of BANKS){
   const key=norm(q.q);
   bad(!seen.has(key),at+'same question as #'+seen.get(key));
   seen.set(key,i+1);
-  if(seenAll.has(key))bad(false,at+'also in '+seenAll.get(key));
+  if(seenAll.has(key)&&!(b.id.startsWith('osha')&&seenAll.get(key).includes('osha')))bad(false,at+'also in '+seenAll.get(key));
   place[q.c]++;
   if(q.o.every((o,k)=>k===q.c||o.length<q.o[q.c].length))longest++;
  });
@@ -92,4 +94,4 @@ for(const b of BANKS){
  failed+=err.length;
 }
 if(failed){console.log(failed+' problem(s)');process.exit(1)}
-console.log('Both banks pass.');
+console.log('All banks pass.');

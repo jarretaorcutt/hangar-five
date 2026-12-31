@@ -52,9 +52,17 @@ def morton(q):
 def octa(n):
     n=n/np.maximum(np.abs(n).sum(1,keepdims=True),1e-6);x,y,z=n.T;w=z<0
     X=np.where(w,(1-np.abs(y))*np.where(x>=0,1,-1),x);Y=np.where(w,(1-np.abs(x))*np.where(y>=0,1,-1),y);return np.stack([X,Y],1)
+MOST=34   # js/holo.js draws this many parts (MAX)
+def fewer(P,ps):
+    "Joins the smallest part to the one nearest to it, until js/holo.js can draw them all."
+    ps=[list(p) for p in ps];P=P.copy();t=P[:,6].astype(np.uint8);pid=(t&127).astype(int);ed=t&128
+    while len(ps)>MOST:
+        s=min(range(len(ps)),key=lambda i:np.prod(np.array(ps[i][3])+.01));c=np.array(ps[s][2]);to=min((i for i in range(len(ps)) if i!=s),key=lambda i:np.linalg.norm(np.maximum(np.abs(np.array(ps[i][2])-c)-np.array(ps[i][3]),0)))
+        pid[pid==s]=to;pid[pid>s]-=1;ps.pop(s)
+    P[:,6]=pid|ed;return P,ps
 tot=[0,0,0]
 for f in sorted(glob.glob(os.path.join(sys.argv[1],'*.json'))):
-    sl=os.path.basename(f)[:-5];r=json.load(open(f));P=np.frombuffer(base64.b64decode(r['d']),'<i2').reshape(-1,7).astype(float);ps=r['parts'];assert len(ps)<=64,f'{sl}: {len(ps)} parts, js/holo.js draws 64. Leave out the * in grab.py';pi=part_of(sl,ps)
+    sl=os.path.basename(f)[:-5];r=json.load(open(f));P=np.frombuffer(base64.b64decode(r['d']),'<i2').reshape(-1,7).astype(float);ps=r['parts'];P,ps=fewer(P,ps) if len(ps)>MOST else (P,ps);pi=part_of(sl,ps)
     # sizes are kept to the middle, so every model fills its frame the same
     ya,ti=VIEW.get(sl,(.25,max(.25,min(.6,r['cam'][1]))));ya=round(ya-r['cam'][0],3);pid0=P[:,6].astype(np.uint8)&127;of=[x[0] for x in pi];F=fit(P[::9,:3]/32000,pid0[::9],of,ya,ti,0)+fit(P[::9,:3]/32000,pid0[::9],of,ya,ti,1)
     for k,(a,b) in enumerate(((0,A),(A,len(P)),(0,CARD))):

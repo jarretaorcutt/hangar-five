@@ -2,7 +2,7 @@
 
 # Hangar Five
 
-**Free 3D training for aerospace and drone jobs, in your browser**
+**Free 3D training for aerospace, manufacturing and drone jobs, in your browser**
 
 Designed by Jarret A. Orcutt, instructional designer
 
@@ -12,7 +12,9 @@ Designed by Jarret A. Orcutt, instructional designer
 
 </div>
 
-Students match a class to a job, do the real tasks by hand in 3D, log their hours, and show an employer what they worked on. 35 lessons, 730 quiz questions and 35 lab sheets. No account, no ads, no cost.
+Students match a class to a job, do the real tasks by hand in 3D, log their hours, and show an employer what they worked on. 94 lessons, each with a quiz and a lab sheet, and 7 practice tests. No account, no ads, no cost.
+
+New: [advanced manufacturing](https://jarretaorcutt.github.io/hangar-five/manufacturing.html) in five pathways, and a [safety center](https://jarretaorcutt.github.io/hangar-five/safety.html) with 33 lessons to get ready for an OSHA 10 or OSHA 30 class. The card comes from a class with an OSHA-authorized trainer.
 
 ## Fly the drone test site
 
@@ -127,7 +129,7 @@ To design a practice exercise for a different field, see Jarret’s [guide to bu
 
 ## Put it in your own course system
 
-The whole course comes in [one free file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge 1.1: 35 lessons, 730 quiz questions with a reason for every wrong choice, 35 lab sheets, 7 practice tests and a teacher guide. `node tools/course.mjs` writes it, and `python tests/course.py` checks it.
+The aerospace and drone course comes in [one free file](https://jarretaorcutt.github.io/hangar-five/course-file.html) for Canvas, Moodle, Blackboard, Brightspace and other systems that read Common Cartridge 1.1: 35 lessons, 730 quiz questions with a reason for every wrong choice, 35 lab sheets, 7 practice tests and a teacher guide. `node tools/course.mjs` writes it, and `python tests/course.py` checks it.
 
 ## License
 

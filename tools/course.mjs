@@ -10,8 +10,10 @@
    Moodle also shows the feedback of every condition with continue="Yes" for all answers, so only the general one has it.
    Designed by Jarret A. Orcutt, instructional designer. */
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import zlib from 'node:zlib'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
-import { BAYS } from '../js/catalog.js'; import { Q as PART107, AREAS } from '../js/questions.js'; import * as General from '../exam/general.js'; import * as Shop from '../exam/shop-ready.js'; import { WEEKS, POINTS, OUTCOMES, CHECKS, LOG, ROOM } from './drone-course.mjs';
+import { BAYS as EVERY } from '../js/catalog.js'; import { Q as PART107, AREAS } from '../js/questions.js'; import * as General from '../exam/general.js'; import * as Shop from '../exam/shop-ready.js'; import { WEEKS, POINTS, OUTCOMES, CHECKS, LOG, ROOM } from './drone-course.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = 'https://jarretaorcutt.github.io/hangar-five/', CHART = JSON.parse(fs.readFileSync(path.join(root, 'tools/chart-questions.json'), 'utf8'));
+/** This file is the aerospace and drone course. Manufacturing and safety are not in it. */
+const BAYS = EVERY.filter(b => ['drones', 'electrical', 'structures', 'quality', 'aircraft'].includes(b.id));
 const CREDIT = 'Designed by Jarret A. Orcutt, instructional designer', EACH = 10;
 
 /** Questions that only make sense beside the 3D picture or the step before them. They stay in the lesson and out of the quiz. The start of the question is enough. */

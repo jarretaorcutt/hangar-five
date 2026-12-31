@@ -1156,5 +1156,1683 @@ export const BAYS = [
     }
    }
   ]
+ },
+ {
+  "id": "controls",
+  "n": "Controls and power",
+  "d": "Run motors, valves and drives.",
+  "jobs": "Maintenance technician, controls technician, industrial mechanic",
+  "station": "workshop",
+  "lessons": [
+   {
+    "id": "motor-control",
+    "t": "Start a motor safely",
+    "goal": "Start, stop, protect and reverse a three-phase motor, lock it out, and find three common faults.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Two voltages in one box",
+     "Read the nameplate",
+     "Set the overload",
+     "Big contacts and a small one",
+     "Follow the control current",
+     "Let go of the button",
+     "The power comes back",
+     "Slow heat or sudden short",
+     "Make it turn the other way",
+     "Never both at once",
+     "Stopped is not locked out",
+     "Voltage, but no pull",
+     "It hums and does not turn",
+     "Start acts like a jog button"
+    ],
+    "tasks": 14,
+    "skills": {
+     "mtr-01": "Name the parts of a motor starter and say which voltage each one works with",
+     "mtr-02": "Read a motor nameplate and set the overload relay from it",
+     "mtr-03": "Trace a start and stop circuit with a seal-in contact",
+     "mtr-04": "Explain what the overload, the breaker and the fuse each protect",
+     "mtr-05": "Reverse a three-phase motor and interlock its two contactors",
+     "mtr-06": "Lock out a motor circuit and prove that it is dead",
+     "mtr-07": "Find a fault in a motor starter from what it does and what the meter says"
+    }
+   },
+   {
+    "id": "plc",
+    "t": "Read and fix ladder logic",
+    "goal": "Read a ladder program, compare it with the lights on the PLC, and find out if a sensor, a wire, an output or the logic stops the machine.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The wires became a program",
+     "Follow one press",
+     "A bit, not a switch",
+     "The Stop button surprise",
+     "Stay on after START",
+     "In a line or side by side",
+     "Two coils, one address",
+     "Wait before you act",
+     "Three bits of a timer",
+     "Count the boxes",
+     "Fault one: a dark input",
+     "Fault two: an output that lies",
+     "Fault three: read the rung",
+     "A force moves real metal"
+    ],
+    "tasks": 14,
+    "skills": {
+     "plc-01": "Name the parts of a PLC and follow a signal through one scan",
+     "plc-02": "Tell from an input light if an XIC or an XIO is true",
+     "plc-03": "Read a start and stop rung with a seal-in, AND and OR",
+     "plc-05": "Find two coils that write to one address",
+     "plc-04": "Set a timer and a counter and read their bits",
+     "plc-06": "Compare the device, the lights and the bits to find where a signal is lost",
+     "plc-07": "Explain why a program, a STOP button or a force never replaces a lockout"
+    }
+   },
+   {
+    "id": "sensors",
+    "t": "How a machine knows",
+    "goal": "Choose, set, wire and repair the sensors of a production line, and read a 4 to 20 mA signal.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Is it there?",
+     "Metal only",
+     "Set the gap",
+     "On here, off there",
+     "Through the plastic wall",
+     "Three kinds of photo eye",
+     "A shiny surprise",
+     "Choose the right one",
+     "Three wires, one job",
+     "When the wire breaks",
+     "Read 4 to 20 mA",
+     "The lamp is on, the input is dark",
+     "Clean first, then aim",
+     "Not an ordinary sensor"
+    ],
+    "tasks": 14,
+    "skills": {
+     "sns-01": "Tell normally open from normally closed and choose the one that fails safe",
+     "sns-02": "Choose a sensor by the part, the distance and the dirt around it",
+     "sns-03": "Set the gap of a proximity sensor and explain hysteresis",
+     "sns-04": "Name three kinds of photo eye and say what fools each one",
+     "sns-05": "Wire a three-wire sensor and match PNP or NPN to the input",
+     "sns-06": "Scale a 4 to 20 mA signal and tell zero from a broken loop",
+     "sns-07": "Find a sensor fault with its lamp and a meter, and leave safety devices alone"
+    }
+   },
+   {
+    "id": "pneumatics",
+    "t": "Move it with air",
+    "goal": "Clean and set the air of a machine, steer it with a 5/2 valve, clamp a part, find faults, and lock the air out.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Air in a tank",
+     "Build the air unit",
+     "Water in the bowl",
+     "Set the regulator",
+     "Pulling is weaker",
+     "Five ports, two positions",
+     "Read the drawing",
+     "Clamp without a bang",
+     "Who tells the valve?",
+     "The emergency stop",
+     "Follow the hiss",
+     "The valve does not move",
+     "Take the air away"
+    ],
+    "tasks": 13,
+    "skills": {
+     "pnu-01": "Follow the air from the receiver to the machine and put the air unit in order",
+     "pnu-02": "Drain a filter bowl and set a regulator to the machine plate",
+     "pnu-03": "Work out the push and the pull of an air cylinder",
+     "pnu-04": "Name the ports of a 5/2 valve and read its symbol",
+     "pnu-05": "Set the speed of a cylinder and place its sensors",
+     "pnu-07": "Lock out a machine and prove that its air is gone",
+     "pnu-06": "Find a leak, a stuck valve or a wrong pressure in a safe order"
+    }
+   },
+   {
+    "id": "drives",
+    "t": "Belts, chains and straight shafts",
+    "goal": "Set up a belt drive, judge a chain, press a bearing on the right ring, and align a motor with a pump.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Follow the turning",
+     "Choose the big sheave",
+     "A gear in between",
+     "Lock it before you touch it",
+     "Read the grooves",
+     "Line up the sheaves",
+     "Pull the belt tight",
+     "Measure the chain",
+     "Press on the right ring",
+     "Find the soft foot",
+     "Turn it and read the dial",
+     "Shims: half the reading",
+     "Now side to side",
+     "Before you press Start"
+    ],
+    "tasks": 14,
+    "skills": {
+     "drv-01": "Work out speed and direction through belts, gears and chains, and say what happens to the torque",
+     "drv-02": "Lock out a drive before work, and put it back in service with its guards on",
+     "drv-03": "Judge a sheave groove and line up two sheaves with a straightedge",
+     "drv-04": "Set the tension of a V-belt from its span and the force to press it",
+     "drv-05": "Measure chain wear and oil a chain where it counts",
+     "drv-06": "Press and grease a ball bearing without harming it",
+     "drv-07": "Correct a soft foot and align a motor with shims, a dial indicator and jacking bolts"
+    }
+   },
+   {
+    "id": "networks",
+    "t": "Machines that talk",
+    "goal": "Follow a message through the network of a machine, give each device a good address, and find where a dead connection stops.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Follow the news",
+     "A quiet way for the cable",
+     "The round plug and the flat plug",
+     "Read the lights",
+     "An address of its own",
+     "The wrong neighborhood",
+     "What a ping proves",
+     "Two with one address",
+     "Six languages",
+     "Read a register",
+     "When the line goes dead",
+     "A calm screen",
+     "From the bottom up",
+     "Keep strangers out"
+    ],
+    "tasks": 14,
+    "skills": {
+     "net-01": "Name the devices of a machine network and follow a message from the sensor to the screen",
+     "net-02": "Choose the plug and the way for a network cable in a shop",
+     "net-04": "Use link lights and a ping, from the bottom up, to find where a connection stops",
+     "net-03": "Give a device an address that is free and in the right subnet",
+     "net-05": "Match six industrial protocols to their jobs and read a register with its scale",
+     "net-06": "Explain what a machine and its screen must do when the connection dies",
+     "net-07": "Keep a machine network safe with five habits, and know who to call"
+    }
+   }
+  ]
+ },
+ {
+  "id": "machining",
+  "n": "Machine shop and CNC",
+  "d": "Turn, mill and program.",
+  "jobs": "Machinist, CNC operator, CNC programmer",
+  "station": "quality",
+  "lessons": [
+   {
+    "id": "bench-layout",
+    "t": "Lay it out, cut it by hand",
+    "goal": "Take a drawing and a raw bar, and make a small part with layout tools, saw, file, drill press, tap and countersink.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Where do you start?",
+     "Pick a file",
+     "Square means no light",
+     "Scribe a line",
+     "A mark for the drill",
+     "Three teeth in the metal",
+     "Saw beside the line",
+     "Clamp it, or it spins",
+     "How fast?",
+     "The hole before the thread",
+     "The tap feels springy",
+     "Sink the screw head",
+     "Set the grinder",
+     "Does it match the drawing?"
+    ],
+    "tasks": 14,
+    "skills": {
+     "bnc-01": "Choose datum edges, make them square and check them with light",
+     "bnc-03": "Choose a file and a hacksaw blade, and cut to a line without hurting yourself or the part",
+     "bnc-02": "Lay out lines and hole centers with blue, a height gauge and punches",
+     "bnc-04": "Clamp work on a drill press, set the speed and drill a hole safely",
+     "bnc-05": "Find the tap drill size, tap a thread by hand and countersink a hole",
+     "bnc-06": "Check a bench grinder before you switch it on",
+     "bnc-07": "Compare a finished part with its drawing and say if it passes"
+    }
+   },
+   {
+    "id": "lathe",
+    "t": "Turn a part on a lathe",
+    "goal": "Hold a bar in a lathe, set the speed, cut it to size with a shoulder and a thread, and know what went wrong when it does.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Four handwheels",
+     "Before you press start",
+     "How far may it stick out?",
+     "Tool on center",
+     "Set the speed",
+     "Face the end",
+     "A hole from the tailstock",
+     "Hold up the far end",
+     "The dial and the diameter",
+     "Clear the chips",
+     "Measure, then the last cut",
+     "Stop at the shoulder",
+     "Cut the thread",
+     "Three parts, three faults"
+    ],
+    "tasks": 14,
+    "skills": {
+     "lat-01": "Name the parts of a lathe and say what each handwheel moves",
+     "lat-02": "Make a lathe safe before the spindle turns, and clear chips without using your hands",
+     "lat-03": "Hold a bar short in a three-jaw chuck, or support it with a center",
+     "lat-05": "Set a tool on center, face an end and make a hole from the tailstock",
+     "lat-04": "Work out the spindle speed from cutting speed and diameter",
+     "lat-06": "Turn a diameter and a shoulder to size with the dials and a micrometer",
+     "lat-07": "Start a thread with the thread dial and find the cause of taper, chatter and a nub"
+    }
+   },
+   {
+    "id": "mill",
+    "t": "Square it up on a mill",
+    "goal": "Square the head and the vise of a hand mill, square a block, cut a slot, a pocket and a thread to size, and know what went wrong when a cut is bad.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Look before you start it",
+     "Square the head",
+     "Square the vise",
+     "Seat the block",
+     "Four faces, one after another",
+     "Put the cutter in",
+     "Count the turns",
+     "You went too far",
+     "Which way to feed",
+     "A slot to size",
+     "A pocket, not quite deep enough",
+     "Drill for a thread",
+     "Four equal flats",
+     "What went wrong?"
+    ],
+    "tasks": 14,
+    "skills": {
+     "mil-01": "Name the parts of a knee mill and make it safe before the spindle turns",
+     "mil-02": "Square the head and the vise with an indicator",
+     "mil-03": "Seat a part on parallels and square a block, face by face",
+     "mil-04": "Choose a cutter, a holder and the right direction of feed",
+     "mil-05": "Move an exact distance by counting turns, and take up the backlash",
+     "mil-06": "Cut a slot, a pocket and a threaded hole to size with rough and finish cuts",
+     "mil-07": "Divide a circle with an index crank and find the cause of a bad cut"
+    }
+   },
+   {
+    "id": "metals",
+    "t": "Know your metal",
+    "goal": "Tell metals apart, read their marks and papers, see what a pull test and heat do to them, and take a true hardness reading.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Same size, other weight",
+     "Try a magnet",
+     "Read the sparks",
+     "Read the stamp",
+     "Bar and paper",
+     "Pull it apart",
+     "Past the critical point",
+     "Out of the furnace",
+     "Take the glass out of it",
+     "Three ways to cool",
+     "Hard skin, tough heart",
+     "Where to press",
+     "Small load, then big load",
+     "Where the crack starts"
+    ],
+    "tasks": 14,
+    "skills": {
+     "met-01": "Sort common metals by weight, magnet and spark, and say what each test cannot prove",
+     "met-02": "Read a steel or aluminum number and pick a metal for a job",
+     "met-03": "Match a bar to its mill test report by heat number",
+     "met-04": "Read yield, ultimate strength and break on a pull test",
+     "met-05": "Harden and temper steel by temperature, and say what happens to the grains",
+     "met-06": "Choose between annealing, normalizing, hardening and case hardening",
+     "met-07": "Set up a Rockwell test that gives a true number, and spot a shape that starts cracks"
+    }
+   },
+   {
+    "id": "cnc-mill",
+    "t": "Program a CNC mill",
+    "goal": "Set up a CNC mill, read its program line by line, catch a mistake before it crashes, and correct the first part.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Meet the machine",
+     "Think like the tool",
+     "Two zeros",
+     "Find the edge",
+     "Every tool has a length",
+     "How fast to turn",
+     "How fast to feed",
+     "Put the lines in order",
+     "Around the corner",
+     "Which side of the line?",
+     "Deep enough, not too deep",
+     "Prove it out",
+     "Find the bug",
+     "Measure and correct"
+    ],
+    "tasks": 14,
+    "skills": {
+     "cnm-01": "Name the parts of a CNC mill and stop a move that looks wrong",
+     "cnm-02": "Tell X, Y and Z from the tool’s point of view and set part zero",
+     "cnm-03": "Set and choose the tool length offset for each tool",
+     "cnm-04": "Work out spindle speed and feed for an end mill",
+     "cnm-05": "Read the lines of a simple mill program, with arcs and a drill cycle",
+     "cnm-07": "Use cutter compensation and correct a size with the wear offset",
+     "cnm-06": "Prove out a new program and find a mistake in it"
+    }
+   },
+   {
+    "id": "cnc-lathe",
+    "t": "Set up a CNC lathe",
+    "goal": "Set up a CNC lathe, understand each cycle in its program, and correct the first part.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Meet the machine",
+     "X is a diameter",
+     "Soft jaws, cut to fit",
+     "How hard to squeeze",
+     "Touch off the tool",
+     "The nose is round",
+     "A top limit for the spindle",
+     "Prove it out",
+     "Rough it out",
+     "Feed and finish",
+     "Cut a thread",
+     "Cut it off",
+     "A nest of chips",
+     "Measure and correct"
+    ],
+    "tasks": 14,
+    "skills": {
+     "cnl-01": "Name the parts of a CNC lathe and keep its door switch honest",
+     "cnl-02": "Read X as a diameter and Z from the finished face",
+     "cnl-03": "Bore soft jaws and choose a chuck pressure that holds without bending",
+     "cnl-04": "Touch off a tool and correct a size with X wear",
+     "cnl-05": "Use nose radius compensation and a top spindle limit",
+     "cnl-07": "Prove out a new lathe program step by step",
+     "cnl-06": "Read the roughing, finishing, threading and cut-off lines of a program"
+    }
+   },
+   {
+    "id": "cam",
+    "t": "From model to toolpath",
+    "goal": "Turn a solid model into a safe toolpath: plan the setup, pick tools, set the cuts, find the crash on the screen and read the posted program.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Model against drawing",
+     "Change one number",
+     "What can the tool reach?",
+     "A tool that fits",
+     "The order of the work",
+     "The way down",
+     "How far to the side",
+     "How deep at once",
+     "Simulate: will it crash?",
+     "Which way around?",
+     "Ridges on the slope",
+     "Fly high enough",
+     "Read what the post wrote",
+     "A new revision"
+    ],
+    "tasks": 14,
+    "skills": {
+     "cam-01": "Check a model against its drawing and change it by its main sizes",
+     "cam-02": "Plan a setup: stock, program zero and the faces a tool can reach",
+     "cam-03": "Choose a cutter that fits the inside corner and reaches the floor",
+     "cam-04": "Put operations in order, and choose a safe way in and the cutting direction",
+     "cam-05": "Set stepover and stepdown from load, time and surface",
+     "cam-06": "Find a crash in the simulation and set safe heights",
+     "cam-07": "Read a posted program and keep drawing, program and setup sheet at one revision"
+    }
+   }
+  ]
+ },
+ {
+  "id": "robotics",
+  "n": "Robots and vision",
+  "d": "Teach robots and cameras.",
+  "jobs": "Robotics technician, machine vision technician",
+  "station": "workshop",
+  "lessons": [
+   {
+    "id": "robot-arm",
+    "t": "Jog and teach a robot arm",
+    "goal": "Enter a robot cell safely, jog and teach a six-axis robot in slow mode, and recover it after a stop.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Meet the six joints",
+     "The way into the cell",
+     "Slow it down first",
+     "Three positions, one is safe to move",
+     "Jog one joint",
+     "Straight lines need a frame",
+     "Tell it how long the tool is",
+     "How much can it carry?",
+     "Choose the gripper",
+     "Teach the point above",
+     "Two ways from A to B",
+     "When the wrist lines up",
+     "After a stop",
+     "Before your hands go in"
+    ],
+    "tasks": 14,
+    "skills": {
+     "rob-01": "Name the six joints of a robot arm and say what each one moves",
+     "rob-02": "Enter a robot cell the right way and say what stops the robot",
+     "rob-03": "Use the mode key, the enabling switch and the emergency stop on a pendant",
+     "rob-04": "Jog a robot in joint mode and in a straight line in the right frame",
+     "rob-05": "Check the tool center point, the payload and the gripper before a job",
+     "rob-06": "Teach a pick with an approach point and choose joint or linear moves",
+     "rob-07": "Recover a robot after a stop, and lock it out before repair"
+    }
+   },
+   {
+    "id": "robot-program",
+    "t": "Program a pick and place",
+    "goal": "Write, connect, test and hand over a pick and place program that waits for real signals and fills a tray.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Read the program",
+     "The order of one pick",
+     "Cut the corner",
+     "Do not guess the time",
+     "Shake hands with the PLC",
+     "One signal is missing",
+     "Check every wire first",
+     "One corner fills the tray",
+     "When the gripper is empty",
+     "Tell it what it carries",
+     "The first run",
+     "Find the slow line",
+     "Home, and start again",
+     "For the next person"
+    ],
+    "tasks": 14,
+    "skills": {
+     "rbp-01": "Read a robot program line by line and put the lines of a pick and place in order",
+     "rbp-02": "Choose a full stop or a blend for each point and check what the blend cuts off",
+     "rbp-03": "Connect a robot and a PLC with signals, and find the one that is missing",
+     "rbp-04": "Fill a tray from one taught corner with a counter and offsets",
+     "rbp-05": "Handle an empty gripper and set the payload in a program",
+     "rbp-06": "Test a new program in safe steps and bring the robot home after a stop",
+     "rbp-07": "Shorten the cycle time and hand the program over with a backup and a note"
+    }
+   },
+   {
+    "id": "robot-cell",
+    "t": "Plan a robot cell",
+    "goal": "Plan a robot cell for a lathe, from the job and the numbers to the guards and the acceptance test.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Is this a job for a robot?",
+     "Beat the clock",
+     "Which robot?",
+     "Reach is more than distance",
+     "What falls when the air is gone?",
+     "How big are the cups?",
+     "How do the parts come in?",
+     "One round at the lathe",
+     "How far away is the light curtain?",
+     "A place to be trapped",
+     "Where does the reset button go?",
+     "Lock every energy",
+     "What the computer did not see",
+     "Is the cell ready?"
+    ],
+    "tasks": 14,
+    "skills": {
+     "cel-01": "Judge if a job fits a robot and work out the time that each part may take",
+     "cel-02": "Choose a robot by payload and place it so that it reaches every point with the right wrist angle",
+     "cel-03": "Choose a gripper, size a vacuum cup, and say what happens when air or power is lost",
+     "cel-04": "Plan how parts come in and the order of one round of machine tending",
+     "cel-05": "Place a light curtain, a fence and a reset button, and find places where a person can be trapped",
+     "cel-06": "Plan lockout points for every energy and hoses that do not twist or rub",
+     "cel-07": "Correct a simulated cell with real measurements and plan its acceptance test"
+    }
+   },
+   {
+    "id": "cobot",
+    "t": "Work next to a robot",
+    "goal": "Judge a robot that works beside people, set and lock its limits, and prove that it stops.",
+    "time": "About 20 minutes",
+    "steps": [
+     "What makes this robot dangerous?",
+     "Four ways to share the work",
+     "Risk assessment, step by step",
+     "Free to move, or trapped?",
+     "Make the tool round",
+     "Slow it down until the bump is soft",
+     "Keep it away from the head",
+     "Faster needs more room",
+     "Teach a point by hand",
+     "Where may the tool point?",
+     "The last thing before you leave",
+     "Prove that it stops",
+     "It stopped by itself. Why?",
+     "The right job for a cobot"
+    ],
+    "tasks": 14,
+    "skills": {
+     "cob-01": "Judge a whole robot application: tool, part, place and people, not only the arm",
+     "cob-02": "Choose among the four ways for a person and a robot to share a space",
+     "cob-03": "Put the steps of a risk assessment in order and use them on one task",
+     "cob-04": "Tell a passing bump from clamping, and make a contact softer",
+     "cob-07": "Set, lock and test the limits, and recover after a protective stop",
+     "cob-05": "Explain why a faster robot needs a larger safe distance",
+     "cob-06": "Lead a robot by hand to teach a point"
+    }
+   },
+   {
+    "id": "vision",
+    "t": "Teach a camera to inspect",
+    "goal": "Set up a camera station on a conveyor, prove that it catches bad parts, and find the cause when rejects go up.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Four parts of one station",
+     "How many pixels on the scratch?",
+     "Make it sharp",
+     "Freeze a moving part",
+     "Three jobs, three lights",
+     "Keep the sun out",
+     "The right moment",
+     "Find it first",
+     "Black or white",
+     "From pixels to inches",
+     "Where is the limit?",
+     "Did it really leave?",
+     "Rejects go up",
+     "When a model learns"
+    ],
+    "tasks": 14,
+    "skills": {
+     "vis-01": "Name the parts of a camera station and choose jobs that suit it",
+     "vis-02": "Work out how many pixels lie across the smallest defect",
+     "vis-03": "Set focus, exposure and trigger so that a moving part is sharp and whole in the picture",
+     "vis-04": "Choose the light that shows a scratch, an edge or a code, and block the light from the room",
+     "vis-05": "Find a part, set a threshold and calibrate pixels to inches",
+     "vis-06": "Set a pass and fail limit with known good and known bad parts, and test a trained model fairly",
+     "vis-07": "Prove that rejects leave the line, and find the cause when rejects go up"
+    }
+   },
+   {
+    "id": "scan-3d",
+    "t": "Scan a part into the computer",
+    "goal": "Choose the right tool, set up a scanner, scan a part from every side, and compare it with its design without fooling yourself.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Three tools, one tight bore",
+     "How light finds a height",
+     "Three words people mix up",
+     "Before the first scan",
+     "What the scanner cannot read",
+     "Stick on the last target",
+     "How far away?",
+     "Turn the part",
+     "Join two scans",
+     "What is still missing?",
+     "From points to a model",
+     "Set the color scale",
+     "Best fit or datums?",
+     "May you copy it?"
+    ],
+    "tasks": 14,
+    "skills": {
+     "scn-01": "Choose between a caliper, a coordinate measuring machine and a 3D scanner for a job",
+     "scn-02": "Explain how a scanner finds a point, and tell accuracy, repeatability and resolution apart",
+     "scn-03": "Read the laser label, warm up, calibrate and check a scanner on a known length",
+     "scn-04": "Prepare a part for scanning with a clean, dull surface and well-placed targets",
+     "scn-05": "Scan from the right distance and from every side, join the scans, and say what was not seen",
+     "scn-06": "Turn a scan into a model without inventing data or design sizes",
+     "scn-07": "Compare a scan with a design using the right limits and datums, and report it honestly"
+    }
+   },
+   {
+    "id": "vision-guided",
+    "t": "Let the robot see",
+    "goal": "Choose, calibrate, check and repair a camera that tells a robot where the parts are, on a table, in a bin and on a belt.",
+    "time": "About 20 minutes",
+    "steps": [
+     "A fixture or a camera?",
+     "On a post or on the wrist?",
+     "The chain of frames",
+     "Show it the dots",
+     "Check it with a pointer",
+     "X, Y and turn",
+     "The height trap",
+     "The grip turns with the part",
+     "How sure is it?",
+     "Which one first?",
+     "Hit a moving part",
+     "Nothing found",
+     "The picks drift off",
+     "Who protects you?"
+    ],
+    "tasks": 14,
+    "skills": {
+     "vgr-01": "Choose between a fixture and a camera, and between a camera on a post and on the wrist",
+     "vgr-02": "Calibrate a camera to a robot with poses that differ, and check the error with a pointer",
+     "vgr-03": "Read X, Y and turn from a picture and place the grip relative to the part",
+     "vgr-04": "Correct the place of a tall part for the height that a 2D camera does not see",
+     "vgr-05": "Set a score limit and choose which part in a bin the robot can take first",
+     "vgr-06": "Work out with an encoder where a part on a moving belt will be",
+     "vgr-07": "Find out why picks fail, save the evidence, and know what protects people"
+    }
+   }
+  ]
+ },
+ {
+  "id": "plant",
+  "n": "The plant floor",
+  "d": "Work safe, keep it running.",
+  "jobs": "Production technician, quality technician, maintenance technician",
+  "station": "hangar",
+  "lessons": [
+   {
+    "id": "maintenance",
+    "t": "Fix it before it breaks",
+    "goal": "Find a bad bearing early, plan the repair, fix the cause and hand the machine back with a good record.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Wait, or look ahead",
+     "Read the work order",
+     "Eyes before tools",
+     "Heat without touching",
+     "Put the sensor where it counts",
+     "Which sign comes first",
+     "Draw the line",
+     "Pick the day",
+     "Make it dead",
+     "Open the cause",
+     "Ask why until it ends",
+     "The right grease, the right amount",
+     "Hand it back",
+     "Cut the search in half"
+    ],
+    "tasks": 14,
+    "skills": {
+     "mnt-01": "Choose between reactive, preventive and predictive maintenance for a machine",
+     "mnt-02": "Read a work order and write a record the next shift can use",
+     "mnt-03": "Check a running machine by eye, ear, heat and vibration without touching it",
+     "mnt-04": "Set a baseline and an alert line, read a trend and pick the repair day",
+     "mnt-05": "Make a pump safe to open, and hand it back safely",
+     "mnt-06": "Find the root cause of a failure and change the work so that it does not return",
+     "mnt-07": "Give a bearing the right amount of the right grease",
+     "mnt-08": "Find a fault by splitting the system in half and changing one thing at a time"
+    }
+   },
+   {
+    "id": "line",
+    "t": "Keep the line moving",
+    "goal": "Follow a part through a line, set the takt, find the bottleneck, and help the line with cards, 5S, the stop cord, a quick changeover and a good handover.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Follow one lantern",
+     "The beat of the line",
+     "Find the slow station",
+     "Where does help count?",
+     "Wait for the card",
+     "One at a time",
+     "A bench you can trust",
+     "Read the work instruction",
+     "Stop the line",
+     "Only one way in",
+     "Change over fast",
+     "Seven wastes on one floor",
+     "One shift in one number",
+     "Hand it over"
+    ],
+    "tasks": 14,
+    "skills": {
+     "lin-01": "Follow a part through a line and compare each cycle time with the takt time",
+     "lin-02": "Find the bottleneck of a line and say what a faster station would change",
+     "lin-03": "Explain pull with a kanban card and why one-piece flow is sooner done than a batch",
+     "lin-04": "Keep a bench in order with 5S and work to a written work instruction",
+     "lin-05": "Stop the line for a bad part and error-proof a simple fixture",
+     "lin-06": "Name the seven wastes and plan a changeover with a short stop",
+     "lin-07": "Work out the OEE of a shift and hand the line over to the next one"
+    }
+   },
+   {
+    "id": "spc",
+    "t": "Catch it before it goes bad",
+    "goal": "Measure parts from a running lathe, keep an X-bar and R chart, catch a drift before a bad part is made, and find its cause.",
+    "time": "About 20 minutes",
+    "steps": [
+     "No two are the same",
+     "Pick five the right way",
+     "One dot for five parts",
+     "Where the limits come from",
+     "Two kinds of limits",
+     "Hands off",
+     "Read the signals",
+     "Run the line",
+     "Stop the machine",
+     "Hold the parts",
+     "Find what changed",
+     "Ask why again",
+     "Wide enough and centered",
+     "A sample is a risk"
+    ],
+    "tasks": 14,
+    "skills": {
+     "spc-01": "Tell common cause variation from a special cause",
+     "spc-02": "Take a subgroup of five and work out its average and range",
+     "spc-03": "Work out control limits and keep them apart from the tolerance",
+     "spc-04": "Read an X-bar and R chart and act only on a signal",
+     "spc-05": "Stop, hold and sort the parts since the last good check",
+     "spc-06": "Trace a signal to its cause and keep it from coming back",
+     "spc-07": "Explain Cp, Cpk and the risk in a sampling plan"
+    }
+   },
+   {
+    "id": "tracking",
+    "t": "Every part has a history",
+    "goal": "Mark, scan and record parts, then use the record to find a bad lot and keep the recall small.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The batch and the one",
+     "Find a code that fits",
+     "Leave it some room",
+     "One number that checks the rest",
+     "A phone can read it",
+     "Where the hammer may hit",
+     "Radio does not like metal",
+     "Four scans before the press",
+     "The station says no",
+     "Take the right tube",
+     "Mistakes stay visible",
+     "Search backward",
+     "Search forward",
+     "Two parts, one number"
+    ],
+    "tasks": 14,
+    "skills": {
+     "trk-01": "Tell a lot number from a serial number and say what each one finds",
+     "trk-02": "Choose a code that fits, give it a clear zone and work out its check digit",
+     "trk-03": "Judge a mark, and choose a place on a part where a mark does no harm",
+     "trk-04": "Put an RFID tag where the gate can read it, and keep the wrong pallet out",
+     "trk-05": "Record a step at a station honestly, and correct a mistake without hiding it",
+     "trk-06": "Pick the right material by date and status, and keep held material apart",
+     "trk-07": "Trace a failure back to its lot, find each unit with that lot, and spot a mark that does not fit its record"
+    }
+   },
+   {
+    "id": "digital-twin",
+    "t": "Try it on the model first",
+    "goal": "Know what a digital twin is, build trust in a simulation, use it to choose a change, and bring the change to the real machine safely.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Which one is the twin?",
+     "One clear question",
+     "What to leave out",
+     "Measure again and again",
+     "Why the average lies",
+     "Stops and repairs",
+     "Room to wait",
+     "Where does room help?",
+     "One run is not an answer",
+     "Let it warm up",
+     "Check before you trust",
+     "One change at a time",
+     "The two disagree",
+     "From the model to the machine"
+    ],
+    "tasks": 14,
+    "skills": {
+     "twn-01": "Tell a drawing, a model, a simulation and a digital twin apart",
+     "twn-02": "Turn a wish into one clear question, and choose what the model needs for it",
+     "twn-03": "Collect times that vary and explain why an average is not enough",
+     "twn-04": "Work out how much of the time a machine is ready, and say where a buffer helps",
+     "twn-05": "Read a set of runs: average, range and warm-up",
+     "twn-06": "Check a model with your own sums and with the real line before you compare changes",
+     "twn-07": "Find out why a twin and its machine disagree, and bring a tested change to the machine safely"
+    }
+   },
+   {
+    "id": "design-to-make",
+    "t": "Design it so it can be made",
+    "goal": "Turn a costly product into a good one: fewer parts, honest tolerances, the right process for the number, and a change order that everybody can follow.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Where does the money go?",
+     "Must it be its own part?",
+     "How tight is tight enough?",
+     "Stack them up",
+     "Which one do you change?",
+     "Use what is on the shelf",
+     "Too close to the bend",
+     "Ribs, not lumps",
+     "Will it leave the mold?",
+     "Which way up on the printer?",
+     "How many will you make?",
+     "Push against the stops",
+     "Drop it in from above",
+     "Change it in the open"
+    ],
+    "tasks": 14,
+    "skills": {
+     "dfm-01": "Find what drives the cost of a product and name the design choice behind it",
+     "dfm-02": "Decide which parts can become one and plan an assembly from above",
+     "dfm-03": "Set a tolerance from the function and add up a tolerance stack two ways",
+     "dfm-04": "Choose standard sizes and place holes in sheet metal with respect to the bend",
+     "dfm-05": "Shape a molded or printed part for its process: even walls, ribs, draft and direction",
+     "dfm-06": "Work out the break-even number between two processes",
+     "dfm-07": "Locate and clamp a part with 3-2-1, and turn pilot run results into a change order"
+    }
+   }
+  ]
+ },
+ {
+  "id": "safety",
+  "n": "Safety at work",
+  "d": "Know your rights, find the danger, fix it.",
+  "jobs": "Every job in a plant, a shop or a warehouse",
+  "station": "hangar",
+  "lessons": [
+   {
+    "id": "your-rights",
+    "t": "Know your rights",
+    "goal": "Say what your employer has to give you, report a danger or an injury, get your records, and reach OSHA without losing your job for it.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Find the notice",
+     "Whose job is it?",
+     "Something is wrong",
+     "Words you understand",
+     "You got hurt",
+     "Does it go on the log?",
+     "Last year on one page",
+     "The clock is running",
+     "Your own records",
+     "Write to OSHA",
+     "The inspector is here",
+     "They cut your hours"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-01": "Say what your employer owes you, and act when it is missing"
+    }
+   },
+   {
+    "id": "get-out",
+    "t": "When the alarm sounds",
+    "goal": "Find two ways out of any building, tell when one of them is blocked, judge a small fire, and get yourself counted outside.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Two ways out",
+     "Clear the way",
+     "Push and go",
+     "The door that fools you",
+     "Read the plan",
+     "Starve the fire",
+     "Read the letters",
+     "How far to walk?",
+     "Is it ready?",
+     "What do you do first?",
+     "Where do you stand?",
+     "Somebody is missing"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-03": "Find the way out, judge a small fire, and know when to leave"
+    }
+   },
+   {
+    "id": "suit-up",
+    "t": "Suit up",
+    "goal": "Spot what could hurt you in a shop, pick the gear that matches it, check it, and wear it right.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Look before you dress",
+     "Fix it first",
+     "Chips come from the side",
+     "Splash is different",
+     "Which glove?",
+     "How long in the noise?",
+     "Get the plug in",
+     "Before the respirator",
+     "What breaks the seal?",
+     "Look it over",
+     "Who pays?",
+     "The last piece"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-05": "Pick, check and wear the right protective gear for the job"
+    }
+   },
+   {
+    "id": "guards",
+    "t": "Nothing gets past the guard",
+    "goal": "Find the three danger spots on a machine, set a grinder, test a wheel by ear, choose a guard for the people who really stand there, and lead a guard round that ends with a fix.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Where can it bite?",
+     "The gap at the grinder",
+     "Listen to the wheel",
+     "Nine feet up, or five?",
+     "Somebody took it off",
+     "Which guard fits?",
+     "Can a finger reach it?",
+     "The drum that keeps turning",
+     "A gap for a finger",
+     "It walks",
+     "A cloth on the rolls",
+     "Your round"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-28": "Spot a machine that can hurt you and fix the guard first"
+    }
+   },
+   {
+    "id": "lockout",
+    "t": "Nobody can turn it on",
+    "goal": "Find every energy in a machine, lead a lockout in the right order, run a group lock box and a shift change, and say when a lock may be removed by somebody else.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Four ways to get hurt",
+     "Work from the right sheet",
+     "Tell them first",
+     "Five parts, one order",
+     "Locked is not empty",
+     "Try it, then turn it back",
+     "No place for a lock",
+     "Six people, one box",
+     "Three o’clock",
+     "A lock left behind",
+     "Just a minute",
+     "The yearly check"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-27": "Run a lockout from start to finish"
+    }
+   },
+   {
+    "id": "live-parts",
+    "t": "Cords, panels and wet floors",
+    "goal": "Spot damaged cords, bad plugs, wet spots and open panels, keep the space clear, and tell which jobs belong to a qualified person.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Read the cord",
+     "How little is enough?",
+     "Count the pins",
+     "Not a cord for keeps",
+     "Water on the floor",
+     "Three feet, always",
+     "The hole in the cover",
+     "Which breaker?",
+     "Who may open it?",
+     "Lock it out",
+     "Whose lock is it?",
+     "Somebody cannot let go"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-04": "Find what can shock you, and know who may open it"
+    }
+   },
+   {
+    "id": "ladders-and-roofs",
+    "t": "Ladders and roofs",
+    "goal": "Get up to a flat roof, work near its edge and its skylights, and get back down, with the right protection at every step.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Look up first",
+     "Read the ladder",
+     "What is it standing on?",
+     "One out, four up",
+     "Three feet past",
+     "Both hands free",
+     "The floor that is not a floor",
+     "How close is too close?",
+     "Draw the line",
+     "Three feet from the edge",
+     "What could land on somebody?",
+     "The way down"
+    ],
+    "tasks": 12,
+    "skills": {
+     "saf-07": "Climb a ladder, work on a roof, work alone and lift without getting hurt"
+    }
+   },
+   {
+    "id": "forklift",
+    "t": "The truck that tips",
+    "goal": "Decide who may drive, find what is wrong with a truck before it rolls, keep it from tipping, and keep people out of its way.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Who gets the key?",
+     "Walk around it",
+     "Read the plate",
+     "Three points, not four",
+     "Load uphill",
+     "How low can you go?",
+     "You cannot see over it",
+     "Before it drives in",
+     "Stop the truck",
+     "She wants a lift",
+     "While it charges",
+     "The blind corner"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-26": "Keep people and trucks apart, and check a forklift before use"
+    }
+   },
+   {
+    "id": "move-it",
+    "t": "Stacked, strapped, lifted",
+    "goal": "Plan where material is stored, find the real weight of a load, pick gear that can carry it, and lead a lift with nobody in the way.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Clear the aisle",
+     "It moved",
+     "What can this floor hold?",
+     "Away from the hole",
+     "The hidden weight",
+     "One of three slings",
+     "Flat legs pull harder",
+     "Measure the link",
+     "Where does it balance?",
+     "Before you cut the strap",
+     "Send the scrap down",
+     "Lead the lift"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-22": "Store and move materials so nothing falls on anyone"
+    }
+   },
+   {
+    "id": "body-work",
+    "t": "Your back is not a crane",
+    "goal": "Find the reach, the bend, the twist and the shaking in a job, and change the job so it is easier on the body.",
+    "time": "About 20 minutes",
+    "steps": [
+     "What hurts later",
+     "Bring it close",
+     "Between knee and shoulder",
+     "Turn your feet",
+     "Two people or a cart?",
+     "Overhead all day",
+     "The tool that shakes",
+     "Raise the bench",
+     "Off your knees",
+     "Numb fingers",
+     "Touch it once",
+     "Rebuild one job"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-23": "Change the job so it does not wear out the body"
+    }
+   },
+   {
+    "id": "whats-in-the-bottle",
+    "t": "What is in the bottle?",
+    "goal": "Read the label on a chemical, find what you need on its data sheet, and know what to do when it spills.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The bottle with no name",
+     "How bad is it?",
+     "Eight pictures",
+     "You fill a bottle",
+     "The sheet behind the label",
+     "What do you wear?",
+     "Where are the sheets?",
+     "Two that must not meet",
+     "How it gets in",
+     "A new drum",
+     "Something spills",
+     "Make the label"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-06": "Read a chemical label and a safety data sheet, and act on them"
+    }
+   },
+   {
+    "id": "hazmat",
+    "t": "Gas, acid, fire",
+    "goal": "Store fuel, gas and acid so they stay apart and stay put, and keep your crew out of a leak that is not their job.",
+    "time": "About 20 minutes",
+    "steps": [
+     "It lights in the cold",
+     "Where the vapor goes",
+     "Pour without a spark",
+     "The can somebody “improved”",
+     "How full may the cabinet be?",
+     "Acid goes into the water",
+     "Four moves before it rolls",
+     "Bad neighbors",
+     "Count the empty ones too",
+     "“I can just roll it over”",
+     "Upwind and uphill",
+     "Your Friday check"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-30": "Store fuel, gas and acid so they stay apart and stay put"
+    }
+   },
+   {
+    "id": "hot-work",
+    "t": "Sparks travel",
+    "goal": "Plan a hot job from the first look to the last minute of the fire watch, and say no when something is missing.",
+    "time": "About 20 minutes",
+    "steps": [
+     "How far do sparks go?",
+     "The other side of the wall",
+     "Move it, or cover it",
+     "Before you sign",
+     "The watch after the work",
+     "Where the cylinders wait",
+     "Which hose is done?",
+     "Find the leak",
+     "Pull it away from the face",
+     "Somebody smells something",
+     "The drum that was empty",
+     "Above the ceiling"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-25": "Plan hot work so nothing burns and nobody breathes it"
+    }
+   },
+   {
+    "id": "tight-space",
+    "t": "Before you climb in",
+    "goal": "Tell a confined space from any other, know when it needs a permit, and keep people out until the air, the pipes and the rescue are ready.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Three signs",
+     "Does it need a permit?",
+     "The sign on the hole",
+     "Test before you open",
+     "Which line first?",
+     "Where does the blower stand?",
+     "The number that says no",
+     "Close the pipe, twice",
+     "Three jobs at one hole",
+     "Nobody answers",
+     "Before you sign",
+     "Close it down"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-24": "Tell when a tight space needs a permit, and stop a deadly entry"
+    }
+   },
+   {
+    "id": "air-and-noise",
+    "t": "How much is too much?",
+    "goal": "Read an air report or a noise number, say if it is too much, and pick a fix that helps everybody.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Four kinds of trouble",
+     "What gets through the filter?",
+     "Where does the pump go?",
+     "Average or ceiling?",
+     "Eight hours, one number",
+     "Your nose is no meter",
+     "Where does the hood go?",
+     "Where does the bad air go?",
+     "85 and 90",
+     "The law and the advice",
+     "The result comes back",
+     "You pick the fix"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-31": "Read an air or noise result and pick the right control"
+    }
+   },
+   {
+    "id": "blood",
+    "t": "Treat it all as if",
+    "goal": "Tell who the blood rule covers, take off gloves without touching the dirty side, get needles and glass into the right box, clean up a spill in the right order, and lead somebody through the first hour after contact.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Does the rule cover you?",
+     "Whose blood is it?",
+     "Off without touching",
+     "Above the ceiling",
+     "How full is full?",
+     "A spot on the floor",
+     "Broken glass",
+     "What goes in the red bag?",
+     "The free shot",
+     "It got in your eye",
+     "The plan on the shelf",
+     "Ready for the next one"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-29": "Handle blood at work without catching anything"
+    }
+   },
+   {
+    "id": "lead-learn",
+    "t": "It almost happened",
+    "goal": "Make a near miss safe, find the cause, fix it so it stays fixed, and know who has to be told.",
+    "time": "About 20 minutes",
+    "steps": [
+     "It missed everybody",
+     "Who has to be told?",
+     "Gone in ten minutes",
+     "Ask, do not blame",
+     "Keep asking why",
+     "“Be more careful”",
+     "Is it a work injury?",
+     "The wrist",
+     "A prize for silence",
+     "Two out of forty",
+     "Tell the crew",
+     "Make it easy"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-21": "Look into a near miss and fix the cause"
+    }
+   },
+   {
+    "id": "lead-plan",
+    "t": "Find it before it finds you",
+    "goal": "Walk a job before the crew comes, rank what you find, pick the strongest fix that works, and make sure it gets done.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The 6:30 walk",
+     "Which one first?",
+     "Five kinds of fix",
+     "The best one that fits",
+     "One job, four steps",
+     "Who can say stop?",
+     "Two crews, one hall",
+     "Five minutes at seven",
+     "Somebody says no",
+     "Who, by when, who checks?",
+     "When it goes on paper",
+     "Tomorrow at 6:30"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-20": "Find hazards before the work starts and pick the best fix"
+    }
+   }
+  ]
+ },
+ {
+  "id": "site-safety",
+  "n": "Construction safety",
+  "d": "Falls, power, trenches and lifts on a building site.",
+  "jobs": "Every job on a building site",
+  "station": "hangar",
+  "lessons": [
+   {
+    "id": "con-falls",
+    "t": "Six feet up",
+    "goal": "Walk a building site, find the places where someone could fall, and say what has to be there before anyone works.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Three ways to stop a fall",
+     "The number to know",
+     "Set the rail",
+     "The hole in the floor",
+     "The window that needs a rail",
+     "Check it before you wear it",
+     "Where the hook goes",
+     "What do you tie to?",
+     "How much room is below?",
+     "Look over the scaffold",
+     "The ladder that ends too soon",
+     "After the fall"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-11": "Find where you can fall on a building site, and pick what stops it"
+    }
+   },
+   {
+    "id": "con-shock",
+    "t": "Find the power first",
+    "goal": "Find the power on a building site, keep your distance from it, and use outlets and cords that will not hurt you.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Look up, then look down",
+     "Is that line dead?",
+     "How far does the crane stay?",
+     "Three ladders",
+     "A place for the scaffold",
+     "The boom is on the wire",
+     "Outlets on a post",
+     "Press the button first",
+     "The other way: test the cords",
+     "Five cords, one is right",
+     "Before the bucket goes in",
+     "Off, and it stays off"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-12": "Keep yourself, your ladder and your machine away from the power on a building site"
+    }
+   },
+   {
+    "id": "con-struck",
+    "t": "Heads up",
+    "goal": "Spot what can swing, fall, roll or fly on a site, and find the place to stand and walk where it cannot reach you.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Four ways to get hit",
+     "Under the hook",
+     "Check the sling",
+     "Hold it from far away",
+     "The alarm is dead",
+     "Where the driver sees you",
+     "Be seen",
+     "Stop it at the edge",
+     "What will roll, what will topple?",
+     "Turn the guard",
+     "Turn the air down",
+     "Cross the truck road"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-13": "Stay out of the path of loads, trucks and things that fly"
+    }
+   },
+   {
+    "id": "con-caught",
+    "t": "Nothing under, nothing between",
+    "goal": "Tell when a trench, a machine, a raised load or a new wall can trap you, and what has to be in place before you go near.",
+    "time": "About 20 minutes",
+    "steps": [
+     "What does dirt weigh?",
+     "How deep is too deep?",
+     "Slope it, shore it, shield it",
+     "The way out",
+     "Where does the dirt go?",
+     "Who says it is safe today?",
+     "The ground tells you",
+     "Air you cannot trust",
+     "The machine that swings",
+     "Under something held up",
+     "What can grab you",
+     "A wall that is not done"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-14": "Know when a trench, a machine or a load can trap you, and keep out"
+    }
+   },
+   {
+    "id": "con-gear",
+    "t": "Dressed for the site",
+    "goal": "Get dressed for a building site: match the gear to the danger, check it, make sure it fits, and know who pays.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Before the gate",
+     "It has to fit",
+     "Look inside the hat",
+     "The letter in the hat",
+     "Three jobs for your eyes",
+     "Which shade?",
+     "When the glove is the danger",
+     "Who buys what?",
+     "Cotton is not a plug",
+     "Who can wear the mask today?",
+     "Your own gear",
+     "Dress for the roof"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-15": "Pick the right gear for a building site, and check that it fits"
+    }
+   },
+   {
+    "id": "con-dust",
+    "t": "What you breathe and hear",
+    "goal": "Spot dust, old insulation, old paint, noise, heat and exhaust on a site, and pick the fix that works at the source.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The dust you cannot see",
+     "Wet or dry?",
+     "Catch it at the wheel",
+     "How fast is the day full?",
+     "Clean up without a cloud",
+     "What the boss owes you",
+     "Do not touch it yet",
+     "Leave the lead at work",
+     "Noise adds up",
+     "First day in the heat",
+     "Exhaust drifts in",
+     "Best fix first"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-16": "Spot the site hazards that hurt you slowly, and turn them down"
+    }
+   },
+   {
+    "id": "con-stairs",
+    "t": "Every way up",
+    "goal": "Look at any way up on a building site, say if it is good enough for your crew, and plan a better one if it is not.",
+    "time": "About 20 minutes",
+    "steps": [
+     "How high is that door?",
+     "One ladder for 27 people",
+     "Which stair needs rails?",
+     "A rail your hand can find",
+     "Pans with nothing in them",
+     "The step that feels wrong",
+     "A stepladder is not a wall ladder",
+     "The highest step",
+     "Nail up a ladder",
+     "The broken rung",
+     "A ladder behind a door",
+     "Monday’s way up"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-32": "Pick, set and check stairs and ladders on a site"
+    }
+   },
+   {
+    "id": "con-scaffold",
+    "t": "Who built this?",
+    "goal": "Look over a scaffold from the ground up, say yes or no, and name the rule behind it.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Four tags, one yes",
+     "How much brick goes up?",
+     "The end that tips",
+     "Fill the frame",
+     "The side with no rail",
+     "Four ways up",
+     "When does it need the wall?",
+     "Rails, harness, or both?",
+     "Nobody rides",
+     "Your own line",
+     "“I don’t want to go up”",
+     "Feet on the floor"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-33": "Tell a scaffold you can climb from one you cannot"
+    }
+   },
+   {
+    "id": "con-dig",
+    "t": "Read the dirt",
+    "goal": "Plan a dig from the first walk to the morning check, sort the soil, and choose what holds the walls.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The pipe nobody marked",
+     "Three clods on a table",
+     "How far back?",
+     "Mark it before you dig",
+     "A box and a slope",
+     "Take the braces out",
+     "Next to the garage",
+     "The trucks go by",
+     "Deeper than 20 feet",
+     "Where does the water go?",
+     "Three ways across",
+     "Before the first boot"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-34": "Plan a dig, read the soil and choose the protection"
+    }
+   },
+   {
+    "id": "con-crane",
+    "t": "On the hook",
+    "goal": "Plan a lift from the ground up, check that the total weight fits the chart, and know who may do which job.",
+    "time": "About 20 minutes",
+    "steps": [
+     "A place for the crane",
+     "Set the legs",
+     "The cord inside the line",
+     "What counts as load?",
+     "Read the chart",
+     "Three jobs, five people",
+     "Say it with your arms",
+     "Somebody else says stop",
+     "The daily look",
+     "The wind picks up",
+     "Nobody rides",
+     "Before it leaves the ground"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-35": "Lead a lift: ground, chart, rigging, signals"
+    }
+   },
+   {
+    "id": "con-tools",
+    "t": "Ready, sharp, guarded",
+    "goal": "Check a crew’s hand and power tools before work, stop the bad ones, keep guards working, decide who may use the tools that need training, and run the tool round.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The gang box",
+     "The wrong tool",
+     "Whose drill is it?",
+     "The guard that sticks open",
+     "The thin steel blade",
+     "Pick a nail gun",
+     "A hose that could whip",
+     "Let go and it stops",
+     "Before the first pin",
+     "Block it first",
+     "The can and the engine",
+     "Your tool round"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-36": "Choose, check and use hand and power tools without getting hurt"
+    }
+   },
+   {
+    "id": "con-concrete",
+    "t": "Heavy, wet and not ready",
+    "goal": "Check bars, forms, shores, hoses and panels before they can hurt somebody, and say when a pour has to stop.",
+    "time": "About 20 minutes",
+    "steps": [
+     "The bars that stand up",
+     "Which way does the bucket go?",
+     "The form pushes back",
+     "Does it match the drawing?",
+     "“The deck just moved”",
+     "When may the shores come out?",
+     "Blocks on a young floor",
+     "The hose that jumps",
+     "Wet cement burns",
+     "Brace it, then let go",
+     "Nobody behind the jack",
+     "Before the first truck"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-37": "Keep a pour, a wall and a slab from hurting anyone"
+    }
+   },
+   {
+    "id": "con-steel",
+    "t": "Up on the iron",
+    "goal": "Lead work around new steel: check what has to be in place first, know who must be protected from a fall, and decide when other crews may come in.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Two notes before the first column",
+     "Four bolts, or no column",
+     "Before the hook lets go",
+     "Too many on one hook",
+     "Who has to hook up?",
+     "Who stays out from under it?",
+     "Where may the bundle land?",
+     "The line on the roof",
+     "Cut it today?",
+     "Same floor, other number",
+     "Whose wire is it?",
+     "Your crew comes in next"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-38": "Stay alive around steel that is still going up"
+    }
+   },
+   {
+    "id": "con-road",
+    "t": "Trucks, cones and flaggers",
+    "goal": "Plan and run a job next to a road, so that trucks, machines and cars never meet the people on foot.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Fewer trips in reverse",
+     "Before the first load",
+     "Frame up, belt on",
+     "One seat, one person",
+     "Dark at five",
+     "Bucket down",
+     "The ring that can fly",
+     "Which sign?",
+     "Where the flagger stands",
+     "Lead the cars over",
+     "Stay off the edge",
+     "Set up the road"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-39": "Keep moving machines and people apart"
+    }
+   },
+   {
+    "id": "con-fire",
+    "t": "Fire on a half-built site",
+    "goal": "Set up fire protection on a half-built site, keep fuel and heat apart, and lead everybody out when it burns.",
+    "time": "About 20 minutes",
+    "steps": [
+     "Not ready yet",
+     "Count the floor",
+     "Where you run past it",
+     "How much fuel may stay?",
+     "One spot for the heater",
+     "Linh has a headache",
+     "Somebody opens the glue",
+     "First the water",
+     "The lumber is in the way",
+     "Who hears you?",
+     "The spare cylinder",
+     "If it burns on Monday"
+    ],
+    "tasks": 12,
+    "skills": {
+     "osha-40": "Keep a site from burning, and get everyone out if it does"
+    }
+   }
+  ]
  }
 ];

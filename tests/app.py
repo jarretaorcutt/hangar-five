@@ -12,7 +12,7 @@ ok(subprocess.run([sys.executable, 'tools/app.py', '--check'], cwd=ROOT).returnc
 m = json.loads((ROOT / 'manifest.webmanifest').read_text('utf8')); [ok((ROOT / i['src']).is_file(), 'no icon ' + i['src']) for i in m['icons']]
 def tour(q, at, who):
     er = []; q.on('pageerror', lambda e: er.append(str(e)[:200]))
-    q.goto(at + 'lessons.html'); ok(q.locator('.cred').count() == 35, f'{who}: 35 lessons on the page')
+    q.goto(at + 'lessons.html'); ok(q.locator('.cred').count() == 94, f'{who}: 94 lessons on the page')
     q.goto(at + 'lessons/torque.html'); q.wait_for_function('window.Rig&&Rig.current', timeout=15000)
     q.goto(at + 'fly.html'); q.wait_for_function('window.Fly&&Fly.wing.ready', timeout=15000)
     q.goto(at + '#drone-test'); q.wait_for_selector('.jobs button', timeout=15000); q.wait_for_timeout(500); ok(not er, f'{who}: errors {er}')
