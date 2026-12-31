@@ -5,6 +5,8 @@
   var q = new URLSearchParams(location.search), slug = q.get('l'), want = (q.get('steps') || '').split(',').filter(Boolean), root = document.documentElement, up = window.parent !== window && window.parent.GAME_PHONE, read = q.has('read');
   root.classList.add('in-phone'); if (read) root.classList.add('reading', 'text-only');
   if (window.GAME_OLD) { root.classList.add('old'); }
+  /* A game controller works in here too. B goes back to the phone. */
+  if (up) { window.GAME_LESSON = true; window.GAME_BACK = function () { window.parent.GAME_BACK(); }; (function () { var e = document.createElement('script'); e.src = 'js/pad.js'; document.body.append(e); })(); }
   var name = function (t) { return t.toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
   /* No link leaves the game. Its words stay. */
   function calm(box) { [].forEach.call(box.querySelectorAll('a[href]'), function (a) { if (a.getAttribute('href').charAt(0) !== '#') { a.removeAttribute('href'); a.removeAttribute('target'); a.classList.add('was-link'); } }); }
