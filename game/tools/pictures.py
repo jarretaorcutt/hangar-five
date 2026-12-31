@@ -1,12 +1,14 @@
 """Makes the pictures of the game from the game itself: the title, the icons and the pictures for the reviewers' page.
 
-    python game/tools/pictures.py http://127.0.0.1:8000/          needs Playwright and Pillow. CHROME=/path/to/chrome picks a browser."""
+    python game/tools/pictures.py http://127.0.0.1:8000/          needs Playwright and Pillow. CHROME=/path/to/chrome picks a browser.
+    python game/tools/pictures.py http://127.0.0.1:8000/ beats 0/3     only the first third, to make three parts side by side"""
 import io, os, sys
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1].rstrip('/') + '/'
+PART, OF = (map(int, sys.argv[3].split('/'))) if len(sys.argv) > 3 and '/' in sys.argv[3] else (0, 1)
 WHAT = sys.argv[2:] or ['title', 'icon', 'beats']
 OUT = Path(__file__).resolve().parent.parent / 'img'
 OUT.mkdir(exist_ok=True)
@@ -44,6 +46,11 @@ with sync_playwright() as p:
         page.wait_for_function('window.GAME_READY')
         page.evaluate("GAME.run.name='Sam'")
         for k, (i, way) in enumerate(page.evaluate("GAME.beats.map(b=>[b.id,b.on||'honest'])")):
+            if k % OF != PART:
+                continue
+            if page.evaluate("k=>{const b=GAME.beats[k],a=GAME.beats[k-1];return !!(a&&a.do&&(Array.isArray(b.a)||b.say&&!b.say.some(l=>l[0]==='lead')))}", k):
+                page.evaluate('k=>GAME.play(k)', k - 1)      # words that are said over the work before
+                page.wait_for_timeout(1200)
             page.evaluate("([k,w])=>{GAME.run.way=w;GAME.run.done={};GAME.play(k)}", [k, way])
             page.wait_for_timeout(1500)
             page.evaluate('GAME.stage.rig&&GAME.stage.rig.frame(0)')
@@ -51,7 +58,7 @@ with sync_playwright() as p:
             if page.locator('#phone.up').count():
                 page.reload()
                 page.wait_for_function('window.GAME_READY')
-        for s in ('lines', 'pair', 'pin', 'nuts'):
+        for s in () if PART else ('lines', 'pair', 'pin', 'nuts'):
             page.evaluate("()=>{GAME.run.done={};GAME.play(GAME.beats.findIndex(b=>b.hunt))}")
             page.locator(f'[data-spot]').first.wait_for()
             page.evaluate("s=>{const l=[...document.querySelectorAll('[data-spot]')];(l.find(e=>e.dataset.spot===s)||l[0]).click()}", s)
