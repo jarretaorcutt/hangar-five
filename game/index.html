@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Jarret A. Orcutt">
+<!-- Hangar Five: Day One. Designed by Jarret A. Orcutt, instructional designer. The words are in js/words.js, the order of play in js/play.js, the hangar in js/hangar.js. -->
+<title>Day One. A Hangar Five game</title>
+<meta name="description" content="Your first day at an aircraft hangar. Learn each job on your phone, then do it for real on the aircraft. Free practice, with no account.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self'; form-action 'none'; base-uri 'self'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 32%27%3E%3Cpath d=%27M2 30V18C2 8 12 2 24 2s22 6 22 16v12h-7V19c0-6-6-10-15-10S9 13 9 19v11z%27 fill=%27%23dfe5e8%27/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/sentinel.css">
+<link rel="stylesheet" href="../rig/rig.css">
+<link rel="stylesheet" href="css/game.css">
+<script src="js/before.js"></script>
+</head>
+<body class="game">
+<noscript><p style="padding:30px">The game needs JavaScript. The three written lessons work without it: <a href="../lessons/tool-control.html">Tool control</a>, <a href="../lessons/torque.html">Torque</a>, <a href="../lessons/safety-wire.html">Safety wire</a>.</p></noscript>
+<main id="game">
+<div id="scene"></div>
+<div id="dip" aria-hidden="true"></div>
+<div id="hud" hidden>
+<div id="goal" class="g-goal" role="status" hidden></div>
+<div class="g-top"><p><small id="scene-name"></small><b id="clock"></b></p><button type="button" id="phone-btn" class="g-btn">Phone</button><button type="button" id="menu-btn" class="g-btn">Menu</button></div>
+</div>
+<section id="card" class="g-card" aria-label="The task" hidden></section>
+<section id="words" class="g-words" aria-label="What is said" hidden></section>
+<section id="paper" class="g-paper" data-top aria-label="Paper" hidden></section>
+<section id="title" class="g-title" data-top>
+<div><p class="g-over">A Hangar Five game</p><h1>Day One</h1><p class="g-lead">“I can’t believe I talked my way into this job. I better figure this out while I go.”</p>
+<div id="start" class="g-row"><p id="loading" role="status">The hangar is opening.</p></div>
+<p class="g-credit">Designed by Jarret A. Orcutt, instructional designer</p><p class="g-credit">This is practice. It is not a certificate and not a license.</p></div>
+</section>
+<section id="phone" class="g-phone" data-top aria-label="Your phone" hidden><div class="g-case"><div class="g-bar"></div><div class="g-screen"></div></div></section>
+<section id="menu" class="g-paper g-menu" data-top aria-label="Menu" hidden></section>
+<section id="no3d" class="g-paper" data-top aria-label="Written lessons" hidden></section>
+<p id="toast" role="status"></p>
+</main>
+<script src="js/list.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>
