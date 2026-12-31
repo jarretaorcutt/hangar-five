@@ -38,9 +38,9 @@ function practice(list){
 function test(s){
  s.order=s.order||s.pick.map(places);s.at=s.at||0;const clock=h('b',{'aria-label':'Time left'}),paint=()=>{const m=Math.max(0,s.left);clock.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
  const run=()=>{let end=Date.now()+s.left*1000;timer=setInterval(()=>{s.left=Math.round((end-Date.now())/1000);paint();if(s.left%5===0)keep(s);if(s.left<=0)grade(s)},1000)};
- const show=()=>{const i=s.pick[s.at],n=s.pick.length,left=n-Object.keys(s.ans).length;
-  put(h('div',{class:'qtop'},h('span',{},`Question ${s.at+1} of ${n}`),h('span',{},`${left} open`),clock),card(i,s.order[s.at],s.ans[s.at],k=>{s.ans[s.at]=k;keep(s);const d=main.querySelectorAll('.dots button')[s.at];d.classList.add('has')}),
-   h('div',{class:'row'},s.at?btn('Back',()=>{s.at--;show()}):null,s.at<n-1?btn('Next',()=>{s.at++;show()},'btn go'):null,btn(s.flag[s.at]?'Remove the flag':'Flag for later',()=>{s.flag[s.at]=!s.flag[s.at];keep(s);show()}),btn('Finish the test',()=>ask(left),'btn')),
+ const show=()=>{const i=s.pick[s.at],n=s.pick.length,left=()=>n-Object.keys(s.ans).length,open=h('span',{},`${left()} open`);
+  put(h('div',{class:'qtop'},h('span',{},`Question ${s.at+1} of ${n}`),open,clock),card(i,s.order[s.at],s.ans[s.at],k=>{s.ans[s.at]=k;keep(s);const d=main.querySelectorAll('.dots button')[s.at];d.classList.add('has');open.textContent=`${left()} open`}),
+   h('div',{class:'row'},s.at?btn('Back',()=>{s.at--;show()}):null,s.at<n-1?btn('Next',()=>{s.at++;show()},'btn go'):null,btn(s.flag[s.at]?'Remove the flag':'Flag for later',()=>{s.flag[s.at]=!s.flag[s.at];keep(s);show()}),btn('Finish the test',()=>ask(left()),'btn')),
    h('div',{class:'dots',role:'group','aria-label':'All questions'},s.pick.map((_,j)=>h('button',{type:'button',class:(s.ans[j]!==undefined?'has ':'')+(s.flag[j]?'flag':''),'aria-label':`Question ${j+1}${s.ans[j]!==undefined?', answered':''}${s.flag[j]?', flagged':''}`,'aria-current':j===s.at?'true':false,onclick:()=>{s.at=j;show()}},String(j+1)))));paint();run();keep(s)};
  const ask=left=>left?put(h('h1',{tabindex:-1},`${left} ${left===1?'question is':'questions are'} still open`),h('p',{},'An open question counts as wrong.'),h('div',{class:'row'},btn('Go back',()=>{s.at=Math.max(0,s.pick.findIndex((_,j)=>s.ans[j]===undefined));show()},'btn go'),btn('Finish anyway',()=>grade(s)))):grade(s);
  show()}
