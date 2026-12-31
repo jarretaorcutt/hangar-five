@@ -1,7 +1,7 @@
 """Makes the pictures of the game from the game itself: the title, the icons and the pictures for the reviewers' page.
 
     python game/tools/pictures.py http://127.0.0.1:8000/          needs Playwright and Pillow. CHROME=/path/to/chrome picks a browser.
-    python game/tools/pictures.py http://127.0.0.1:8000/ beats 0/3     only the first third, to make three parts side by side"""
+    python game/tools/pictures.py http://127.0.0.1:8000/ beats 0/3     only the first third, to make three parts side by side. ONLY=meet,back makes only these beats"""
 import io, os, sys
 from pathlib import Path
 from PIL import Image
@@ -46,7 +46,7 @@ with sync_playwright() as p:
         page.wait_for_function('window.GAME_READY')
         page.evaluate("GAME.run.name='Sam'")
         for k, (i, way) in enumerate(page.evaluate("GAME.beats.map(b=>[b.id,b.on||'honest'])")):
-            if k % OF != PART:
+            if k % OF != PART or os.environ.get('ONLY') and i not in os.environ['ONLY'].split(','):
                 continue
             if page.evaluate("k=>{const b=GAME.beats[k],a=GAME.beats[k-1];return !!(a&&a.do&&(Array.isArray(b.a)||b.say&&!b.say.some(l=>l[0]==='lead')))}", k):
                 page.evaluate('k=>GAME.play(k)', k - 1)      # words that are said over the work before

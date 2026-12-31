@@ -1,5 +1,5 @@
-/* Written by tools/files.mjs. 181 files, 5.98 MB. */
-self.GAME_FILES = { name: 'hangar-five-game-d0f7421015', files: [
+/* Written by tools/files.mjs. 181 files, 6.00 MB. */
+self.GAME_FILES = { name: 'hangar-five-game-4a3c6c09aa', files: [
  "../course/play/safety-wire.js",
  "../course/play/tool-control.js",
  "../course/play/torque.js",
