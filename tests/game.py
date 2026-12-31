@@ -399,7 +399,20 @@ class Player:
         self.open(first=True)
         assert 'Designed by Jarret A. Orcutt, instructional designer' in self.page.locator('#title').inner_text()
         self.fits('title')
-        self.tap('[data-start]')
+        if self.mode == 'simple':                           # a game controller starts the game: button A on the title, and A again for Next
+            self.page.evaluate('''()=>{const b=Array.from({length:17},()=>({pressed:false,value:0}));window.PAD={connected:true,axes:[0,0,0,0],buttons:b,mapping:'standard',index:0,id:'test'};navigator.getGamepads=()=>[PAD];dispatchEvent(new Event('gamepadconnected'))}''')
+            for _ in range(2):
+                self.page.evaluate("PAD.buttons[0].pressed=true")
+                self.page.wait_for_timeout(120)
+                self.page.evaluate("PAD.buttons[0].pressed=false")
+                self.page.locator('#words [data-next]').wait_for()
+                self.page.wait_for_timeout(250)
+            assert self.page.locator('.g-line').inner_text() == self.page.evaluate("GAME.beats[0].say[1][1]"), 'the controller does not press the button'
+            self.page.evaluate('navigator.getGamepads=()=>[]')
+            self.page.evaluate('GAME.play(0)')
+            self.page.wait_for_timeout(400)
+        else:
+            self.tap('[data-start]')
         first = os.environ.get('FROM')                      # begin at a later beat while you work on it
         if first:
             self.page.wait_for_function('GAME.beat')
