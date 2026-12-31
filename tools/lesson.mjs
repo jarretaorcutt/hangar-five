@@ -27,10 +27,12 @@ function load(slug){
  const o=w.Extra[slug].page;if(!o?.gear||!o.goal)throw new Error(`extra/${slug}.js has no page:{gear,goal,time}`);let L;const H=mock({...o.facts});
  w.Rig=mock({...o.facts,Harness:o.facts||{},Gear:new Proxy({},{get:()=>()=>H}),PARTS:{},lesson:l=>L=l});w.THREE=any();
  vm.runInContext(read(`course/play/${slug}.js`),w,{filename:`course/play/${slug}.js`});
- const c=mock({data:{},L});try{L.build?.(c)}catch(e){throw new Error(`${slug}: build does not run without 3D: ${e.message}`)}return{o,L,c,x:w.Extra[slug],S:w.Sources,K:w.Skills,PARTS:o.gear.map(g=>read(`rig/gear/${g}.js`)).join('\n')}}
+ const c=mock({data:{},L});try{L.build?.(c)}catch(e){throw new Error(`${slug}: build does not run without 3D: ${e.message}`)}return{o,L,c,x:w.Extra[slug],S:w.Sources,K:w.Skills,PARTS:o.gear.map(g=>read(`rig/gear/${g}.js`)).join('\n'),NAMES:names(o.gear,any)}}
+/** The names of the parts, also the ones that a model file makes in a loop. The model file runs without 3D for this. */
+function names(gear,any){const P={};for(const g of gear){const w={console:any()};w.window=w;w.document=any();w.THREE=any();w.Rig=new Proxy({Gear:{},PARTS:P},{get:(t,k)=>k in t?t[k]:any()});vm.createContext(w);try{vm.runInContext(read(`rig/gear/${g}.js`),w)}catch(e){console.error(`names of ${g}: ${e.message}`)}}return P}
 const text=(v,c)=>typeof v==='function'?v(c):v||'';
 function page(slug){
- const {o,L,c,x,S,K,PARTS}=load(slug),bay=bayOf[slug]||BAYS.find(b=>b.lessons.includes(slug)),name=n=>(new RegExp(`\\b${n}:\\['([^']+)'`).exec(PARTS)||[])[1]||n,url=`${SITE}lessons/${slug}.html`,title=`${L.title}: free 3D lesson`,warn=o.warn||/const WARN='([^']+)'/.exec(read('rig/play.js'))[1];
+ const {o,L,c,x,S,K,PARTS,NAMES}=load(slug),bay=bayOf[slug]||BAYS.find(b=>b.lessons.includes(slug)),name=n=>plain(String(NAMES[n]?.[0]||''))||(new RegExp(`\\b${n}:\\['([^']+)'`).exec(PARTS)||[])[1]||n,url=`${SITE}lessons/${slug}.html`,title=`${L.title}: free 3D lesson`,warn=o.warn||/const WARN='([^']+)'/.exec(read('rig/play.js'))[1];
  const src=l=>`<ul class="cite-list">${l.map(([id,at])=>`<li><a href="${S[id].url}">${esc(S[id].title)}</a>, ${esc(at)}. <span class="by">${esc(S[id].by)}.</span></li>`).join('')}</ul>`,line=(l,k)=>`<div class="cite">${l?.length?`<p class="cite-src">Source: ${l.map(([id,at])=>`<a href="${S[id].url}">${esc(S[id].short)}</a>, ${esc(at)}`).join('; ')}.</p>`:''}${k?`<p class="cite-skill">Skill: ${esc(K[k].can)}.</p>`:''}</div>`;
  const task=s=>{const p=s.pick||s.order||s.slide||s.place||s.turn;
   if(s.ask)return[text(s.ask.q,c),`<ol class="abc">${text(s.ask.a,c).map(a=>`<li>${a}</li>`).join('')}</ol>`,text(s.ask.a,c)[s.ask.c]];
