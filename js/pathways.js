@@ -148,7 +148,7 @@ function draw() {
       h('p', {}, h('b', {}, 'What it takes. '), J.need),
       job === 'assembler' ? h('div', { class: 'note' }, p(`This is one of the fastest ways in, and the pay is low next to the other jobs here. Treat it as a first step. Across the country, the middle wage of a test technician is ${money(figure('US', 'testtech').pay)} an hour.`)) : null,
       J.up ? h('p', {}, h('b', {}, 'Next step up: '), h('button', { type: 'button', class: 'btn', style: 'min-height:38px;padding:4px 12px', onclick: () => pickJob(J.up) }, JOBS[J.up].n)) : null,
-      h('h4', {}, 'Credentials that help'), h('ul', {}, J.creds.map(c => h('li', {}, h('b', {}, CREDS[c].n), '. ', CREDS[c].w, CREDS[c].s ? [' ', h('a', { href: '#' + CREDS[c].s }, 'Get ready here')] : null))),
+      h('h4', {}, 'Credentials that help'), h('ul', {}, J.creds.map(c => h('li', {}, h('b', {}, CREDS[c].n), '. ', CREDS[c].w, (CREDS[c].go || (CREDS[c].s ? [['#' + CREDS[c].s, 'Get ready here']] : [])).map(([u, t], i) => [i ? ', ' : ' ', h('a', { href: u }, t)])))),
       hires()),
     h('div', { class: 'row' }, btn(state.cls === cls && state.job === job ? 'Saved to your passport' : 'Save this path', () => { state.cls = cls; state.job = job; earn('path', `${C.n} to ${J.n}`); save(); good(); draw(); }, 'go'), h('a', { href: '#' + (J.st[0]) }, `Start with the ${stName[J.st[0]].toLowerCase()}`)),
     h('h3', {}, 'Records, background checks and clearances'),
