@@ -17,9 +17,9 @@ with sync_playwright() as p:
     # the opening: it starts, the hologram waits for it, the swarm writes the name, and it plays again
     ok(q.locator('.sign').inner_text().split() == ['HANGAR', 'FIVE'], 'opening: no name in the page'); o = lambda s: q.evaluate("async s=>{const h=(await import('./js/sentinel.js')).holo;for(let i=0;i<400&&!h.opening?.T;i++)await new Promise(r=>setTimeout(r,25));return new Function('o','return '+s)(h.opening)}", s)
     ok(0 < o('o.T') < 17, 'opening: does not start'); ok(not q.locator('.hero .stage.lit').count(), 'opening: the hologram does not wait'); ok(200 < o('o.name.spots') <= 550, 'opening: too few drones in the name'); o('o.T=20.2'); q.wait_for_selector('.hero.flown .stage.lit'); q.wait_for_timeout(600); q.click('.replay'); ok(o('o.T') < 2, 'opening: does not play again'); skip(q); q.wait_for_timeout(200)
-    ok(q.locator('#home .cred').count() == 53, 'front: not 53 classes'); ok(q.evaluate('performance.getEntriesByType("resource").every(r=>!/three|main\\.js/.test(r.name))'), 'front: the 3D stations load with the front page')
-    ids = q.evaluate("[...document.querySelectorAll('.cred a')].map(a=>a.dataset.lesson)"); ok(len(set(ids)) == 53, 'front: a class twice')
-    cards, ids = ids, q.evaluate("import('./js/catalog.js').then(m=>m.BAYS.flatMap(b=>b.lessons.map(l=>l.id)))"); ok(len(ids) == 94, 'front: not 94 lessons in the catalog')
+    ok(q.locator('#home .cred').count() == 15, 'front: not 15 classes'); ok(q.evaluate('performance.getEntriesByType("resource").every(r=>!/three|main\\.js/.test(r.name))'), 'front: the 3D stations load with the front page')
+    ids = q.evaluate("[...document.querySelectorAll('.cred a')].map(a=>a.dataset.lesson)"); ok(len(set(ids)) == 15, 'front: a class twice')
+    cards, ids = ids, q.evaluate("import('./js/catalog.js').then(m=>m.BAYS.flatMap(b=>b.lessons.map(l=>l.id)))"); ok(len(ids) == 125, 'front: not 125 lessons in the catalog')
     r = q.evaluate("""async ids=>{const w=new Worker('js/holo-read.js',{type:'module'}),out={};for(const id of ids)for(const n of [id,id+'-2',id+'-c'])out[n]=await new Promise(r=>{w.onmessage=e=>r(e.data);w.postMessage(n)}).then(m=>m.error||[m.n,m.data.byteLength/12,m.p?.length||0,(m.f||[1]).every(x=>x>0&&x<9)]);return out}""", ids)
     for i in ids: ok(r[i][0] == 28000 == r[i][1] and 0 < r[i][2] < 35 and r[i][3], f'hologram {i}: {r[i]}'); ok(r[i + '-2'][0] == 68000 == r[i + '-2'][1], f'hologram {i}-2: {r[i + "-2"]}'); ok(r[i + '-c'][0] == 12000 == r[i + '-c'][1], f'card hologram {i}: {r[i + "-c"]}')
     ids = cards

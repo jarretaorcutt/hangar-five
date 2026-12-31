@@ -23,7 +23,7 @@ export const CREDS = {
   cqi: { n: 'ASQ quality inspector or technician', w: 'Shows you can inspect parts, read prints and keep records.', s: 'quality' },
   gdt: { n: 'GD&T training (ASME Y14.5)', w: 'Reading the symbols on a drawing that control shape and position.', s: 'quality' },
   aws: { n: 'AWS welder certification', w: 'A tested weld in a set process and position. Aerospace welding has its own code, D17.1.', go: [['lessons/hot-work.html', 'Learn welding safety here']] },
-  ap: { n: 'FAA airframe and powerplant (A&P)', w: 'The federal license to repair aircraft. It takes an approved school or documented work experience, plus tests. The work route is 18 months for one rating or 30 months for both.', go: [['exam.html?id=general', 'Take the General practice test'], ['lessons.html#aircraft', 'See the aircraft lessons']] },
+  ap: { n: 'FAA airframe and powerplant (A&P)', w: 'The federal license to repair aircraft. It takes an approved school or documented work experience, plus tests. The work route is 18 months for one rating or 30 months for both.', go: [['aircraft-mechanic-school.html', 'Open the Aircraft Mechanic School'], ['aircraft-mechanic-school.html#tests', 'Take the three practice tests']] },
   comp: { n: 'Composite repair training', w: 'Carbon fiber layup and repair. Pick a course where your own hands do the work.', go: [['lessons/composites.html', 'Get ready here']] },
   cad: { n: 'SOLIDWORKS CSWA or similar', w: 'Shows you can model a part and make its drawing.', s: 'quality' },
   sec: { n: 'CompTIA A+ or Security+', w: 'A+ for support jobs. Security+ is asked for on many defense computer jobs.', s: null },

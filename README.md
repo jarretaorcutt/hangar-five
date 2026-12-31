@@ -2,7 +2,7 @@
 
 # Hangar Five
 
-**Free 3D training for aerospace, manufacturing and drone jobs, in your browser**
+**Free 3D training for aerospace, aircraft mechanic, manufacturing and drone jobs, in your browser**
 
 Designed by Jarret A. Orcutt, instructional designer
 
@@ -12,9 +12,19 @@ Designed by Jarret A. Orcutt, instructional designer
 
 </div>
 
-Students match a class to a job, do the real tasks by hand in 3D, log their hours, and show an employer what they worked on. 94 lessons, each with a quiz and a lab sheet, and 7 practice tests. No account, no ads, no cost.
+Students match a class to a job, do the real tasks by hand in 3D, log their hours, and show an employer what they worked on. 125 lessons in five schools, each with a quiz and a lab sheet, and 9 practice tests. No account, no ads, no cost.
 
 New: [advanced manufacturing](https://jarretaorcutt.github.io/hangar-five/manufacturing.html) in five pathways, and a [safety center](https://jarretaorcutt.github.io/hangar-five/safety.html) with 33 lessons to get ready for an OSHA 10 or OSHA 30 class. The card comes from a class with an OSHA-authorized trainer.
+
+## Five schools
+
+| School | Lessons | What you learn |
+|---|---|---|
+| [Drones](https://jarretaorcutt.github.io/hangar-five/drone-school.html) | 11 | Study for the FAA Part 107 test, build a drone, repair it, and do the jobs customers pay for |
+| [Aerospace](https://jarretaorcutt.github.io/hangar-five/aerospace-school.html) | 18 | Solder, wire, rivet, seal, measure and inspect |
+| [Aircraft Mechanic](https://jarretaorcutt.github.io/hangar-five/aircraft-mechanic-school.html) | 37 | Engines, propellers, airframes and systems, with practice tests for General, Airframe and Powerplant |
+| [Manufacturing](https://jarretaorcutt.github.io/hangar-five/manufacturing-school.html) | 26 | Controls, machining, robots and the plant floor |
+| [Safety](https://jarretaorcutt.github.io/hangar-five/safety-school.html) | 33 | Get ready for an OSHA 10 or OSHA 30 class |
 
 ## Fly the drone test site
 
@@ -59,7 +69,7 @@ Jarret A. Orcutt, instructional designer
 | Solder and wire lab | Make and inspect solder joints, build a wire harness, find the fault with a meter |
 | Quality shop | Read a print, measure a part to a thousandth of an inch, write up a bad part, walk the shop floor |
 
-**The 3D lessons.** Thirty-five lessons in five bays. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
+**The 3D lessons.** The first 35 lessons, bay by bay. In each step the student does the job by hand, sees what happens, and reads why. Every wrong choice has its own reason. Most steps have a second page, a follow-up question and a source.
 
 | Bay | Lessons |
 |---|---|
