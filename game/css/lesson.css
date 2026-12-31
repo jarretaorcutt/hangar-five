@@ -3,3 +3,7 @@
 .in-phone:not(.reading) .lesson main>*:not(.play){display:none!important}
 .in-phone.text-only .play{display:none!important}
 .in-phone .was-link{color:inherit;text-decoration:none;cursor:default}
+@media(min-width:900px) and (min-height:500px){.in-phone:not(.text-only):not(.reading) body .play.on{height:100vh!important;max-height:none!important}}
+.old input[type=range]::-webkit-slider-thumb{background:#dfe5e8!important;border:3px solid #0b1015!important;box-shadow:0 0 0 2px #dfe5e8!important}
+html.in-phone{overflow-x:hidden}
+@media(min-width:900px){.in-phone:not(.text-only):not(.reading)::-webkit-scrollbar{width:0;height:0}}

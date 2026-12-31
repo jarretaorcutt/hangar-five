@@ -28,4 +28,23 @@
   w.GAME_FILE = function (p) { return (old ? 'old/' : '../') + p; };
   /** Is there WebGL2? */
   w.GAME_3D = function () { if (/[?&]no3d(&|$)/.test(location.search)) return false; try { var c = document.createElement('canvas').getContext('webgl2'), e = c && c.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); return !!c; } catch (e2) { return false; } };
+
+  /* Two calls that a browser from 2017 gets wrong, done in smaller steps: color and depth copied in one go, and a drawing sent straight into an sRGB texture. */
+  if (old && window.WebGL2RenderingContext) (function (P) {
+    var blit = P.blitFramebuffer, sub = P.texSubImage2D;
+    P.blitFramebuffer = function (a, b, c, d, e, f, g, h, mask, how) { if (mask & this.COLOR_BUFFER_BIT) blit.call(this, a, b, c, d, e, f, g, h, this.COLOR_BUFFER_BIT, how); };
+    var store = P.texStorage2D, SRGB = 0x8C43, plain = new WeakMap(), bound = function (g) { return g.getParameter(g.TEXTURE_BINDING_2D); };
+    P.texStorage2D = function (t, levels, format, W, H) {
+      if (t !== this.TEXTURE_2D || format !== SRGB) return store.apply(this, arguments);
+      plain.set(bound(this), true); for (var i = 0; i < levels; i++) this.texImage2D(t, i, SRGB, Math.max(1, W >> i), Math.max(1, H >> i), 0, this.RGBA, this.UNSIGNED_BYTE, null);
+      this.texParameteri(t, this.TEXTURE_MAX_LEVEL, levels - 1);
+    };
+    P.texSubImage2D = function (t, l, x, y, fmt, type, from) {
+      if (arguments.length !== 7 || !(from instanceof HTMLCanvasElement)) return sub.apply(this, arguments);
+      var W = from.width, H = from.height, c = from.getContext('2d'); if (!c) return sub.apply(this, arguments);
+      var dots = new Uint8Array(c.getImageData(0, 0, W, H).data.buffer);
+      if (t === this.TEXTURE_2D && !x && !y && plain.has(bound(this))) return this.texImage2D(t, l, SRGB, W, H, 0, fmt, type, dots);
+      return sub.call(this, t, l, x, y, W, H, fmt, type, dots);
+    };
+  })(WebGL2RenderingContext.prototype);
 })(window);
